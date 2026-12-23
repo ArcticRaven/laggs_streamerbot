@@ -10,6 +10,8 @@
     <Product>CozyBot</Product>
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <!-- The .NET build tools can't read a SHA-256 git repository yet. -->
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
     <BaseIntermediateOutputPath Condition="'$(Only)' != ''">$(MSBuildProjectDirectory)\obj\$(Only)\</BaseIntermediateOutputPath>
     <BaseOutputPath Condition="'$(Only)' != ''">$(MSBuildProjectDirectory)\bin\$(Only)\</BaseOutputPath>
   </PropertyGroup>
