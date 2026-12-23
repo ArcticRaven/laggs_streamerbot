@@ -1,11 +1,9 @@
-// What the Moderation page and the page of one word list share.
 import { post } from './api.js';
 import { el } from './dom.js';
 import { count, plural } from './format.js';
 import { button, confirm, empty, keyed, numberControl, roleControl } from './parts.js';
 
 export const matchNames = { word: 'Word or phrase', part: 'Part of a word', exact: 'Whole message', wildcard: 'Wildcard', pattern: 'Regex' };
-// The bot turns a word or phrase into a regex itself.
 export const matchChoices = ['word', 'exact', 'pattern'].map(m => [m, matchNames[m]]);
 export const stateChoices = [['off', 'Off'], ['watch', 'Log only'], ['delete', 'Delete']];
 export const scopeChoices = [['always', 'Always'], ['live', 'While live'], ['firstTimers', 'First-time chatters']];
@@ -57,7 +55,6 @@ export function inPieces(draw, size = 100) {
 
 const some = texts => texts.slice(0, 8).join(', ') + (texts.length > 8 ? ' and ' + count(texts.length - 8) + ' more' : '');
 
-// Adds terms or allowed phrases. Very broad ones are only added after a second click.
 // Returns { list, said }, with the list as it is now.
 export async function addTerms(data) {
   let reply = await post('moderation/terms/add', data), { added, duplicates } = reply;

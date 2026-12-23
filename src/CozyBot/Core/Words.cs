@@ -15,7 +15,6 @@ namespace CozyBot
             return Join((time.Days, "day"), (time.Hours, "hour"), (time.Minutes, "minute"));
         }
 
-        // Calendar years and months, for follow dates.
         public static string Since(DateTime fromUtc)
         {
             DateTime from = fromUtc.ToLocalTime(), now = DateTime.Now;
@@ -45,7 +44,6 @@ namespace CozyBot
         }
 
         // The placeholders any message about a viewer may use. Unknown ones are null, which skips the variant.
-        // So are single streams and messages, because the wording around them is plural.
         public static string[] About(Viewer viewer, params string[] more)
         {
             bool counted = viewer != null && !viewer.OptOut;

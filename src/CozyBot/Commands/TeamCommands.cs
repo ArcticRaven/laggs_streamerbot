@@ -4,7 +4,6 @@ using System.Linq;
 
 namespace CozyBot
 {
-    // !mod changes real Twitch mods, !editor the bot's own list. Both belong to Laggieo alone.
     public sealed class TeamCommands : Module
     {
         public TeamCommands(Bot bot) : base(bot) { }
@@ -38,7 +37,6 @@ namespace CozyBot
             if (call.Input.Equals("list", StringComparison.OrdinalIgnoreCase)) { ListEditors(call); return; }
             if (!ReadChange(call, out bool add, out string typed)) { call.Reply("commandsEditorHelp"); return; }
 
-            // An Editor whose account was renamed or closed can still be taken off.
             KeyValuePair<string, string> known = Bot.People.Editors.FirstOrDefault(p => p.Value.Equals(typed, StringComparison.OrdinalIgnoreCase));
             if (!add && known.Key != null) SetEditor(call, known.Key, known.Value, false);
             else call.WithPerson(Bot, typed, person => SetEditor(call, Viewer.KeyFor(Platform.Twitch, person.Id), person.Name, add));

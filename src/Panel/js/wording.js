@@ -1,4 +1,3 @@
-// Wording: a list of variants with preview and placeholders, and the full editor for one of the bot's messages.
 import { post } from './api.js';
 import { el, icon, same, setText } from './dom.js';
 import { live, messages } from './store.js';
@@ -12,7 +11,6 @@ export function fillSample(text) {
   return text.replace(placeholder, (whole, name) => messages.samples[name] ?? whole);
 }
 
-// Sample values in place, and anything the bot wouldn't fill in underlined.
 function preview(text, known) {
   const parts = [];
   let from = 0;
@@ -96,7 +94,6 @@ export function variants({ label, placeholders, max = twitchLength, save }) {
     });
     area.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); area.blur(); } });
     rows.append(row);
-    // The height can only be measured once the row is on the page.
     requestAnimationFrame(redraw);
     return area;
   }
@@ -116,7 +113,6 @@ export function variants({ label, placeholders, max = twitchLength, save }) {
   };
 }
 
-// Her own wording stays in use. Saving it or resetting takes the mark away.
 function newDefault(item) {
   const list = el('ul', { class: 'plain-list', hidden: true }, item.defaults.map(line => el('li', { text: line })));
   const view = button('View', () => { list.hidden = !list.hidden; }, { kind: 'quiet' });
@@ -163,7 +159,6 @@ export function messageEditor(page, key) {
     el('div', { class: 'actions' }, test, reset), said);
 }
 
-// One message as a row that opens: name, switch, dot, first line.
 export function messageRow(page, key) {
   const item = messages.items.get(key);
   const more = el('div', { hidden: true });

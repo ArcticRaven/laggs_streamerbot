@@ -3,7 +3,6 @@ using System.Linq;
 
 namespace CozyBot
 {
-    // Silent cards about the title, old stream info and breaks, and the pop-up controls on Home.
     public sealed class Nudges : Module
     {
         const string BreakKey = "nudgeBreak";
@@ -49,7 +48,7 @@ namespace CozyBot
             return Bot.Popups.State();
         }
 
-        // Stream ids begin again at 1.
+        // Stream ids restart at 1.
         void StartOver()
         {
             Store.SetState(TitleKey, Bot.Live.StreamId);

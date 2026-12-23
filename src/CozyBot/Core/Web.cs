@@ -147,7 +147,6 @@ namespace CozyBot
             }
             catch (Exception e) when (e is HttpListenerException || e is ObjectDisposedException || e is IOException)
             {
-                // The browser went away.
             }
             catch (Exception e)
             {
@@ -289,7 +288,6 @@ namespace CozyBot
             _ => null
         };
 
-        // Tells every open panel that something changed: event name plus its new state.
         public void Push(string name, object data) => PushTo(false, name, data);
         public void PushOverlay(string name, object data) => PushTo(true, name, data);
 
@@ -300,7 +298,6 @@ namespace CozyBot
             {
                 if (listener.Overlay != overlay) continue;
                 line ??= Json.Write(new { name, data });
-                // The page may have just gone away.
                 try { listener.Lines.TryAdd(line); }
                 catch (InvalidOperationException) { }
             }

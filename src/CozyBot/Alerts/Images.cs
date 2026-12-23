@@ -5,7 +5,6 @@ using System.Text;
 
 namespace CozyBot
 {
-    // The pictures and silent clips in assets\images. Everything here touches the disk, so run it off the loop.
     sealed class Images
     {
         const int MaxBytes = 25 * 1024 * 1024;
@@ -46,7 +45,7 @@ namespace CozyBot
             }
         }
 
-        // What the file really is decides its extension, whatever it was called.
+        // The extension comes from the content, not the name.
         static string ExtensionOf(byte[] file)
         {
             if (Has(file, 0, "\u0089PNG\r\n\u001a\n")) return ".png";

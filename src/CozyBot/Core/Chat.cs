@@ -12,7 +12,6 @@ namespace CozyBot
         Tool         // answers to Laggieo, Mods and Editors: always sent
     }
 
-    // The only place chat is sent from. One line is on its way at a time.
     public sealed class Chat
     {
         const int TwitchLength = 480;

@@ -7,7 +7,6 @@ namespace CozyBot
 {
     enum Unit { Count, Minutes, Percent }
 
-    // One number that a stream has. Every view picks from this list.
     sealed class Metric
     {
         public static readonly IReadOnlyList<Metric> All = new[]
@@ -70,7 +69,6 @@ namespace CozyBot
         // Can be added up over a month. Others only have a typical value.
         public bool Adds { get; private set; }
 
-        // Counted by the recorder when the stream ends.
         public bool AfterEnd { get; private set; }
 
         // For suggestions. {2} is the plural s. Numbers without a sentence are never suggested on.
@@ -88,7 +86,6 @@ namespace CozyBot
             _ => ShowCount(number)
         };
 
-        // The unit isn't repeated in the second half of a sentence.
         public string ShowShort(double number) =>
             Unit == Unit.Minutes ? Math.Round(number).ToString("0", CultureInfo.InvariantCulture) : Show(number);
 

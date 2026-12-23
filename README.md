@@ -11,7 +11,7 @@ Laggieo's stream bot: one C# library that runs inside [Streamer.bot](https://str
 | `src\Defaults` | Messages and banned phrases the bot ships with |
 | `src\Tests` | One test per module |
 | `tools` | Build, gift folder and release scripts |
-| `docs` | Setup guide and command sheet |
+| `docs` | Setup guide |
 | `Streamer.bot` | A clean copy of the app, not in git |
 
 ## Build

@@ -1,14 +1,3 @@
-// Adding a page:
-//  1. Make js/pages/timers.js with `export default async function (page) { ... }`.
-//  2. Add { id, name, load } to the array in js/pages.js, in menu order. The icon is shapes[id] in dom.js.
-//  3. Read your routes with get() and post() from api.js. A refusal is an Error whose message can be shown.
-//  4. Put nodes in page.body, built with section(), option(page, 'focus.workMinutes'), table(), button() from parts.js.
-//  5. option() saves, resets and follows changes by itself. Its name and help come from options.js.
-//  6. page.on('focus', data => ...) runs when the bot pushes that name. page.watch(live, ...) follows a store topic.
-//  7. page.everyMinute(run) and page.everySecond(run) are the only timers. They stop when the page isn't visible.
-//  8. page.keep(stop) runs stop when she leaves the page. Pass page.watch, not topic.watch, and you rarely need it.
-//  9. page.target is what a search result pointed at. Give that row data-target and the page scrolls to it.
-// 10. Viewer counts and stats go in number(text) from format.js, so Hide numbers can blank them.
 
 const listeners = new Map();
 

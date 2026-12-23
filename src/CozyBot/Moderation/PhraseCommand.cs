@@ -4,7 +4,6 @@ using System.Linq;
 
 namespace CozyBot
 {
-    // !phrase ban "text" and !phrase allow "text", for mods.
     sealed class PhraseCommand
     {
         readonly Moderator moderator;
@@ -34,7 +33,7 @@ namespace CozyBot
             AddResult result = Lists.Check(new[] { term }, list, false);
             if (result.Refused.Count > 0) { call.Reply("phraseInvalid"); return; }
             if (result.Broad.Count > 0) { call.Reply("phraseBroad"); return; }
-            // Banning it takes back an earlier !phrase allow.
+            // Undoes an earlier allow.
             List<Term> allowed = Lists.TermsOf(0).Where(t => IsSame(t.Text, text)).ToList();
             if (allowed.Count > 0) Lists.DeleteTerms(0, new HashSet<int>(allowed.Select(t => t.Id)));
             if (result.Added.Count > 0) Lists.Add(list.Id, result.Added, true);

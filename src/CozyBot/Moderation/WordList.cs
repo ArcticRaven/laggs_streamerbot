@@ -12,7 +12,6 @@ namespace CozyBot
     public sealed class WordList : FilterOptions
     {
         public const string Hate = "hate";
-        // What mods ban with !phrase.
         public const string FromChat = "chat";
 
         public WordList()
@@ -88,7 +87,6 @@ namespace CozyBot
         }
     }
 
-    // A list ready for checking messages. Made again whenever the list changes.
     public sealed class ReadyList
     {
         const int SlowestPatternMs = 50;

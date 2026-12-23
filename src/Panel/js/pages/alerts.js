@@ -48,7 +48,6 @@ function overlay(page, first) {
   return { note, node };
 }
 
-// The pictures on disk, for the section below and for the picker of every alert.
 function library(first) {
   let all = first;
   const watchers = [];
@@ -182,7 +181,6 @@ const textHelp = {
 
 function redeems(page) {
   let rewards;
-  // Asked once per visit. Twitch's own list changes rarely.
   const find = async text => {
     rewards ??= await get('redeems/rewards');
     const typed = text.toLowerCase();

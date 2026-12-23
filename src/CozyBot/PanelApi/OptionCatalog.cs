@@ -7,7 +7,6 @@ using Newtonsoft.Json.Linq;
 
 namespace CozyBot
 {
-    // Every option the panel may read or change, by path, with the limits its fields show.
     // Options inside a list are named with a star: "scenes.*.minutes".
     sealed class OptionCatalog
     {

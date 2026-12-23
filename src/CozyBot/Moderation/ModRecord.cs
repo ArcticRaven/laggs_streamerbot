@@ -7,7 +7,6 @@ using Streamer.bot.Common.Events;
 
 namespace CozyBot
 {
-    // What is kept about a person for her and her mods: written notes, and what Twitch reports.
     public sealed class ModRecord : Module
     {
         const int LongestNote = 400;
@@ -82,7 +81,6 @@ namespace CozyBot
             else if (kind == "warning") viewer.Warnings = Math.Max(0, viewer.Warnings + change);
         }
 
-        // A removed message no longer counts against someone.
         internal static void Uncount(Bot bot, ModEntry entry)
         {
             if (entry.Action is not ("deleted" or "timeout") || bot.Viewers.Find(entry.Viewer) is not Viewer viewer) return;
@@ -99,7 +97,6 @@ namespace CozyBot
             if (text.Length > LongestNote) { call.Reply("moderationNoteLong", "length", text.Length.ToString(CultureInfo.InvariantCulture)); return; }
             PersonFinder.Find(Bot, call, call.Input.Substring(0, space), (key, login, name) =>
             {
-                // Her panel only opens the record of someone with a viewer row.
                 if (Bot.Viewers.Find(key) == null) Bot.Viewers.See(key, login, name);
                 Write(key, login, call.Message.Name, text);
                 call.Reply("moderationNoteSaved", "target", name);

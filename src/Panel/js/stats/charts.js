@@ -5,7 +5,6 @@ import { elapsed, show } from './shared.js';
 
 const percent = share => share * 100 + '%';
 
-// A round step, so that the middle of the scale is a whole number of viewers.
 function roundUp(number) {
   const size = 10 ** Math.floor(Math.log10(Math.max(1, number)));
   return [1, 2, 3, 4, 5, 6, 8, 10].find(n => n * size >= number) * size;
@@ -13,7 +12,6 @@ function roundUp(number) {
 
 const plotTop = 12, plotHeight = 100, lane = 122, chartHeight = 146;
 
-// Minutes the bot missed leave a gap in the line.
 function linePath(viewers, top) {
   let path = '', drawing = false;
   viewers.forEach((value, minute) => {
@@ -102,7 +100,6 @@ export function goalBar(share, reached) {
 export const days = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
 const dayTop = 18, hourHeight = 11, dayMinutes = 1440;
 
-// A stream that runs past midnight continues at the top of the next day.
 function pieces(stream) {
   const day = days.indexOf(stream.day), end = stream.startMinute + stream.lengthMinutes;
   const first = { day, from: stream.startMinute, to: Math.min(end, dayMinutes) };

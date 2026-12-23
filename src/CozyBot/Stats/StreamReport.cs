@@ -36,7 +36,6 @@ namespace CozyBot
         public List<MarkerPoint> Before;
     }
 
-    // One stream: its numbers against her usual ones, the viewer line, and the dips in it.
     sealed class StreamReport
     {
         const int MinEarlier = 5;

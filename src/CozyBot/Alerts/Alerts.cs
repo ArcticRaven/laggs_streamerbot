@@ -5,15 +5,12 @@ using Streamer.bot.Common.Events;
 
 namespace CozyBot
 {
-    // Silent alerts on the OBS overlay, one at a time.
     public sealed class Alerts : Module
     {
         const int MaxWaiting = 10;
 
-        // Gives the overlay room to load a picture and fade out before the next card.
         static readonly TimeSpan Gap = TimeSpan.FromSeconds(1);
 
-        // Kinds whose events carry a number that her minimum can be compared with.
         static readonly HashSet<string> Counted = new() { "resub", "giftBomb", "bits", "raid" };
 
         static readonly string[] Samples =
@@ -50,7 +47,6 @@ namespace CozyBot
             });
             Bot.On(EventType.TwitchGiftBomb, e =>
             {
-                // Its one gift has an alert of its own.
                 if (e.Number("gifts") != 1) Show("giftBomb", About(e, e.Number("gifts"), "count", e.Text("gifts")));
             });
             Bot.On(EventType.TwitchCheer, e =>

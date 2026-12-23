@@ -4,7 +4,6 @@ using LiteDB;
 
 namespace CozyBot
 {
-    // One row per person, kept for life. Clearing old stream detail never changes these totals.
     public sealed class Viewer
     {
         [BsonId] public string Key { get; set; }

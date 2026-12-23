@@ -61,7 +61,7 @@
   },
   "moderationNoteHelp": {
     "group": "Tools and errors",
-    "name": "Mod note without text",
+    "name": "How to use !note",
     "variants": ["Try: !note @name what happened"]
   },
   "moderationNoteLong": {
@@ -96,7 +96,7 @@
   },
   "phraseHelp": {
     "group": "Tools and errors",
-    "name": "!phrase, how to use",
+    "name": "How to use !phrase",
     "variants": ["Try: !phrase ban \"text\" or !phrase allow \"text\""]
   },
   "phraseBanned": {

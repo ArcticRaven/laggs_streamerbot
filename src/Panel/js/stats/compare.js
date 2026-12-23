@@ -4,7 +4,6 @@ import { empty, section } from '../parts.js';
 import { ranges } from './charts.js';
 import { elapsed, exportButton, fold, labelled, metricSelect, select, show, streamLinks } from './shared.js';
 
-// Kept while the panel is open, so Back from a report returns to the same comparison.
 const picked = { metric: 'typicalViewers', by: 'type' };
 
 export function compare(page, stats) {

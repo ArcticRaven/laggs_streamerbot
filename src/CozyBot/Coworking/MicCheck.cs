@@ -5,7 +5,6 @@ using Streamer.bot.Common.Events;
 
 namespace CozyBot
 {
-    // Tells her when the mic she picked has been muted in OBS for a while.
     public sealed class MicCheck : Module
     {
         const string MutedField = "inputMuted";

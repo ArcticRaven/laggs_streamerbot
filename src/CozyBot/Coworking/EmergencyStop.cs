@@ -5,7 +5,6 @@ using System.Threading;
 
 namespace CozyBot
 {
-    // !endstream, for people Laggieo picked one by one.
     public sealed class EmergencyStop : Module
     {
         static readonly TimeSpan ConfirmTime = TimeSpan.FromSeconds(30);
@@ -101,7 +100,6 @@ namespace CozyBot
             Tell(call.Message, added ? "endstreamAllowed" : "endstreamAlready", "target", person.Name);
         });
 
-        // A name on the list is taken off even if the account is gone from Twitch.
         void Remove(Call call, string login)
         {
             string name = login.TrimStart('@');
@@ -123,7 +121,7 @@ namespace CozyBot
             else Tell(her, "endstreamList", "names", Words.List(Bot.People.Enders.Values));
         }
 
-        // The people allowed here may have no other role, and their answers must come through while the bot is muted.
+        // Replies even while the bot is muted.
         void Tell(ChatMessage to, string key, params string[] values)
         {
             if (Bot.Wording.Pick(key, to.Platform, values) is string text) Chat.Send(to.Platform, text, Voice.Tool, to.Id);

@@ -13,7 +13,6 @@ namespace CozyBot
         const int MaxAnswer = 25;
         const int LongestPollSeconds = 1800;
         const int MaxMuteMinutes = 1440;
-        // Leaves room for the sentence around the list within 480 and 200 characters.
         const int TwitchListLength = 420;
         const int YouTubeListLength = 160;
 
@@ -61,7 +60,6 @@ namespace CozyBot
             && (message.Platform == Platform.Twitch || command.YouTube)
             && (!command.LiveOnly || Bot.Live.IsLive)
             && (command.Name != "rules" || HasRules())
-            // Everyone may type these two, but only to hear that the list is hers.
             && (command.Name is not ("task" or "done") || message.Is(Roles.Streamer))
             && Bot.Router.MayUse(command, message);
 

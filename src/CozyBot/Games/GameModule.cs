@@ -4,7 +4,6 @@ using LiteDB;
 
 namespace CozyBot
 {
-    // The base of every later game.
     public abstract class GameModule : Module
     {
         readonly List<string> commands = new();
@@ -13,7 +12,6 @@ namespace CozyBot
 
         public abstract string Name { get; }
 
-        // One short sentence for the panel.
         public abstract string Description { get; }
 
         // The game's script in the panel's js/pages folder, without .js. Null when it has no page.

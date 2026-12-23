@@ -101,7 +101,6 @@ namespace CozyBot
             });
         }
 
-        // Also runs for shoutouts someone made by hand on Twitch.
         void Sent(string login)
         {
             DateTime now = DateTime.UtcNow;

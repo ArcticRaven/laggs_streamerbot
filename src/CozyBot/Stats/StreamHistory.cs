@@ -37,7 +37,6 @@ namespace CozyBot
 
         public StreamHistory(Bot bot) => this.bot = bot;
 
-        // A stream that was running for a few minutes, or that she left out, isn't a chance to come back.
         static bool CouldAttend(StreamRecord stream) =>
             stream.EndUtc != null && !stream.Exclude && stream.LengthMinutes >= MinMinutes;
 
@@ -65,7 +64,6 @@ namespace CozyBot
             return past;
         }
 
-        // The stream on air now, worked out from what is saved so far and not kept.
         public async Task<PastStream> LoadRunning(int id, StreamRows rows)
         {
             StreamRecord stream = await bot.Loop.Ask(() => bot.Store.Streams.FindById(id)).ConfigureAwait(false);
@@ -87,7 +85,6 @@ namespace CozyBot
             return new HashSet<string>(rows.Where(a => FigureMaker.Attended(a, minutes)).Select(a => a.Viewer));
         }
 
-        // The streams people had a chance to attend, newest first.
         public static IEnumerable<PastStream> Attendable(IEnumerable<PastStream> past) => past.Reverse().Where(p => CouldAttend(p.Record));
 
         LiteDB.ILiteCollection<StreamFigures> Collection => bot.Store.Of<StreamFigures>("streamfigures");

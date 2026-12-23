@@ -4,7 +4,6 @@ svg.chart { display: block; width: calc(100% - 44px); margin: 2px 4px 2px 40px; 
 .hide-numbers .chart .num { fill: transparent; }
 .plot { overflow: visible; }
 .grid { stroke: rgb(93 86 64 / .45); stroke-dasharray: 2 4; stroke-linecap: round; }
-/* The viewer line is a backstitch. */
 .line { fill: none; stroke: var(--teal); stroke-width: 2.2; stroke-dasharray: 7 3; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .dip { fill: var(--red-thread); opacity: .22; }
 .marker { fill: var(--butter); stroke: var(--ink); stroke-width: 1.5; }

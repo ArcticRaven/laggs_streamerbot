@@ -13,11 +13,10 @@ namespace CozyBot
     {
         public string Name;
         public string Find;
-        // How to write it on Twitch, which has no regex.
+        // Spellings for Twitch, which has no regex.
         public List<string> Words;
     }
 
-    // A list as it ships with a version.
     public sealed class ShippedList
     {
         public string Key { get; set; }
@@ -57,7 +56,6 @@ namespace CozyBot
         public string Reason;
     }
 
-    // The word lists and their terms, in memory and in the database.
     public sealed class WordLists
     {
         public const int MostTerms = 10000;
@@ -79,7 +77,6 @@ namespace CozyBot
         ILiteCollection<WordList> ListRows => bot.Store.Of<WordList>("modlists");
         ILiteCollection<Term> TermRows => bot.Store.Of<Term>("modterms");
 
-        // In the order they are checked.
         public IReadOnlyList<ReadyList> Ready => ready;
         public IEnumerable<WordList> All => ready.Select(r => r.List);
 
@@ -124,7 +121,6 @@ namespace CozyBot
         static List<Term> ShippedTerms(ShippedList shipped, int listId) => shipped.Patterns
             .Select(p => new Term { ListId = listId, Match = TermMatch.Pattern, Text = p.Find, Phrase = p.Name, Words = p.Words }).ToList();
 
-        // Counts of terms that stay are kept.
         void ReplaceTerms(int listId, List<Term> fresh)
         {
             foreach (Term old in TermsOf(listId))
@@ -255,7 +251,6 @@ namespace CozyBot
             return copy;
         }
 
-        // Puts checked terms into a list that was just created.
         public void Fill(WordList list, IEnumerable<Term> fresh)
         {
             var rows = fresh.ToList();
@@ -273,7 +268,6 @@ namespace CozyBot
             Drop(id);
         }
 
-        // Without the list there would be no way left to take its terms off Twitch.
         void RefuseWhileSent(int id)
         {
             if (bot.Store.Of<SentTerm>("modsent").Exists(s => s.ListId == id))
@@ -369,7 +363,7 @@ namespace CozyBot
             return text.Split(breaks).Select(t => t.Trim().Trim('\uFEFF')).Where(t => t.Length > 0).ToList();
         }
 
-        // Sorts terms into good, double, refused and too broad. Nothing is saved.
+        // Sorts terms into good, double, refused and too broad. Saves nothing.
         public AddResult Check(IEnumerable<Term> wanted, WordList list, bool broadIsFine)
         {
             var result = new AddResult();

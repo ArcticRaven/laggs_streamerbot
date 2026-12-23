@@ -46,7 +46,6 @@ namespace CozyBot
             return figures;
         }
 
-        // A purge can remove the detail of old streams. Their summary stays.
         void FromTotals(StreamFigures figures)
         {
             StreamTotals totals = stream.Totals;
@@ -133,7 +132,6 @@ namespace CozyBot
 
         static bool CameWith(Attendance person, int from, int to) => person.FirstMinute >= from && person.FirstMinute < to;
 
-        // The first minutes, while people are still arriving, can't stand for a whole stream.
         StreamEvent RaidThatLiftedViewers() => RaidEvents.FirstOrDefault(e =>
             e.Amount >= RaidSize && e.Minute >= BeforeRaid && line.Typical(e.Minute - BeforeRaid, e.Minute) is double before && line.Typical(e.Minute + 1, e.Minute + 11) >= before * RaidRise);
 

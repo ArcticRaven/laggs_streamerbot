@@ -1,4 +1,3 @@
-// What the bot told us, kept current by its event stream. Watchers run only when their value really changed.
 import { get, post } from './api.js';
 import { same } from './dom.js';
 

@@ -13,7 +13,6 @@ namespace CozyBot
         public int StreamId { get; set; }
     }
 
-    // !remind
     public sealed class OnceReminders : Module
     {
         const int MaxWaiting = 10;

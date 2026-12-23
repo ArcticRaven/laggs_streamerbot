@@ -1,4 +1,3 @@
-// The pieces every page is built from. Each takes the page first when it has to stop watching something later.
 import { el, icon, newId, same, setText } from './dom.js';
 import { settings, lights } from './store.js';
 import { choiceName, describe, roleNames } from './options.js';
@@ -161,7 +160,6 @@ export function lookupControl({ find, placeholder, free = false }) {
   };
 }
 
-// A list of short texts. Enter or a comma adds what is typed.
 export function tagControl({ placeholder = 'Add', prefix = '', max = 60, clean = text => text } = {}) {
   let tags = [], save;
   const input = el('input', { type: 'text', placeholder, autocomplete: 'off', spellcheck: false });
@@ -191,7 +189,6 @@ export function tagControl({ placeholder = 'Add', prefix = '', max = 60, clean =
 // A save returns this when she backed out, so no Saved tick shows.
 export const cancelled = Symbol('cancelled');
 
-// A control with its name, help, error, Saved tick, changed dot and reset.
 
 // bare hides the name, for fields in a table or a row that already says it.
 export function field({ label, help, control, save, reset, bare = false, wide = control.wide && !bare }) {
@@ -259,7 +256,6 @@ export function field({ label, help, control, save, reset, bare = false, wide = 
   };
 }
 
-// A field for one option. The right control follows from its value, limits and choices.
 export function option(page, path, more = {}) {
   const about = { ...(path.startsWith('commands.') ? {} : describe(path)), ...more };
   const made = field({
@@ -286,7 +282,6 @@ function controlFor(path, { unit, placeholder }) {
   return textControl({ placeholder });
 }
 
-// Fields that each change one key of a record.
 export const fieldsOf = change => (label, key, control, { help, read = v => v, write = v => v } = {}) => {
   const made = field({ label, help, control, save: value => change({ [key]: read(value) }) });
   return { node: made.node, show: record => made.show(write(record[key])) };
@@ -337,7 +332,6 @@ export const section = (title, ...children) => el('section', {}, el('h2', { text
 export const drawer = (title, about, ...children) => el('details', { class: 'drawer' },
   el('summary', {}, el('h2', { text: title }), icon('open')), el('div', { class: 'inside' }, about && el('p', { class: 'help', text: about }), ...children));
 
-// Gives a node the name that links and search results go to.
 export const anchor = (target, node) => { node.dataset.target = target; return node; };
 
 // A drawer that is only built the first time it opens. build() returns its nodes.
@@ -347,7 +341,6 @@ export function lazyDrawer(title, build) {
   return node;
 }
 
-// Drawers that share one card, with a small name above.
 export const group = (name, ...rows) => el('div', { class: 'group' }, name && el('p', { class: 'group-name', text: name }), el('div', { class: 'rows' }, ...rows));
 
 // { kind: 'main' | 'quiet' | 'danger' }. The button waits for run, and a refusal is shown beside it.
@@ -382,7 +375,6 @@ export function saveButton(text, run) {
 
 export const empty = (text, ...more) => el('div', { class: 'empty' }, el('p', { text }), ...more);
 
-// Shows children only while a connection is there, otherwise one line saying what to connect.
 export function needs(page, light, text, ...children) {
   const note = el('p', { class: 'dim', text });
   const inside = el('div', {}, ...children);
@@ -413,9 +405,7 @@ export function keyed(parent, keyOf, make) {
 }
 
 // columns: [{ name, cell(row) returns text or a node, of(row) is what the cell depends on, number: true }].
-// Becomes stacked cards when narrow.
 // details(row) makes rows open; it is called the first time one does. Returns { node, show(rows), open(key) }.
-// plain rows are one line each, with no column names to read.
 export function table({ label, columns, keyOf, details, none = 'Nothing here yet.', plain = false }) {
   const body = el('tbody', { role: 'rowgroup' });
   const node = el('table', { role: 'table', 'aria-label': label },

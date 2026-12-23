@@ -22,7 +22,6 @@ namespace CozyBot
         public List<string> Words;
     }
 
-    // The full export, for another streamer who uses this bot.
     public sealed class SharedList
     {
         public const string Kind = "cozybot word list";
@@ -40,7 +39,6 @@ namespace CozyBot
         public List<string> Allowed = new();
     }
 
-    // Moves lists in and out: files, and Twitch's own blocked terms.
     sealed class ListSharing
     {
         // Two calls a second keeps well inside Twitch's limits.
@@ -189,7 +187,7 @@ namespace CozyBot
             return list;
         }
 
-        // An imported list starts in Watch, so she can see what it would catch.
+        // Imported lists start in Log only.
         object Confirm(JObject data)
         {
             if (waiting == null || waiting.Id != (string)data["id"]) throw new InvalidValueException("That preview has expired. Choose the file again.");
@@ -254,7 +252,6 @@ namespace CozyBot
             return starting;
         }
 
-        // She can also delete terms on Twitch's own page.
         void ForgetDeleted(int listId, HashSet<string> there)
         {
             foreach (SentTerm gone in Sent.Find(s => s.ListId == listId).Where(s => !there.Contains(s.Text)).ToList()) Sent.Delete(gone.Id);

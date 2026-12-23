@@ -21,7 +21,6 @@ namespace CozyBot
         {
             LinkedListNode<(string What, Action Back)> step = steps.Last;
             if (step == null) return null;
-            // A refused step stays, so she can try again.
             step.Value.Back();
             steps.Remove(step);
             return step.Value.What;

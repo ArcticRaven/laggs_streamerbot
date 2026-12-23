@@ -6,7 +6,6 @@ using Streamer.bot.Common.Events;
 
 namespace CozyBot
 {
-    // Ad messages in chat, the ad nudge, and the next ad on Home.
     public sealed class AdBreaks : Module
     {
         static readonly TimeSpan SameBreak = TimeSpan.FromMinutes(2);
@@ -14,7 +13,6 @@ namespace CozyBot
         DateTime? nextUtc;
         int lengthSeconds;
         int snoozesLeft;
-        // Learned by reading the schedule, and taken back when Twitch refuses a snooze.
         bool canSnooze;
         bool snoozeRefused;
         DateTime messagedForUtc;

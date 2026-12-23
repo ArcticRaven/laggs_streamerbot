@@ -7,7 +7,6 @@ using System.Text.RegularExpressions;
 
 namespace CozyBot
 {
-    // Finds, checks and installs new versions, and goes back to older ones. The loader does the swap itself.
     public sealed class Updater : Module
     {
         const int OldVersionsKept = 5;
@@ -95,7 +94,6 @@ namespace CozyBot
             memory.Add(swap.From, swap.To, swap.Back ? "wentBack" : "updated");
             memory.InstalledUtc = DateTime.UtcNow;
             memory.WaitingForImport = null;
-            // Otherwise the card would offer the version she just left.
             if (swap.Back) memory.Skipped = swap.From;
             result = new { kind = swap.Back ? "wentBack" : "updated", text = (swap.Back ? "Rolled back to " : "Updated to ") + Bot.Version };
         }
@@ -116,7 +114,6 @@ namespace CozyBot
             Push();
         }
 
-        // Quiet when it fails, unless she asked. A version she already said yes to isn't replaced by another.
         internal void Check(bool asked)
         {
             if (!source.IsSetUp || checking || step != null || memory.AfterStream) return;
@@ -159,7 +156,6 @@ namespace CozyBot
             Changed();
         }
 
-        // While she is live this only remembers her yes.
         internal void Install()
         {
             if (memory.Release == null) throw new InvalidValueException("There is no new version to install.");

@@ -5,7 +5,6 @@ using Newtonsoft.Json.Linq;
 
 namespace CozyBot
 {
-    // !watchtime, !followage, !stats, !forgetme and !rememberme.
     public sealed class Lifetime : Module
     {
         const string FollowageOff = "followageRefused";
@@ -34,11 +33,11 @@ namespace CozyBot
             Bot.Hooks.Forgotten += key => followChecked.Remove(key);
         }
 
-        // Mods can put a name after the command. Null means the person who typed it.
+        // Null means the sender.
         static string OtherPerson(Call call) =>
             call.Input.Length > 0 && call.Message.Is(Roles.Mod | Roles.Streamer) ? Viewers.CleanLogin(call.Words[0]) : null;
 
-        // False when there is nobody to tell about, and they have been told so. The viewer is null for someone never counted.
+        // False when there is nobody to tell about. The viewer is null for someone never counted.
         bool FindTarget(Call call, out Viewer viewer, out string name)
         {
             string other = OtherPerson(call);
@@ -87,7 +86,6 @@ namespace CozyBot
             string[] about = Words.About(viewer, "user", name);
             string line = Bot.Wording.Pick("stats", Platform.Twitch, about);
             if (line != null) { Chat.ReplyText(call.Message, line); return; }
-            // Each full line needs numbers this person doesn't have yet.
             string numbers = Words.List(Numbers(viewer));
             if (numbers.Length > 0) call.Reply("statsShort", "user", name, "numbers", numbers);
             else call.Reply("watchtimeNew", "user", name);
@@ -180,7 +178,7 @@ namespace CozyBot
             return null;
         }
 
-        // True when Twitch won't allow the lookup at all, so the command is switched off.
+        // True when Twitch denies the lookup entirely.
         bool Refused(Exception e)
         {
             Bot.Log.Warn("Couldn't look up a follow date: " + e.Message);

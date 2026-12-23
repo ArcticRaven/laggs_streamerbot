@@ -53,7 +53,6 @@ namespace CozyBot
             return text.IndexOfAny(new[] { ',', '"', '\n', '\r' }) < 0 ? text : "\"" + text.Replace("\"", "\"\"") + "\"";
         }
 
-        // The way the page shows it: 58% instead of 0.583333.
         static object Amount(Unit unit, double? value) => unit == Unit.Percent && value is double share ? Math.Round(share * 100) + "%" : value;
 
         public void Write(StreamReport report)

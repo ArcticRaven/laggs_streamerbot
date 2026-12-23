@@ -1,4 +1,3 @@
-// Follows, subs, gifts, bits and raids in words, after a name: "gifted 5 subs".
 import { count, plural } from './format.js';
 
 export function supportText({ kind, amount, detail }) {

@@ -57,7 +57,6 @@ const motifs = {
   star: 'M10 2.500l2.200 5 5.300.5-4 3.600 1.200 5.400L10 14.200 5.300 17l1.200-5.400-4-3.600 5.300-.5z'
 };
 
-// A few motifs embroider themselves after the words in a heading, then fade. Nothing stays behind.
 export function cheer(heading, ...names) {
   const drawn = svg('svg', { viewBox: `0 0 ${names.length * 21} 20`, class: 'cheer', 'aria-hidden': 'true' },
     ...names.map((name, i) => svg('path', { d: motifs[name], pathLength: 1, transform: `translate(${i * 21})` })));

@@ -4,8 +4,6 @@ using System.Linq;
 
 namespace CozyBot
 {
-    // Who is at the current stream. Someone is stored once they count as attending;
-    // until then they are only in memory.
     public sealed class Attendees
     {
         const int EmotesKept = 20;
@@ -42,7 +40,7 @@ namespace CozyBot
 
         public void Raided() => raidMinute = bot.Live.Minute;
 
-        // The row to change for someone who is here now. Null while offline or when they aren't counted.
+        // Null while offline or not counted.
         public Attendance Of(Viewer viewer)
         {
             if (bot.Live.Stream == null || !viewer.Counted) return null;
@@ -101,7 +99,6 @@ namespace CozyBot
             if (changed.Count > 0) bot.Store.Attendance.Upsert(changed);
         }
 
-        // The focus timer counts sessions on the viewer; the difference belongs to this stream.
         void CountFocus(Seat seat)
         {
             if (bot.Viewers.Find(seat.Row.Viewer) is not Viewer viewer) return;

@@ -63,7 +63,7 @@
   },
   "shoutoutHelp": {
     "group": "Tools and errors",
-    "name": "Shoutout, no name given",
+    "name": "Shoutout help",
     "variants": ["Try: !so @name"]
   },
   "streamInfoTitle": {
@@ -131,7 +131,7 @@
   },
   "streamInfoTagsRefused": {
     "group": "Tools and errors",
-    "name": "Tags refused",
+    "name": "Tags not allowed",
     "variants": ["Tags can only have letters and numbers, up to 25 characters each and 10 tags total."]
   },
   "streamInfoModeSet": {
@@ -165,7 +165,7 @@
   },
   "streamInfoUndoNone": {
     "group": "Tools and errors",
-    "name": "Undo, nothing left",
+    "name": "Nothing to undo",
     "variants": ["Nothing to undo."]
   },
   "commandsMarker": {
@@ -181,7 +181,7 @@
   },
   "commandsPollHelp": {
     "group": "Tools and errors",
-    "name": "Poll, wrong shape",
+    "name": "Poll help",
     "variants": ["Try: !poll What next? | Socks | Hat"]
   },
   "commandsPollRunning": {
@@ -213,12 +213,12 @@
   },
   "commandsModRefused": {
     "group": "Tools and errors",
-    "name": "Mod change refused",
+    "name": "Mod change failed",
     "variants": ["That didn’t work. They may be a VIP, banned or already a mod."]
   },
   "commandsModHelp": {
     "group": "Tools and errors",
-    "name": "Mod command, wrong shape",
+    "name": "Mod command help",
     "variants": ["Try: !mod add @name or !mod remove @name"]
   },
   "commandsEditorAdded": {
@@ -258,48 +258,48 @@
   },
   "commandsEditorHelp": {
     "group": "Tools and errors",
-    "name": "Editor command, wrong shape",
+    "name": "Editor command help",
     "variants": ["Try: !editor add @name, !editor remove @name or !editor list"]
   },
   "customSaved": {
     "group": "Tools and errors",
-    "name": "Text command saved",
+    "name": "Custom command saved",
     "placeholders": ["name"],
     "variants": ["Saved !{name}."]
   },
   "customSavedOff": {
     "group": "Tools and errors",
-    "name": "Text command saved, switched off",
+    "name": "Custom command saved, turned off",
     "placeholders": ["name"],
     "variants": ["Saved !{name}. It’s turned off, you can turn it on in the panel."]
   },
   "customRemoved": {
     "group": "Tools and errors",
-    "name": "Text command removed",
+    "name": "Custom command deleted",
     "placeholders": ["name"],
     "variants": ["Deleted !{name}."]
   },
   "customTaken": {
     "group": "Tools and errors",
-    "name": "Text command name taken",
+    "name": "Command name taken",
     "placeholders": ["name"],
     "variants": ["!{name} is already in use."]
   },
   "customMissing": {
     "group": "Tools and errors",
-    "name": "Text command missing",
+    "name": "Command not found",
     "placeholders": ["name"],
     "variants": ["There’s no command called !{name}."]
   },
   "customBuiltIn": {
     "group": "Tools and errors",
-    "name": "Text command is built in",
+    "name": "Built-in command",
     "placeholders": ["name"],
     "variants": ["!{name} is a built-in command. You can turn it off in the panel."]
   },
   "customHelp": {
     "group": "Tools and errors",
-    "name": "Text command, wrong shape",
+    "name": "Custom command help",
     "variants": ["Try: !addcom name text, !editcom name text or !delcom name"]
   }
 }

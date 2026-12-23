@@ -2,7 +2,6 @@ using Newtonsoft.Json.Linq;
 
 namespace CozyBot
 {
-    // What she picked for a view, from the address or from a posted body. Read on the loop.
     sealed class Choices
     {
         readonly Request request;

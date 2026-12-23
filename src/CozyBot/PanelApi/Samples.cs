@@ -3,7 +3,6 @@ using System.Linq;
 
 namespace CozyBot
 {
-    // Made-up names and numbers for previews and test messages.
     static class Samples
     {
         public static readonly Dictionary<string, string> Values = new()

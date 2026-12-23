@@ -3,7 +3,7 @@ using System.Text;
 
 namespace CozyBot
 {
-    // Reads just enough of a WebM file to list its tracks. The file is nested elements: id, size, content.
+    // Reads just enough of a WebM file to list its tracks.
     static class WebM
     {
         const long Header = 0x1A45DFA3;

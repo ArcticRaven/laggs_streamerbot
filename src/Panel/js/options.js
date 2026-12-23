@@ -1,4 +1,3 @@
-// The name, page and help line of every option. Fields and the panel-wide search both read it.
 // path: [page, name, help, unit]
 const list = {
   'general.regularStreams': ['people', 'Streams to count as a regular', '', 'streams'],

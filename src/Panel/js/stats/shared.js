@@ -6,7 +6,6 @@ import { actions, button, saveButton } from '../parts.js';
 export const lockedLine = locked => el('p', { class: 'dim' }, figures(locked.text[0].toUpperCase() + locked.text.slice(1)));
 export const elapsed = minute => Math.floor(minute / 60) + ':' + String(minute % 60).padStart(2, '0');
 
-// The same rounding the bot uses in its sentences.
 export function show(unit, value) {
   if (unit === 'percent') return Math.round(value * 100) + '%';
   if (unit === 'minutes') return plural(Math.round(value), 'minute');

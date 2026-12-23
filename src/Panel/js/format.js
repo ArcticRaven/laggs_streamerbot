@@ -1,4 +1,3 @@
-// Dates, times and numbers the way she reads them.
 import { el } from './dom.js';
 import { settings } from './store.js';
 
@@ -36,8 +35,6 @@ export function clock(seconds) {
   return hours ? hours + ':' + two(minutes) + ':' + two(left % 60) : minutes + ':' + two(left % 60);
 }
 
-// Viewer counts and stats: blank while Hide numbers is on.
 export const number = text => el('span', { class: 'num', text });
 
-// Any number inside a sentence is blanked too while Hide numbers is on.
 export const figures = text => el('span', {}, text.split(/([+-]?\d[\d.,:]*%?(?<![.,:]))/).map((part, i) => i % 2 ? number(part) : part));

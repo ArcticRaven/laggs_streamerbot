@@ -3,7 +3,6 @@ import { el, newId, setText } from '../dom.js';
 import { doneCount, isDone, setDone, steps } from '../first-run.js';
 import { actions, button } from '../parts.js';
 
-// What goes in the First steps drawer. It looks at what is connected as soon as it opens.
 export function firstSteps() {
   const progress = el('p', { role: 'status' });
   const count = () => setText(progress, doneCount() === steps.length ? 'All done.' : doneCount() + ' of ' + steps.length + ' done');

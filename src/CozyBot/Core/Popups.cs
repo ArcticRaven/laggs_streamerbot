@@ -20,8 +20,7 @@ namespace CozyBot
         internal Action Pressed;
     }
 
-    // Silent cards on her screen, repeated as banners on Home. The helper program draws them;
-    // it is started when needed, takes one JSON line per card and exits when idle.
+    // The helper starts when needed, takes one JSON line per card and exits when idle.
     public sealed class Popups
     {
         const int MaxNotes = 5;
@@ -39,7 +38,7 @@ namespace CozyBot
         public bool Paused => PausedUntilUtc > DateTime.UtcNow;
         public IReadOnlyList<Popup> Banners => banners;
 
-        // One of her own wordings. Null when it is off or pop-ups are paused.
+        // Null when the message is off or pop-ups are paused.
         public string NudgeWith(string key, params string[] values) =>
             bot.Wording.Pick(key, Platform.Twitch, values) is string text ? Nudge(text) : null;
 
@@ -55,7 +54,6 @@ namespace CozyBot
             return popup.Id;
         }
 
-        // The outcome of something she just pressed, so it never waits for the gap.
         public void Answer(string text)
         {
             var popup = new Popup { Kind = PopupKind.Nudge, Text = text };
@@ -74,7 +72,6 @@ namespace CozyBot
             return true;
         }
 
-        // Always shown. A second one is added to the card on screen without a second sound.
         // False when the card couldn't be drawn.
         public bool Sos(string text)
         {

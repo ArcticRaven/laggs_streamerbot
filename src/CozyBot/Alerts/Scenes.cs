@@ -6,7 +6,6 @@ using Streamer.bot.Common.Events;
 
 namespace CozyBot
 {
-    // Her rules that switch OBS scenes, or nudge her when one has been on stream for long.
     public sealed class Scenes : Module
     {
         readonly List<Loop.Timer> nudges = new();
@@ -73,7 +72,6 @@ namespace CozyBot
             {
                 if (!rule.On || rule.When != SceneTrigger.SceneLive || rule.Scene != scene) continue;
                 TimeSpan length = TimeSpan.FromMinutes(rule.Minutes);
-                // A time already past was either nudged about or belongs to a rule she just made.
                 if (since + length > DateTime.UtcNow) nudges.Add(Bot.Loop.At(since + length, () =>
                     Bot.Popups.NudgeWith("sceneLong", "scene", scene, "time", Words.Span(length))));
             }

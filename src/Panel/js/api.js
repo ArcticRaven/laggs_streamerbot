@@ -1,4 +1,3 @@
-// Every call to the bot goes through here. Refusals arrive as an Error whose message can be shown to her.
 let key = sessionStorage.getItem('key');
 let session = sessionStorage.getItem('session');
 const afterPost = [];

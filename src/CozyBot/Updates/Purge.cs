@@ -72,7 +72,6 @@ namespace CozyBot
             Viewer viewer = bot.Viewers.Find(typed) ?? bot.Viewers.FindByLogin(typed);
             if (viewer != null) return viewer.Key;
             string login = CozyBot.Viewers.CleanLogin(typed);
-            // Someone removed earlier can still have a mod record.
             return Store.ModLog.FindOne(m => m.Viewer == typed || m.Login == login)?.Viewer
                 ?? Store.ModNotes.FindOne(n => n.Viewer == typed || n.Login == login)?.Viewer
                 ?? throw new InvalidValueException("No viewer found with that name.");
@@ -141,7 +140,6 @@ namespace CozyBot
             DropElsewhere();
         }
 
-        // The events stay for the stream's totals, without the name.
         void BlankEvents(string key)
         {
             List<StreamEvent> events = Store.Events.Find(e => e.Viewer == key).ToList();
@@ -175,7 +173,6 @@ namespace CozyBot
             Store.Viewers.Update(viewer);
         }
 
-        // The counts come down with the entries, or the panel would show timeouts it has no entry for.
         void OldModRecords()
         {
             DateTime cutoff = Cutoff;

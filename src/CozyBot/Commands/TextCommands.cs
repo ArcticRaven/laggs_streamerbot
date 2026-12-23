@@ -28,7 +28,6 @@ namespace CozyBot
         };
     }
 
-    // Commands that answer with a text, made in chat or in the panel.
     public sealed class TextCommands : Module
     {
         const int MaxText = 400;
@@ -118,7 +117,7 @@ namespace CozyBot
 
         static string NullIfEmpty(string text) => text.Length == 0 ? null : text;
 
-        // Only a name is repeated, so nobody can make the bot post a link for them.
+        // Only repeats names, so nobody can make the bot post a link.
         static string TargetOf(Call call)
         {
             string typed = call.Words.FirstOrDefault()?.TrimStart('@') ?? "";

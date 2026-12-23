@@ -45,7 +45,7 @@ namespace CozyBot
             return read;
         }
 
-        // Writes beside the file and swaps it in, so a crash or power cut can't leave half a file.
+        // Writes a temp file and swaps it in, so a crash can't corrupt it.
         public static void WriteFile(string path, object value) => WriteText(path, Write(value, true));
 
         public static void WriteText(string path, string text)

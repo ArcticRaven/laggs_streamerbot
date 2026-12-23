@@ -19,7 +19,6 @@ namespace CozyBot
         public bool On { get; set; } = true;
         public List<string> Variants { get; set; } = new();
         public List<string> YouTube { get; set; } = new();
-        // The default she saw when she changed this.
         public List<string> BasedOn { get; set; }
     }
 
@@ -46,7 +45,6 @@ namespace CozyBot
         public IReadOnlyDictionary<string, MessageDefault> Defaults => defaults;
         public bool IsChanged(string key) => changed.ContainsKey(key);
 
-        // A new version changed the default under her own wording.
         public bool DefaultUpdated(string key) =>
             changed.TryGetValue(key, out MessageText text) && text.BasedOn != null && !text.BasedOn.SequenceEqual(defaults[key].Variants);
 
@@ -136,7 +134,6 @@ namespace CozyBot
                 lastUsed[key] = index;
                 return line;
             }
-            // Repeating the last one is better than saying nothing.
             return count > 1 && last >= 0 && last < count ? Fill(variants[last], values) : null;
         }
 

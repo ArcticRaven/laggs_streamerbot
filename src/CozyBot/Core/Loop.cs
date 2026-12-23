@@ -7,7 +7,6 @@ using System.Threading.Tasks;
 namespace CozyBot
 {
     // One thread runs every event, timer and panel request, so modules need no locks.
-    // It sleeps until work arrives or the next timer is due.
     public sealed class Loop
     {
         readonly BlockingCollection<Action> queue = new();
@@ -77,7 +76,6 @@ namespace CozyBot
             });
         }
 
-        // For panel routes that wait on something slow.
         public Task<object> Later(Func<object> work) => Task.Run(work);
 
         // The timer methods may only be called on the loop thread or before Start.

@@ -1,4 +1,3 @@
-// Copies the report for whoever looks after the bot. below shows how that went.
 import { get } from './api.js';
 import { el, setText } from './dom.js';
 import { button } from './parts.js';

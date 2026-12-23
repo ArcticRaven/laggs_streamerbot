@@ -7,7 +7,6 @@ import { lights, settings } from '../store.js';
 const findCategory = text => get('info/categories?q=' + encodeURIComponent(text));
 const typeChoices = blank => [['', blank], ...settings.value('general.streamTypes').map(t => [t, t])];
 
-// A game that talks to the bot lists its commands here.
 export const gameList = games => drawer('Games', null, games.map(g => el('div', {}, el('strong', { text: g.name }), el('p', { class: 'dim', text: g.description }),
   el('p', { text: g.commands.map(c => '!' + c).join(' ') }))));
 
@@ -28,7 +27,6 @@ export function streamTypes(page) {
   const add = el('input', { type: 'text', placeholder: 'New type', 'aria-label': 'New stream type', maxLength: 30, autocomplete: 'off' });
   const save = types => settings.set('general.streamTypes', types);
 
-  // Everything that uses the type follows, past streams too.
   async function rename(from, to) {
     await post('stream-types/rename', { from, to });
     await settings.load();

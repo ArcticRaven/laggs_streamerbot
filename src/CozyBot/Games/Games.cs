@@ -2,7 +2,6 @@ using System.Linq;
 
 namespace CozyBot
 {
-    // Lists the installed games for the panel.
     public sealed class Games : Module
     {
         public Games(Bot bot) : base(bot) { }

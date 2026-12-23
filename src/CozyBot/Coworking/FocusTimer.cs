@@ -234,7 +234,7 @@ namespace CozyBot
             Bot.Web.Push("focus", State());
         }
 
-        // Timers run while offline are for trying things out and count for nobody.
+        // Offline timers don't count.
         void CountSessions()
         {
             if (!Bot.Live.IsLive) return;

@@ -16,7 +16,6 @@ namespace CozyBot
         public bool Whisper;
         // !mod and !editor: the role can't be changed.
         public bool RoleLocked;
-        // Replaces the role check when permission is given person by person.
         public Func<ChatMessage, bool> Only;
     }
 
@@ -47,7 +46,6 @@ namespace CozyBot
         }
     }
 
-    // Finds the command in a message, then checks switch, role and cooldown. Refusals are silent.
     public sealed class Router
     {
         readonly Bot bot;

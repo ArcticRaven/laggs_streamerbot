@@ -94,7 +94,6 @@ namespace CozyBot.Helper
         List<Card> InPlace(Card card, string corner) =>
             stack.Where(s => s.Corner == corner && s.Card.Area == card.Area).Select(s => s.Card).ToList();
 
-        // The oldest cards leave early when the screen is full. Their banners stay on Home.
         void MakeRoom(Card card, string corner)
         {
             List<Card> cards = InPlace(card, corner);
@@ -161,7 +160,7 @@ namespace CozyBot.Helper
             RestIfEmpty();
         }
 
-        // The only sound in the project. Without a playable file the card still shows.
+        // Only !sos plays a sound.
         static void PlaySosSound()
         {
             string file = Path.Combine(Program.Root, "assets", "sounds", "sos.wav");
@@ -172,7 +171,6 @@ namespace CozyBot.Helper
             }
             catch (Exception e) when (e is InvalidOperationException or IOException)
             {
-                // Not a plain WAV, or in use. The card matters more than the sound.
             }
         }
 
@@ -191,7 +189,6 @@ namespace CozyBot.Helper
             }
             catch (IOException)
             {
-                // The bot has gone. Its closed input ends this program.
             }
         }
     }

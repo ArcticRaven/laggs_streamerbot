@@ -24,7 +24,6 @@ export function listRows(page, path, { editor, sort, drawn, ...about }) {
   function refresh() {
     for (const [id, show] of open) if (all()[id]) show(all()[id]); else open.delete(id);
   }
-  // The ones after it move up a place, so the rows are made again and none stays open on the wrong one.
   async function remove(id) {
     await save(all().filter((_, i) => i !== id));
     open.clear();

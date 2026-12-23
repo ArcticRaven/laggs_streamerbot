@@ -1,7 +1,7 @@
 {
   "focusCowork": {
     "group": "Coworking",
-    "name": "How it works",
+    "name": "About coworking",
     "placeholders": ["streamer"],
     "variants": ["We’re coworking! Use !timer to see the timer, !tasks to see {streamer}’s list, and !join to get tagged at breaks."]
   },
@@ -188,7 +188,7 @@
   },
   "taskViewer": {
     "group": "Coworking",
-    "name": "Viewer typed !task",
+    "name": "Viewer used !task",
     "placeholders": ["user", "streamer", "followtime", "watchtime", "streams", "messages", "focus", "since"],
     "variants": ["This is just for {streamer}’s tasks, {user}. Use !tasks to see them."]
   },
@@ -257,7 +257,7 @@
   },
   "endstreamAsk": {
     "group": "Tools and errors",
-    "name": "Emergency stop, are you sure",
+    "name": "Emergency stop, confirm",
     "placeholders": ["user", "streamer"],
     "variants": ["{user}, this will end {streamer}’s stream. Type !endstream yes within 30 seconds to confirm."]
   },
@@ -287,7 +287,7 @@
   },
   "endstreamUnsure": {
     "group": "Tools and errors",
-    "name": "Emergency stop, something failed",
+    "name": "Emergency stop, failed",
     "placeholders": ["user", "streamer"],
     "variants": ["Something went wrong and the stream may still be on. Try reaching {streamer} another way."]
   },
@@ -351,7 +351,7 @@
   },
   "adSnoozeRefused": {
     "group": "Pop-ups",
-    "name": "Snooze refused",
+    "name": "Snooze failed",
     "variants": ["Twitch couldn’t snooze the ad."]
   },
   "nudgeBreak": {

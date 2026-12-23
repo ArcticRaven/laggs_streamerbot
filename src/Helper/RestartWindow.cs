@@ -35,7 +35,6 @@ namespace CozyBot.Helper
                 }
                 catch (Exception e)
                 {
-                    // This window is the only place she can learn that it failed.
                     result = "The restart didn’t work. " + e.Message;
                 }
                 finished = true;

@@ -3,7 +3,6 @@ using System.Collections.Generic;
 
 namespace CozyBot
 {
-    // Everyone who supported this stream, for her to tick off once she has thanked them out loud.
     public sealed class ThankTray
     {
         const int Limit = 500;

@@ -29,7 +29,6 @@ namespace CozyBot
             else if (firstToday && IsRegularToday(viewer)) Welcome(Options.Welcomes.Regulars, "welcomeRegular", viewer);
         }
 
-        // This stream counts for them only when it ends, but they are here now.
         bool IsRegularToday(Viewer viewer) =>
             viewer.Streams + (viewer.LastStreamId == Bot.Live.StreamId ? 0 : 1) >= Options.General.RegularStreams;
 

@@ -6,7 +6,6 @@ using Newtonsoft.Json.Linq;
 
 namespace CozyBot
 {
-    // The Stats page. It never speaks in chat and never shows a pop-up.
     // Each view starts on the loop, reads through StreamHistory, and is worked out on another thread.
     public sealed class StatsPage : Module
     {
@@ -76,7 +75,6 @@ namespace CozyBot
             });
         }
 
-        // Later streams' return rates notice a left-out stream by themselves, so nothing stored has to be cleared here.
         internal object ChangeStream(Request request)
         {
             JObject data = request.Data;
@@ -124,7 +122,6 @@ namespace CozyBot
 
         internal async Task<Suggestions> Suggest(Choices choices)
         {
-            // A tag can be spelled Cozy on one stream and cozy on the next.
             var dismissed = new HashSet<string>(Options.Stats.DismissedSuggestions, StringComparer.OrdinalIgnoreCase);
             return Suggestions.Make(await history.Load().ConfigureAwait(false), choices, dismissed);
         }

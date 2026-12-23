@@ -1,6 +1,6 @@
 namespace CozyBot
 {
-    // The parts share one attendance list. The recorder is first, so the others see up-to-date viewers.
+    // The recorder goes first because the others read what it updates.
     public sealed class Audience : Module
     {
         readonly Module[] parts;

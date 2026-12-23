@@ -3,8 +3,7 @@ using Streamer.bot.Common.Events;
 
 namespace CozyBot
 {
-    // The status lights on Home. Nothing is polled: Streamer.bot's events change them,
-    // and opening the panel asks once more for what has no event.
+    // Updated by Streamer.bot events. Opening the panel refreshes what has no event.
     sealed class Connections
     {
         static readonly TimeSpan AskAgain = TimeSpan.FromSeconds(20);

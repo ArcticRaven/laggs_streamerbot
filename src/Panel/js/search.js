@@ -1,4 +1,3 @@
-// The box at the top of every page: finds any option, message or command and goes to it.
 import { el, newId } from './dom.js';
 import { commands, customCommands, messages, settings } from './store.js';
 import { describe, optionPaths } from './options.js';

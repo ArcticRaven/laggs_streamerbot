@@ -5,7 +5,6 @@ using Streamer.bot.Common.Events;
 
 namespace CozyBot
 {
-    // Thank-yous in chat. Over the limit, names are held and thanked together.
     public sealed class Thanks : Module
     {
         const int FollowsAllowed = 5;
@@ -49,7 +48,6 @@ namespace CozyBot
             Bot.On(EventType.TwitchGiftBomb, e =>
             {
                 int count = e.Number("gifts");
-                // Its one gift is thanked by itself, with the name of who got it.
                 if (count == 1) return;
                 Thank(e, "thanksGiftBomb", "giftbomb", count, e.Text("tier"), "count", count.ToString());
             });
@@ -72,7 +70,6 @@ namespace CozyBot
 
         public override void Stop() => tray.Save();
 
-        // The YouTube module does the talking; the tray lists everyone.
         void AddYouTube(Event e, string kind, int amount, string detail)
         {
             if (Bot.People.IsIgnored(Platform.YouTube, e.Text("userId"), e.Text("userName", e.Text("user")))) return;
@@ -122,7 +119,6 @@ namespace CozyBot
             else tray.Add("cheer", KeyOf(e), NameOf(e), bits, null);
         }
 
-        // A raid is always greeted by itself, even when names are being held.
         void Raid(Event e)
         {
             string name = NameOf(e), login = e.Text("userName"), viewers = e.Number("viewers").ToString();
@@ -192,7 +188,6 @@ namespace CozyBot
             }
         }
 
-        // As many as fit in one chat line.
         List<string> TakeNames()
         {
             var names = new List<string>();

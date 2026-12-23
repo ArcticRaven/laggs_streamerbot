@@ -3,7 +3,6 @@ using System.Collections.Generic;
 
 namespace CozyBot
 {
-    // What a recorded event is called on the page.
     static class Markers
     {
         static readonly Dictionary<string, string> Names = new()

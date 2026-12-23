@@ -36,7 +36,6 @@ namespace CozyBot
             bool perStream = goal.Scope == GoalScope.Stream;
             var all = past.Where(p => !p.Record.Exclude && (p.Comparable || metric.Adds && !perStream)
                 && p.Record.StartUtc >= goal.StartUtc && p.Record.StartUtc < (goal.EndUtc ?? DateTime.MaxValue)).ToList();
-            // A goal that has ended keeps showing its last month.
             DateTime month = MonthOf(goal.EndUtc < DateTime.UtcNow ? goal.EndUtc.Value : DateTime.UtcNow);
             var streams = goal.Scope == GoalScope.Month ? all.Where(p => MonthOf(p.Record.StartUtc) == month).ToList() : all;
             var values = Comparison.Values(streams, metric, choices.RaidAdjusted);
@@ -58,7 +57,6 @@ namespace CozyBot
             return new DateTime(local.Year, local.Month, 1);
         }
 
-        // The end of the stream that first got there, in any month.
         static DateTime? FirstReached(Goal goal, Metric metric, List<PastStream> streams, bool raidAdjusted)
         {
             var values = new List<double>();
@@ -75,7 +73,6 @@ namespace CozyBot
             return null;
         }
 
-        // The newest stream can be without this number, for example when it had no ads.
         static string WhenMeasured(List<PastStream> streams, Metric metric, bool raidAdjusted)
         {
             PastStream measured = streams.FindLast(p => metric.Of(p, raidAdjusted) != null);

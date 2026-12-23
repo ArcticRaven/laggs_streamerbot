@@ -10,7 +10,6 @@ using System.Text.RegularExpressions;
 
 namespace CozyBot
 {
-    // Restarting, starting with Windows, the logs and the report for whoever looks after the bot.
     public sealed class Upkeep : Module
     {
         const int ReportLines = 50;

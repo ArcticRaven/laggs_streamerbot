@@ -1,6 +1,5 @@
 namespace CozyBot
 {
-    // !psst and !sos
     public sealed class MessagesToHer : Module
     {
         const int MaxLength = 200;
@@ -22,7 +21,6 @@ namespace CozyBot
             if (!Bot.Popups.Note(card)) call.Reply("psstFull", Words.About(Bot.Viewers.Find(call.Message.ViewerKey), "user", user));
         }
 
-        // The card is shown even when its wording is switched off.
         void OnSos(Call call)
         {
             string text = Text(call), user = call.Message.Name;

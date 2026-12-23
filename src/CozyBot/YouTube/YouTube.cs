@@ -3,7 +3,6 @@ using Streamer.bot.Common.Events;
 
 namespace CozyBot
 {
-    // Thank-yous for YouTube support, and her Twitch title copied to the YouTube broadcast.
     public sealed class YouTube : Module
     {
         const int MaxTitle = 100;
@@ -27,7 +26,6 @@ namespace CozyBot
             Bot.Live.Ended += () => Bot.SetNotice("youtubeTitle", null);
             Bot.On(EventType.YouTubeBroadcastStarted, _ => StartMirror());
             Bot.On(EventType.TwitchStreamOnline, _ => StartMirror());
-            // The broadcast got its title before the restart.
             Bot.Live.YouTubeRestored += () => Follow(Fit(Bot.Live.Title));
         }
 
@@ -42,7 +40,6 @@ namespace CozyBot
             Chat.SayOn(Platform.YouTube, key, Voice.Automatic, Words.About(viewer, person.Concat(facts).ToArray()));
         }
 
-        // On YouTube alone, the title she gave the broadcast stays until she changes the Twitch one.
         void StartMirror()
         {
             Follow(Bot.Live.OnTwitch ? null : Fit(Bot.Live.Title));

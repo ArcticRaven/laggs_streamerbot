@@ -40,7 +40,6 @@ namespace CozyBot.Tests
         public string Root => root;
         public string Swapped { get; private set; }
 
-        // Lines sent to chat so far.
         public List<string> Said => Streamerbot.Calls.Where(c => c.Name is "SendMessage" or "TwitchReplyToMessage" or "SendYouTubeMessageToLatestMonitored").Select(c => (string)c.Args[0]).ToList();
 
         static string Source([CallerFilePath] string here = "") => Path.GetFullPath(Path.Combine(Path.GetDirectoryName(here), ".."));

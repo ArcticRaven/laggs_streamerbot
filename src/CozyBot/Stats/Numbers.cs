@@ -30,7 +30,6 @@ namespace CozyBot
         public static double? Share(int part, int whole) => whole == 0 ? null : (double)part / whole;
     }
 
-    // Where a set of streams sits: the typical value, the usual range (the middle half) and the extremes.
     sealed class Spread
     {
         public int Count { get; }
@@ -55,7 +54,6 @@ namespace CozyBot
         public bool ClearOf(Spread other) => UsualFrom > other.UsualTo || UsualTo < other.UsualFrom;
     }
 
-    // Sent instead of a result until there is enough to base one on.
     sealed class Locked
     {
         public int Have { get; private set; }

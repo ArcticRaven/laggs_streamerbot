@@ -182,13 +182,13 @@
   },
   "statsShort": {
     "group": "Stream life",
-    "name": "Lifetime stats, when some numbers are missing",
+    "name": "Lifetime stats, short",
     "placeholders": ["user", "numbers"],
     "variants": ["{user}: {numbers}."]
   },
   "forgetmeAsk": {
     "group": "Tools and errors",
-    "name": "Forget me, asking first",
+    "name": "Forget me, confirm",
     "placeholders": ["user"],
     "variants": ["{user}, this permanently deletes your stats. Type !forgetme yes within a minute to confirm."]
   },

@@ -67,7 +67,6 @@ namespace CozyBot
             });
         }
 
-        // Anyone may read. Changes are for Editors and Laggieo, who never wait for the cooldown.
         static bool MayChange(Call call) =>
             call.Message.Platform == Platform.Twitch && call.Message.Is(Roles.Editor | Roles.Streamer);
 
@@ -251,7 +250,6 @@ namespace CozyBot
             return applied;
         }
 
-        // One part failing must not lose track of the parts that did change.
         void Attempt(string what, bool wanted, Action send)
         {
             if (!wanted) return;
@@ -273,7 +271,6 @@ namespace CozyBot
                 if (known) { old.Category = before.Category; old.CategoryId = before.CategoryId; }
             }
             if (applied.Tags != null && !applied.Tags.SequenceEqual(before.Tags)) { now.Tags = applied.Tags; if (known) old.Tags = before.Tags; }
-            // A new category can switch the type too.
             if (Bot.Live.Type != before.Type) { now.Type = Bot.Live.Type; old.Type = before.Type; }
             if (now.IsEmpty()) return;
 
@@ -289,7 +286,6 @@ namespace CozyBot
             Bot.Web.Push("info", State());
         }
 
-        // Runs off the loop.
         GameInfo Closest(string typed)
         {
             return Search(typed).FirstOrDefault();
@@ -321,7 +317,6 @@ namespace CozyBot
             UndoSteps = changes.Count(c => c.CanUndo)
         };
 
-        // What the latest finished stream ended on.
         PinnedCategory LastStreamed()
         {
             StreamRecord last = Store.Streams.Query().Where(s => s.EndUtc != null).OrderByDescending(s => s.Id).FirstOrDefault();

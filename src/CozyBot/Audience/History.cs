@@ -3,7 +3,6 @@ using System.Linq;
 
 namespace CozyBot
 {
-    // Deleting what is kept about one person.
     public sealed class History
     {
         readonly Bot bot;
@@ -37,7 +36,6 @@ namespace CozyBot
             bot.Viewers.Changed(viewer);
         }
 
-        // A kept mod record needs its counts and a name, so those stay behind.
         public void Remove(string key, bool withModRecord)
         {
             Viewer old = bot.Viewers.Find(key);

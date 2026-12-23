@@ -25,10 +25,8 @@ namespace CozyBot
         const int Shown = 5;
         const string ClearedKey = "tasksClearedForStream";
         static readonly TimeSpan HintGap = TimeSpan.FromMinutes(10);
-        // Tasks she added while getting ready are kept when the stream starts.
         static readonly TimeSpan Fresh = TimeSpan.FromHours(12);
 
-        // Everything on the list, finished or not.
         List<HerTask> tasks;
         DateTime nextHintUtc;
 
@@ -42,7 +40,7 @@ namespace CozyBot
         {
             tasks = Rows.Find(t => !t.Hidden).ToList();
             Bot.Live.Started += OnLive;
-            // Stream ids begin again at 1.
+            // Stream ids restart at 1.
             Bot.Hooks.Signaled += name => { if (name == "startOver") Store.SetState(ClearedKey, Bot.Live.StreamId); };
 
             Router router = Bot.Router;
@@ -179,7 +177,6 @@ namespace CozyBot
         static HerTask ByNumber(List<HerTask> open, string number) =>
             int.TryParse(number.TrimStart('#'), out int n) && n >= 1 && n <= open.Count ? open[n - 1] : null;
 
-        // Long tasks are shortened so the whole list fits in one chat line.
         string ListFor(Platform platform, int shown = Shown)
         {
             List<HerTask> open = Open;

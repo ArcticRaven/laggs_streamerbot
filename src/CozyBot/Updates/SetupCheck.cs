@@ -9,7 +9,6 @@ using Streamer.bot.Plugin.Interface.Model;
 
 namespace CozyBot
 {
-    // Tries everything that needs her accounts and says what to do about the rest. It only reads.
     public sealed class SetupCheck : Module
     {
         const string SignInAgain = "Sign in to Twitch again in Streamer.bot and allow all permissions.";
@@ -70,7 +69,6 @@ namespace CozyBot
             };
         }
 
-        // Each thing is tried alone, so one that fails in an unexpected way still leaves the others.
         Line Try(string id, string name, Func<(string State, string Text)> check)
         {
             string state, text;

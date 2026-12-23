@@ -4,7 +4,6 @@ using System.Globalization;
 
 namespace CozyBot
 {
-    // Dates in chat and in Stats, in the language she picked in Settings.
     public static class Dates
     {
         static readonly Dictionary<DateLanguage, (string Culture, string Day, string Year)> Forms = new()

@@ -13,7 +13,6 @@ const about = {
   'Alerts': 'Shown on stream.'
 };
 
-// Every message the bot can say, as a drawer for each group.
 export function messageParts(page) {
   const groups = new Map(order.map(name => [name, []]));
   for (const item of messages.items.values()) {

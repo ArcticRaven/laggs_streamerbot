@@ -19,7 +19,6 @@ async function listen() {
       const reply = await fetch("/overlay/events", { headers: { Authorization: "Bearer " + key }, cache: "no-store" });
       if (reply.ok) await readLines(reply.body);
     } catch {
-      // The bot is closed or restarting. Try again below.
     }
     await pause(wait);
     wait = Math.min(wait * 1.5, LONGEST_WAIT);

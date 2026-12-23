@@ -4,7 +4,6 @@ using System.Globalization;
 
 namespace CozyBot
 {
-    // One Streamer.bot event and its arguments.
     public sealed class Event
     {
         readonly Dictionary<string, object> args;

@@ -5,7 +5,6 @@ using Newtonsoft.Json.Linq;
 
 namespace CozyBot
 {
-    // Copies of her data, and the tool that clears old data.
     public sealed class Backups : Module
     {
         public Backups(Bot bot) : base(bot) { }
@@ -65,7 +64,6 @@ namespace CozyBot
             return new { people, rows, sizeBytes = Store.SizeBytes };
         }
 
-        // Copies made up to now still hold what was removed, this one included. The panel offers to delete them.
         internal object Purge(PurgeChoice choice, string typed)
         {
             RefuseWhileLive("clear old data");

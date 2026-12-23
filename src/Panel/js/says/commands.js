@@ -22,7 +22,6 @@ const columns = [
   { name: 'On', of: r => [r.name, r.on], cell: r => r.toggle() }
 ];
 
-// Her own commands as a card, and the built-in ones as a drawer for each group.
 export async function commandParts(page) {
   const [uses, custom] = await Promise.all([get('commands/uses'), get('commands/custom')]);
   const own = ownCommands(page, uses.counts);

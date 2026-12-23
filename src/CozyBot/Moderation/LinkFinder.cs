@@ -4,7 +4,6 @@ using System.Text.RegularExpressions;
 
 namespace CozyBot
 {
-    // Finds the sites a message links to.
     public static class LinkFinder
     {
         const RegexOptions Style = RegexOptions.CultureInvariant | RegexOptions.IgnoreCase | RegexOptions.Compiled;
@@ -26,7 +25,7 @@ namespace CozyBot
         {
             string folded = TextForm.Fold(text).ToString();
             var sites = new List<string>();
-            // Most messages have none of these, and the patterns are slow by comparison.
+            // Quick check first, the patterns are slow.
             if (folded.IndexOf('.') >= 0 || folded.IndexOf("://", StringComparison.Ordinal) >= 0)
             {
                 foreach (Match link in Full.Matches(folded)) sites.Add(HostOf(link.Value));

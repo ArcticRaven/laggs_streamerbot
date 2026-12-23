@@ -4,7 +4,6 @@ using System.Linq;
 
 namespace CozyBot
 {
-    // A way to sort streams into groups, such as by weekday.
     sealed class Grouping
     {
         public static readonly IReadOnlyList<Grouping> All = new[]
@@ -58,7 +57,6 @@ namespace CozyBot
 
         static IEnumerable<string> One(string group) => string.IsNullOrEmpty(group) ? Array.Empty<string>() : new[] { group };
 
-        // The one that was on longest.
         public static string MainCategory(StreamRecord stream) => stream.Segments
             .GroupBy(s => s.Category)
             .OrderByDescending(g => g.Sum(s => ((s.EndUtc ?? stream.EndUtc ?? DateTime.UtcNow) - s.StartUtc).TotalMinutes))

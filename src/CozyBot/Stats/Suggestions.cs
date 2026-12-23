@@ -16,7 +16,6 @@ namespace CozyBot
         public List<int> OtherStreamIds;
     }
 
-    // Sentences about differences that already happened. Never a prediction.
     sealed class Suggestions
     {
         public const int MinStreams = 8;
@@ -88,7 +87,6 @@ namespace CozyBot
             return measured;
         }
 
-        // One good month can't create a suggestion.
         static bool HoldsInBothHalves(List<(PastStream Stream, double Value)> a, List<(PastStream Stream, double Value)> b, bool higher)
         {
             var starts = a.Concat(b).Select(v => v.Stream.Record.StartUtc).OrderBy(t => t).ToList();
@@ -112,7 +110,6 @@ namespace CozyBot
                 return best;
             });
 
-        // The same text from either side.
         static string Split(Suggestion s) => string.Join(",", s.StreamIds[0] < s.OtherStreamIds[0] ? s.StreamIds : s.OtherStreamIds);
     }
 }

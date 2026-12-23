@@ -203,7 +203,6 @@ namespace CozyBot
             return aside;
         }
 
-        // An update after which older versions can't read the database, and the copy made just before it.
         public sealed class BreakingStep
         {
             public int Schema;

@@ -4,7 +4,6 @@ using Streamer.bot.Common.Events;
 
 namespace CozyBot
 {
-    // Channel point rewards, matched by title, that make the bot do something.
     public sealed class Redeems : Module
     {
         public Redeems(Bot bot) : base(bot) { }
@@ -34,11 +33,10 @@ namespace CozyBot
         void Run(RedeemRule rule, Event e)
         {
             string user = e.Text("user", e.Text("userName"));
-            // What a viewer typed hasn't been through moderation, so only she may see it.
+            // Viewer input isn't moderated here, so only show it to her.
             string input = rule.Action == RedeemAction.Popup ? e.Text("rawInput") : "";
             string text = Wording.Fill(rule.Text, "user", user, "login", e.Text("userName"), "reward", rule.Reward, "input", input);
             if (text.Length == 0) text = Bot.Wording.Pick("alertRedeem", Platform.Twitch, "user", user, "reward", rule.Reward) ?? "";
-            // Without any text there is nothing to show, unless the alert has a picture.
             bool worked = true, hasText = text.Length > 0;
             switch (rule.Action)
             {

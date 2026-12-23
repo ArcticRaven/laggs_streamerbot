@@ -14,7 +14,6 @@ namespace CozyBot
         public string Text;
     }
 
-    // Regulars, people who are nearly regulars, and people who used to come and haven't lately.
     sealed class Community
     {
         public const int StreamsNeeded = 15;

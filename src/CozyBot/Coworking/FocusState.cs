@@ -5,7 +5,6 @@ namespace CozyBot
 {
     public enum FocusPhase { None, Work, Break }
 
-    // Kept under one name in the database, so the timer picks up after a restart.
     public sealed class FocusState
     {
         public const string Key = "focus";

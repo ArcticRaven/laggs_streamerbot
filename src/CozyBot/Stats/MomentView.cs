@@ -15,7 +15,6 @@ namespace CozyBot
         public List<object> Items;
     }
 
-    // What viewers did in the 10 minutes after each kind of event, across streams.
     static class MomentView
     {
         const int MinMoments = 5;

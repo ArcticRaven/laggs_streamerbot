@@ -45,7 +45,6 @@ export default function (page, stats) {
       picker.value = String(report.id);
       note.show(report.note);
       exclude.show(report.exclude);
-      // A new reading while she is live leaves open what she had open.
       const open = [...more.querySelectorAll('.drawer[open] > summary')].map(s => s.textContent);
       const [top, ...drawers] = draw(report);
       body.replaceChildren(top);
@@ -55,7 +54,6 @@ export default function (page, stats) {
   };
 }
 
-// The card every report starts with, then a drawer for each group of numbers.
 function draw(report) {
   const where = [report.type, report.category].filter(Boolean).join(', ');
   const facts = headlines(report), raids = raidPart(report), ads = adPart(report);

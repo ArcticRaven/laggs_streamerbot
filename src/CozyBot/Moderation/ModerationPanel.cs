@@ -7,7 +7,6 @@ using Newtonsoft.Json.Linq;
 
 namespace CozyBot
 {
-    // The Moderation page: lists, terms, test box and log.
     sealed class ModerationPanel
     {
         const int PageSize = 50;
@@ -148,7 +147,6 @@ namespace CozyBot
             return Details(term.ListId);
         }
 
-        // Nothing typed here is kept.
         object Test(JObject data)
         {
             Roles roles = Roles.Everyone | (data["role"]?.ToObject<Roles>(Json.Serializer) ?? Roles.None);
@@ -194,7 +192,6 @@ namespace CozyBot
             return new { Rows = rows.Take(PageSize).Select(m => Row(m, LabelOf(m.Filter, m.ListId))), More = rows.Count > PageSize };
         }
 
-        // Her own dates, such as 2026-05-01.
         static DateTime? Date(string text) => DateTime.TryParseExact(text, "yyyy-MM-dd", CultureInfo.InvariantCulture,
             DateTimeStyles.AssumeLocal | DateTimeStyles.AdjustToUniversal, out DateTime date) ? date : null;
 
@@ -203,7 +200,6 @@ namespace CozyBot
         Term TermOf(ModEntry entry) =>
             entry.ListId == 0 ? null : Lists.TermsOf(entry.ListId).Find(t => !t.Allow && t.Label == entry.Term);
 
-        // Takes the message off the person's record and offers what can be fixed.
         object MarkFine(int id)
         {
             ModEntry entry = Entry(id);

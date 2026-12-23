@@ -3,7 +3,6 @@ using Streamer.bot.Common.Events;
 
 namespace CozyBot
 {
-    // Writes each follow, sub, gift, cheer, raid and so on as an event row and onto the viewer.
     // Streamer.bot's test events get a row without a person, so nobody's lifetime numbers change.
     public sealed class SupportEvents
     {

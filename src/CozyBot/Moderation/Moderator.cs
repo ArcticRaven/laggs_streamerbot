@@ -7,7 +7,6 @@ using Streamer.bot.Common.Events;
 
 namespace CozyBot
 {
-    // One filter or list as it applies right now.
     sealed class Rule
     {
         // links repeats caps symbols emotes list
@@ -27,7 +26,6 @@ namespace CozyBot
         public string Word;
     }
 
-    // One message on its way through the checks.
     sealed class Judged
     {
         public ChatMessage Message;
@@ -38,7 +36,6 @@ namespace CozyBot
         public bool IsTest;
     }
 
-    // Reads every chat message before anything else does.
     public sealed class Moderator : Module
     {
         static readonly TimeSpan PauseLength = TimeSpan.FromMinutes(10);
@@ -162,7 +159,6 @@ namespace CozyBot
         }
 
         // Someone could hide a slur behind an @, so only names the bot has seen are taken out.
-        // Each name is looked up once.
         bool IsSomeone(string name)
         {
             name = name.ToLowerInvariant();
@@ -172,7 +168,6 @@ namespace CozyBot
             return namesInChat[name] = known;
         }
 
-        // The message without emote names and mentions, so neither can trigger a list.
         string Strip(ChatMessage message)
         {
             string text = message.Text;
@@ -319,7 +314,6 @@ namespace CozyBot
             return all >= options.MinLength && odd * 100 >= options.Percent * all;
         }
 
-        // The deletion runs in the background. The log says what really happened.
         void Remove(ChatMessage message, Caught caught)
         {
             Manual.Expect(message.Id);
@@ -422,7 +416,6 @@ namespace CozyBot
         }
     }
 
-    // Messages her mods, AutoMod or Twitch's blocked terms took away, as numbers only.
     sealed class ManualRemovals
     {
         const int MostExpected = 200;
@@ -464,7 +457,6 @@ namespace CozyBot
             });
         }
 
-        // The bot is about to delete this one itself.
         public void Expect(string messageId)
         {
             if (ours.Add(messageId)) order.Enqueue(messageId);

@@ -12,7 +12,6 @@ namespace CozyBot
         public InvalidValueException(string message) : base(message) { }
     }
 
-    // Reads and changes Options by path and keeps settings.json to what differs from the defaults.
     public sealed class Settings
     {
         readonly string file;

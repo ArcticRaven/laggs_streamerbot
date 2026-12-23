@@ -18,7 +18,6 @@ const cover = el('div', { class: 'cover', role: 'status', hidden: true }, coverT
 const app = el('div', { class: 'app' });
 let page, opened;
 
-// Only a narrow dock hides the menu.
 function openMenu(on) {
   app.classList.toggle('menu-open', on);
   menuButton.setAttribute('aria-expanded', String(on));
@@ -88,7 +87,6 @@ async function openPage() {
   if (!found) { place.scrollTop = 0; return; }
   for (let part = found.closest('details'); part; part = part.parentElement.closest('details')) part.open = true;
   found.scrollIntoView({ block: 'center' });
-  // A drawer gets the focus on its own row. Anything else is outlined until she leaves it.
   if (found.matches('details')) return found.firstChild.focus({ preventScroll: true });
   found.querySelector('input:not([disabled]), select, textarea, button')?.focus({ preventScroll: true });
   found.classList.add('found');
@@ -108,7 +106,6 @@ const onEvent = {
   restarting: () => away()
 };
 
-// Several changes in a row need only one read.
 const due = new Set();
 function once(name, read) {
   if (due.has(name)) return;
@@ -135,7 +132,6 @@ const load = () => Promise.all([
   get('updates').then(all => store.updates.set(all))
 ]);
 
-// Stays connected for as long as the page is open. The first line of the stream means the bot is up.
 async function follow() {
   let shown = store.version.value, tries = 0;
   for (;;) {
@@ -193,7 +189,6 @@ async function start() {
     location.reload();
     return;
   }
-  // A game with a page of its own gets a place in the menu.
   for (const { page: id, name } of await get('games')) if (id) pages.push({ id, name, load: () => import('./pages/' + id + '.js') });
   document.body.replaceChildren(app, cover);
   buildShell();

@@ -13,7 +13,6 @@ using System.Threading.Tasks;
 
 namespace CozyBot.Helper
 {
-    // Restarts the Streamer.bot in this folder and no other.
     sealed class Restart
     {
         const int FirstPort = 7676;
@@ -93,19 +92,16 @@ namespace CozyBot.Helper
             if (GoneWithin(ForWindow)) return;
             Try(() => Process.Start(new ProcessStartInfo(app, "/shutdown") { UseShellExecute = false, WorkingDirectory = Path.GetDirectoryName(app) }));
             if (GoneWithin(ForSwitch)) return;
-            // Also ends the /shutdown call when a frozen Streamer.bot never answered it.
             foreach (Process process in Running()) Try(process.Kill);
             GoneWithin(ForKill);
         }
 
-        // It may have closed in between, or Windows may refuse. Run looks again before it starts anything.
         static void Try(Action work)
         {
             try { work(); }
             catch (Exception e) when (e is InvalidOperationException || e is Win32Exception) { }
         }
 
-        // Closing normally saves too. This is for a frozen window with a bot that still answers.
         void AskToSave()
         {
             string keyFile = Path.Combine(Program.Root, "data", "panel.key");

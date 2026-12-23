@@ -90,7 +90,6 @@ namespace CozyBot.Helper
 
         int Px(int size) => (int)Math.Round(size * scale);
 
-        // Sets the text and the height it needs. The caller places the card.
         public void Write(string newText, string newButton)
         {
             text = Text = newText;

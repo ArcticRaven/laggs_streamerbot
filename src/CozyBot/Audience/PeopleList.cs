@@ -8,7 +8,6 @@ using Newtonsoft.Json.Linq;
 
 namespace CozyBot
 {
-    // The People page: viewers, her mods, Editors, who may end the stream, ignored accounts.
     public sealed class PeopleList : Module
     {
         const int MaxPage = 200;
@@ -67,14 +66,12 @@ namespace CozyBot
 
         static int Number(string text, int fallback) => int.TryParse(text, out int number) ? number : fallback;
 
-        // People who opted out have no name to show, and those she opted back in have none until they are seen again.
         ILiteQueryable<Viewer> Matching(string search)
         {
             ILiteQueryable<Viewer> viewers = Store.Viewers.Query().Where(v => v.OptOut == false && v.Name != null);
             return search.Length == 0 ? viewers : viewers.Where(v => v.Login.Contains(search) || v.Name.Contains(search));
         }
 
-        // Someone who asked to be forgotten can still have a mod record, which keeps the login. Only the full login finds them.
         List<object> OnlyOnRecord(string login)
         {
             if (login.Length == 0) return new List<object>();
@@ -106,7 +103,6 @@ namespace CozyBot
                     v.Removed, v.Timeouts, v.Warnings, v.Bans,
                     editor = Bot.People.Editors.ContainsKey(key), ender = Bot.People.Enders.ContainsKey(key)
                 },
-                // The page reads a gift's detail as who got it, and the row has the tier there.
                 support = Store.Events.Find(e => e.Viewer == key).Where(e => SupportKinds.Contains(e.Kind))
                     .OrderByDescending(e => e.Utc).Take(SupportShown)
                     .Select(e => new { e.Utc, e.StreamId, e.Kind, e.Amount, Detail = e.Kind == "gift" ? null : e.Detail }).ToList(),
@@ -195,7 +191,7 @@ namespace CozyBot
             return Lists();
         }
 
-        // Adds by name, removes by key. The name is checked with Twitch each time, because names change hands.
+        // Checked with Twitch each time because names can change owner.
         object SetListed(Request request, Func<string, string, bool, bool> set)
         {
             if (!(bool)request.Data["on"])
@@ -216,7 +212,7 @@ namespace CozyBot
             if (set(key, name, on)) Bot.Undo.Push("people", () => set(key, name, !on));
         }
 
-        // then runs off the loop thread.
+        // then runs off the loop.
         Task<object> FindThen(string name, Func<Person, object> then)
         {
             if (!Bot.Twitch.Ready) throw new InvalidValueException("Connect Twitch in Streamer.bot first.");

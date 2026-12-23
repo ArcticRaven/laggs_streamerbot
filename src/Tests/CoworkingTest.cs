@@ -37,7 +37,6 @@ namespace CozyBot.Tests
                 focus.PhaseOver();
             });
 
-            // Added while getting ready, so going live keeps it.
             test.Say("Laggieo", "!task find the yarn", Her);
             test.GoLive();
             test.Say("Laggieo", "!tasks", Her);

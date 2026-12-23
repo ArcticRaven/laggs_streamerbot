@@ -22,7 +22,6 @@ namespace CozyBot
         public string Text;
     }
 
-    // Groups of streams side by side for one number.
     sealed class Comparison
     {
         public const int MinStreams = 5;
@@ -37,7 +36,6 @@ namespace CozyBot
         public List<ComparedGroup> Groups;
         public List<ComparedPair> Pairs;
 
-        // Complete, long enough, not left out, and inside the range.
         public static List<PastStream> Comparable(IEnumerable<PastStream> past, DateTime fromUtc, DateTime toUtc) =>
             past.Where(p => p.Comparable && p.Record.StartUtc >= fromUtc && p.Record.StartUtc < toUtc).ToList();
 

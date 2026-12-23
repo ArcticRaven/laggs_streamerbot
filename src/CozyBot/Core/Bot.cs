@@ -75,10 +75,8 @@ namespace CozyBot
         public Hooks Hooks { get; } = new();
         public IReadOnlyList<Module> Modules => modules;
 
-        // Viewer keys in chat right now. The audience recorder keeps this current.
         public HashSet<string> Present { get; } = new();
 
-        // Tests run without the web server.
         internal bool ServePanel { get; set; } = true;
 
         // Moderation sets this. True means the message was removed and nothing else may see it.
@@ -121,7 +119,6 @@ namespace CozyBot
             });
         }
 
-        // Settings are loaded and the loop is running.
         public event Action Started;
 
         public string Health()
@@ -160,7 +157,6 @@ namespace CozyBot
             list.Add(handle);
         }
 
-        // Called on Streamer.bot's threads. False when something failed since the last event.
         public bool Handle(EventType type, Dictionary<string, object> args)
         {
             if (handlers.TryGetValue(type, out List<Action<Event>> list))
@@ -179,7 +175,6 @@ namespace CozyBot
                 SetNotice("errors", "The bot is having problems. Open Settings, Something’s wrong, and copy a report to send for help.");
         }
 
-        // A banner at the top of the panel. Null text removes it.
         public void SetNotice(string id, string text)
         {
             if (text == null) { if (!notices.Remove(id)) return; }

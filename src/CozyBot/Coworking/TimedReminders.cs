@@ -20,7 +20,6 @@ namespace CozyBot
         [BsonIgnore, Newtonsoft.Json.JsonIgnore] public long LinesWhenSent { get; set; }
     }
 
-    // Lines she wrote herself, repeated while she is live.
     public sealed class TimedReminders : Module
     {
         const int MaxLength = 450;

@@ -1,4 +1,3 @@
-// A person's removed messages, timeouts, warnings, bans and notes. Only she sees it.
 import { get, post } from './api.js';
 import { el } from './dom.js';
 import { dateTime, plural, span } from './format.js';

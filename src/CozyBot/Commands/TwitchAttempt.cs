@@ -5,7 +5,6 @@ namespace CozyBot
 {
     static class TwitchAttempt
     {
-        // Runs a Twitch call off the loop. False, null or an exception is told to the person who asked.
         public static void Try<T>(this Call call, Bot bot, Func<T> work, Action<T> done, string refused = "refused") =>
             bot.Loop.Background(work, result =>
             {

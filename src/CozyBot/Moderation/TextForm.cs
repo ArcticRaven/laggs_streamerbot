@@ -5,7 +5,7 @@ using System.Text;
 
 namespace CozyBot
 {
-    // One way of reading a message. Every character remembers where it came from in the text.
+    // One reading of a message. Each character keeps its position in the original.
     public sealed class TextForm
     {
         // Cyrillic, Greek and small-capital letters, each followed by the Latin letter it looks like.
@@ -171,7 +171,6 @@ namespace CozyBot
 
         static bool IsSeparator(char c) => c is ' ' or '.' or '-' or '_';
 
-        // One letter, perhaps repeated or with punctuation around it.
         bool IsSingle(int start, int end)
         {
             while (start < end && !IsWord(chars[start])) start++;
@@ -195,7 +194,6 @@ namespace CozyBot
         }
     }
 
-    // The forms of one message, made when a list first needs them.
     public sealed class TextForms
     {
         readonly string text;
@@ -234,7 +232,6 @@ namespace CozyBot
 
         public List<(string Name, TextForm Form)> For(Strictness strictness) => made[(int)strictness] ??= Make(text, strictness);
 
-        // The spellings a term is looked for in.
         public static List<TextForm> KeysFor(string term, Strictness strictness)
         {
             TextForm folded = TextForm.Fold(term, strictness == Strictness.Strict);

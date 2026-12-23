@@ -6,7 +6,6 @@ using Streamer.bot.Plugin.Interface.Model;
 
 namespace CozyBot
 {
-    // Who counts as what: Editors, people trusted to end the stream, accounts to ignore.
     public sealed class People
     {
         static readonly string[] KnownBots =

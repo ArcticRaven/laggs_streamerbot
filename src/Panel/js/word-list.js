@@ -1,4 +1,3 @@
-// The page of one word list: its rules, terms, allowed phrases and what goes to files or Twitch.
 import { get, post } from './api.js';
 import { el, setText } from './dom.js';
 import { count, date, plural } from './format.js';

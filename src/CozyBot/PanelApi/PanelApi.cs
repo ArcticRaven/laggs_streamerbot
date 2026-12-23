@@ -8,7 +8,6 @@ using Newtonsoft.Json.Linq;
 
 namespace CozyBot
 {
-    // The panel's general routes: state, options, wording, undo, mute and the password lock.
     public sealed class PanelApi : Module
     {
         const int MinPassword = 4;
@@ -30,7 +29,6 @@ namespace CozyBot
                 catalog = new OptionCatalog(Options);
                 connections.Ask();
             };
-            // Chat commands change options too, so every open panel reads them again.
             Bot.Settings.Watch("", () => Bot.Web.Push("settings", null));
 
             Bot.Web.Get("state", r => State());
@@ -109,7 +107,6 @@ namespace CozyBot
             return new { name = to };
         }
 
-        // Everything that points at a type does so by name.
         void RenameType(string from, string to)
         {
             Retype("general.streamTypes", rows => rows);
@@ -157,7 +154,6 @@ namespace CozyBot
         string OwnerOf(string name, Command except) => Bot.Router.All.FirstOrDefault(c => c != except &&
             (c.Name == name || Options.Commands[c.Name].Aliases.Contains(name, StringComparer.OrdinalIgnoreCase)))?.Name ?? OwnerAmongHers(name);
 
-        // Her own commands belong to another module, so they are read from the database as plain rows.
         string OwnerAmongHers(string name) => Store.Of<BsonDocument>("commands_custom").FindAll()
             .FirstOrDefault(c => c["_id"].AsString == name || c["Aliases"].IsArray && c["Aliases"].AsArray.Any(a => a.AsString == name))?["_id"].AsString;
 
@@ -259,7 +255,7 @@ namespace CozyBot
             return Chat.State();
         }
 
-        // Hashing is slow on purpose, so it happens away from the loop.
+        // Hashing is slow, so run it off the loop.
         object SetPassword(Request request)
         {
             string typed = Text(request, "password");

@@ -2,7 +2,6 @@ using System;
 
 namespace CozyBot
 {
-    // Finds the account behind a name someone typed: people seen before first, then Twitch.
     static class PersonFinder
     {
         public static void Find(Bot bot, Call call, string typed, Action<string, string, string> found)

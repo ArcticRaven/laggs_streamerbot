@@ -1,4 +1,3 @@
-// The card about a new version, on Home and on Updates and backup.
 import { post } from './api.js';
 import { el } from './dom.js';
 import { actions, button, confirm } from './parts.js';

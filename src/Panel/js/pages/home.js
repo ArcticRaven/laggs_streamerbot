@@ -20,7 +20,6 @@ export default async function (page) {
     firstStepsLine());
 }
 
-// The top of the stream card: live or not, and anything that isn't connected.
 function status(page) {
   const now = el('h2', { class: 'on-air' }), detail = el('p', { class: 'dim' });
   const drawLive = () => {
@@ -35,7 +34,6 @@ function status(page) {
   page.watch(live, drawLive);
   page.everyMinute(drawLive);
 
-  // Only trouble gets a mention. Opening it lists everything.
   const spot = el('span', { class: 'light' }), said = el('span'), list = el('ul', { class: 'checks', id: newId(), hidden: true });
   const open = el('button', { type: 'button', class: 'connections', 'aria-expanded': 'false', 'aria-controls': list.id, on: { click: () => {
     list.hidden = !list.hidden;
@@ -138,7 +136,6 @@ function focusTimer(page, first) {
   drawPlan();
   for (const path of ['focus.workMinutes', 'focus.breakMinutes']) page.keep(settings.follow(path, drawPlan));
 
-  // The sewn part is a window that slides open over stitches that stay where they are.
   const stitches = el('div', { class: 'stitches' }), sewn = el('div', { class: 'sewn' }, stitches);
   const seam = el('div', { class: 'seam', 'aria-hidden': 'true' }, sewn);
   const tick = () => {
@@ -210,7 +207,6 @@ function taskList(page, first, timer) {
       el('input', { type: 'checkbox', checked: true, on: { change: async () => show(await post('tasks/tick', { id, done: false })) } }), el('span', { text })))
   }));
 
-  // Rows that turn up after the first reading are sewn in, and finishing the last one gets a little embroidery.
   function show(next) {
     const wereOpen = state?.open.length;
     arriving = Boolean(state);
@@ -297,7 +293,6 @@ function theBot(page) {
   const talk = field({ label: 'Bot messages in chat', control: switchControl(), save: async on => on ? chat.set(await post('chat/unmute')) : mute() });
   const quiet = el('p', { class: 'help', role: 'status' });
   const sooner = el('div', { class: 'actions' }, el('span', { class: 'dim', text: 'Just for' }), lengths.map(([minutes, text]) => button(text, () => mute(minutes))));
-  // While something is switched off, Home says so at the top, with the way back.
   const note = run => {
     const text = el('p');
     return { text, node: el('li', { class: 'banner' }, text, button('Turn back on', run)) };

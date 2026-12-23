@@ -3,7 +3,6 @@ using System.Collections.Generic;
 
 namespace CozyBot
 {
-    // How often each command was used this month, for the panel.
     public sealed class CommandUses : Module
     {
         sealed class Tally

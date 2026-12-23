@@ -10,7 +10,6 @@ import report from '../stats/report.js';
 import { exportButton } from '../stats/shared.js';
 import { experiments, goals } from '../stats/trials.js';
 
-// The report of one stream is the page. Everything else waits in a drawer and is read when it opens.
 const more = [
   ['compare', 'Compare streams', [compare, moments]], ['planner', 'Planner', [planner]], ['experiments', 'Experiments', [experiments]],
   ['goals', 'Goals', [goals]], ['community', 'Community', [community]]

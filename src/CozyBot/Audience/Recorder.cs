@@ -5,7 +5,6 @@ using Streamer.bot.Common.Events;
 
 namespace CozyBot
 {
-    // Minute samples, attendance and chat counts, and the totals when a stream ends.
     public sealed class Recorder : Module
     {
         const int GoneAfter = 10;
@@ -51,7 +50,6 @@ namespace CozyBot
             Bot.On(EventType.TwitchSharedChatSessionEnd, e => SetSharedChat(false));
             support.Start();
             Bot.Loop.Every(TimeSpan.FromMinutes(5), UpdatePresent);
-            // By then Live has heard from Twitch and closed a stream that a crash left open.
             Bot.Started += () => Bot.Loop.After(TimeSpan.FromMinutes(1), FinishLeftovers);
         }
 
@@ -123,7 +121,6 @@ namespace CozyBot
         void TakeSample(int minute)
         {
             DateTime now = DateTime.UtcNow;
-            // The last sample is taken when Live already says offline.
             // After a short drop or a restart the same minute can come round twice.
             bool again = last?.Minute == minute;
             if (!again)
@@ -228,7 +225,6 @@ namespace CozyBot
             viewer.Minutes += minutes;
         }
 
-        // Streamer.bot sends the list every 1 to 10 minutes, as she sets it.
         int MinutesSinceList(DateTime now)
         {
             if (creditedUtc is not DateTime from)

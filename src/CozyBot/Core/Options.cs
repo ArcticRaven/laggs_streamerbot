@@ -176,7 +176,7 @@ namespace CozyBot
         public string Image { get; set; } = "";
         [Range(2, 30)] public int Seconds { get; set; } = 6;
         public string Position { get; set; } = "top";
-        // Empty means her handwriting.
+        // Empty uses her font.
         public string Font { get; set; } = "";
         [Range(12, 120)] public int TextSize { get; set; } = 42;
         public string Color { get; set; } = "#ffffff";

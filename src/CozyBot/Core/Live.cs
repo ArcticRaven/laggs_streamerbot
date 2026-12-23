@@ -6,7 +6,6 @@ using Streamer.bot.Plugin.Interface.Model;
 
 namespace CozyBot
 {
-    // What is on air now, and the record of the current stream.
     public sealed class Live
     {
         static readonly TimeSpan ShortDrop = TimeSpan.FromMinutes(10);
@@ -36,7 +35,6 @@ namespace CozyBot
         public event Action Started;
         public event Action Ended;
         public event Action InfoChanged;
-        // A YouTube stream was already on when the bot started. Runs once the title is known.
         public event Action YouTubeRestored;
         public event Action<StreamEvent> Recorded;
 
@@ -59,8 +57,7 @@ namespace CozyBot
         static List<string> TagsOf(Event e) =>
             e.Raw("tags") is IEnumerable<string> tags ? tags.ToList() : e.Text("tagsDelimited").Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries).ToList();
 
-        // Asks what is on air, for when the bot starts or she signs in mid-stream. Twitch goes first,
-        // because it knows when the stream started. An unfinished record stays open until both have answered.
+        // Twitch goes first because it knows the start time. An unfinished record stays open until both have answered.
         public void CatchUp()
         {
             askAgain?.Cancel();
@@ -76,7 +73,6 @@ namespace CozyBot
             }, e =>
             {
                 bot.Log.Warn("Couldn't ask Twitch whether the stream is on: " + e.Message);
-                // Those two need her to sign in again, which asks again too.
                 if (e is not TwitchRefusedException { Status: 401 or 403 }) askAgain = bot.Loop.After(AfterNoAnswer, CatchUp);
                 AskYouTube(false);
             });
@@ -285,13 +281,11 @@ namespace CozyBot
             bot.Web.Push("live", State());
         }
 
-        // Time without a type only counts when there was no other.
         static string LongestType(StreamRecord record) => record.Segments.GroupBy(s => s.Type)
             .OrderByDescending(g => !string.IsNullOrEmpty(g.Key))
             .ThenByDescending(g => g.Sum(s => ((s.EndUtc ?? DateTime.UtcNow) - s.StartUtc).TotalMinutes))
             .First().Key;
 
-        // Past streams follow a type to its new name, so they can still be compared.
         public void RenameType(string from, string to)
         {
             if (Type == from) Type = to;
@@ -312,7 +306,6 @@ namespace CozyBot
             StartUtc = start, Title = Title, Category = Category, CategoryId = CategoryId, Tags = Tags, Type = Type
         };
 
-        // Events outside a stream are not kept.
         public void Record(string kind, string viewer = null, int amount = 0, string detail = null)
         {
             if (Stream == null) return;

@@ -117,7 +117,7 @@ namespace CozyBot
             if (inside.StartsWith(@"\W") || inside.StartsWith(@"\s")) return " ";
             if (inside.StartsWith(@"\d") || inside.StartsWith("0-9")) return Number;
             if (inside.StartsWith(@"\w")) return "…";
-            // A letter says more than the digit standing in for it.
+            // Prefer a letter over the digit that replaces it.
             string plain = inside.Replace("\\", "");
             foreach (char c in plain) if (char.IsLetter(c)) return c.ToString();
             return plain.Length > 0 ? plain[0].ToString() : throw new FormatException();
