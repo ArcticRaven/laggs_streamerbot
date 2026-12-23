@@ -1,0 +1,9 @@
+# App binaries, settings, login tokens, backups and logs
+/Streamer.bot/
+
+/dist/
+/bot/
+/data/
+/work/
+bin/
+obj/

@@ -1,0 +1,19 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net481</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <StreamerBot>$(MSBuildThisFileDirectory)..\Streamer.bot\</StreamerBot>
+    <Version>1.0.0</Version>
+    <Company></Company>
+    <Product>CozyBot</Product>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <BaseIntermediateOutputPath Condition="'$(Only)' != ''">$(MSBuildProjectDirectory)\obj\$(Only)\</BaseIntermediateOutputPath>
+    <BaseOutputPath Condition="'$(Only)' != ''">$(MSBuildProjectDirectory)\bin\$(Only)\</BaseOutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

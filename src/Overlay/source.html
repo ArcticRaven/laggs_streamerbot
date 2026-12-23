@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CozyBot alerts</title>
+</head>
+<body>
+<script>
+  // OBS never retries an address that didn't answer, so this local page waits for the bot.
+  const bot = 'http://127.0.0.1:__PORT__';
+  async function tryBot() {
+    try {
+      await fetch(bot + '/ping', { mode: 'no-cors', cache: 'no-store' });
+      location.replace(bot + '/overlay/#__KEY__');
+    } catch {
+      setTimeout(tryBot, 2000);
+    }
+  }
+  tryBot();
+</script>
+</body>
+</html>

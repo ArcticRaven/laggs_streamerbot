@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>CozyBot</RootNamespace>
+    <DefaultItemExcludes>$(DefaultItemExcludes);bin\**;obj\**</DefaultItemExcludes>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Streamer.bot.Plugin.Interface"><HintPath>$(StreamerBot)Streamer.bot.Plugin.Interface.dll</HintPath></Reference>
+    <Reference Include="Streamer.bot.Common"><HintPath>$(StreamerBot)Streamer.bot.Common.dll</HintPath></Reference>
+    <Reference Include="Twitch.Common"><HintPath>$(StreamerBot)Twitch.Common.dll</HintPath></Reference>
+    <Reference Include="LiteDB"><HintPath>$(StreamerBot)LiteDB.dll</HintPath></Reference>
+    <Reference Include="Newtonsoft.Json"><HintPath>$(StreamerBot)Newtonsoft.Json.dll</HintPath></Reference>
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Update="@(Reference)" Private="false" />
+    <PackageReference Include="ILRepack" Version="2.0.34" PrivateAssets="all" GeneratePathProperty="true" />
+    <InternalsVisibleTo Include="CozyBot.Tests" />
+  </ItemGroup>
+
+  <!-- dotnet build -p:Only=Moderation compiles Core plus one module folder. -->
+  <ItemGroup Condition="'$(Only)' != ''">
+    <Compile Remove="**\*.cs" />
+    <Compile Include="Core\**\*.cs" />
+    <Compile Include="$(Only)\**\*.cs" Exclude="Core\**\*.cs" />
+  </ItemGroup>
+
+  <Target Name="MergeLibraries" AfterTargets="Build" Condition="'$(Configuration)' == 'Release' And '$(Only)' == ''">
+    <Exec Command="&quot;$(PkgILRepack)\tools\ILRepack.exe&quot; /internalize /ndebug /target:library /lib:&quot;$(StreamerBot.TrimEnd('\'))&quot; /out:&quot;$(OutDir)merged\CozyBot.dll&quot; &quot;$(OutDir)CozyBot.dll&quot; &quot;$(StreamerBot)LiteDB.dll&quot; &quot;$(StreamerBot)Newtonsoft.Json.dll&quot;" StandardOutputImportance="low" />
+  </Target>
+</Project>

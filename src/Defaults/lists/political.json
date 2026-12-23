@@ -1,0 +1,21 @@
+{
+  "key": "political",
+  "version": 1,
+  "order": 2,
+  "name": "Political topics",
+  "strictness": "plain",
+  "exempt": ["mod", "editor"],
+  "scope": "always",
+  "note": true,
+  "hidden": false,
+  "terms": [
+    "trump", "donald trump", "jd vance", "biden", "joe biden", "kamala", "kamala harris", "obama", "newsom", "desantis",
+    "bernie sanders", "maga", "make america great again", "republican", "republicans", "democrat", "democrats", "democratic party", "gop",
+    "starmer", "keir starmer", "badenoch", "kemi badenoch", "farage", "nigel farage", "ed davey", "boris johnson", "tory", "tories",
+    "labour party", "labour government", "conservative party", "lib dem", "lib dems", "liberal democrats", "reform uk", "green party",
+    "putin", "netanyahu", "election", "elections", "presidential", "midterm elections", "who did you vote for", "who are you voting for",
+    "left wing", "right wing", "leftist", "leftists", "far right", "far left", "brexit", "abortion", "gun control",
+    "pro life", "pro choice", "border wall", "mass deportation", "mass deportations", "gaza", "hamas"
+  ],
+  "allowed": ["trump card", "trump cards", "trump suit", "no trump"]
+}

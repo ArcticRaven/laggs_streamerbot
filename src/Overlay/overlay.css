@@ -1,0 +1,75 @@
+@font-face { font-family: Laggieo; src: url(/laggieo.ttf); }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+}
+
+#stage {
+  box-sizing: border-box;
+  height: 100%;
+  padding: 4vh 3vw;
+  display: grid;
+  justify-items: center;
+  align-items: start;
+}
+
+#stage[data-position^="bottom"] { align-items: end; }
+#stage[data-position="center"] { align-items: center; }
+#stage[data-position$="Left"] { justify-items: start; }
+#stage[data-position$="Right"] { justify-items: end; }
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 400ms ease-out, transform 400ms ease-out;
+}
+
+.card.shown {
+  opacity: 1;
+  transform: none;
+}
+
+.picture {
+  display: block;
+  max-width: 50vw;
+  max-height: 45vh;
+  object-fit: contain;
+}
+
+.text {
+  box-sizing: border-box;
+  max-width: 60vw;
+  padding: 0.5em 0.95em 0.55em;
+  border-radius: 0.5em;
+  background: #2b302a;
+  font-family: Laggieo, "Segoe UI", sans-serif;
+  font-weight: 400;
+  line-height: 1.25;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+/* A card with its own size places each layer by percent, one on top of the other. */
+.card.sized {
+  display: block;
+  position: relative;
+}
+
+.sized > * {
+  position: absolute;
+  max-width: none;
+  max-height: none;
+}
+
+.sized > .text {
+  padding: 0;
+  background: none;
+}

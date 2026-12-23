@@ -1,0 +1,22 @@
+{
+  "key": "sexual",
+  "version": 1,
+  "order": 1,
+  "name": "Sexual topics",
+  "strictness": "plain",
+  "exempt": ["mod", "editor"],
+  "scope": "always",
+  "note": true,
+  "hidden": false,
+  "terms": [
+    "sex", "sexy", "sexual", "sexting", "have sex", "horny", "nude", "nudes", "send nudes", "naked pics", "nsfw",
+    "porn", "porno", "pornography", "hentai", "rule34", "rule 34", "xxx", "pornhub", "xvideos", "xhamster", "xnxx", "onlyfans",
+    "only fans", "fansly", "chaturbate", "boob", "boobs", "boobies", "tits", "titties", "titty", "nipple", "nipples",
+    "penis", "dick", "dicks", "dick pic", "cock", "cocks", "vagina", "pussy", "clit", "blowjob", "blowjobs", "blow job",
+    "handjob", "hand job", "deepthroat", "rimjob", "orgasm", "orgasms", "masturbate", "masturbating", "masturbation",
+    "jerk off", "jerking off", "jack off", "wank", "wanking", "fap", "fapping", "cum", "cumming", "cumshot", "creampie",
+    "gangbang", "threesome", "bdsm", "dildo", "dildos", "vibrator", "buttplug", "butt plug", "erection", "boner",
+    "milf", "slut", "sluts", "whore", "whores", "show feet", "feet pics", "take it off", "take your top off", "show us your body"
+  ],
+  "allowed": ["moby dick", "dick van dyke", "magna cum laude", "summa cum laude", "cum laude", "sex and the city", "pussy willow", "pussy cat", "take it off the"]
+}

@@ -1,0 +1,13 @@
+{
+  "refused": {
+    "group": "Tools and errors",
+    "name": "Twitch refused something",
+    "variants": ["That didn’t work. Twitch may not be connected, or the stream isn’t live."]
+  },
+  "unknownPerson": {
+    "group": "Tools and errors",
+    "name": "Unknown person",
+    "placeholders": ["input"],
+    "variants": ["I don’t know anyone called {input}."]
+  }
+}

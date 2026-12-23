@@ -1,0 +1,393 @@
+{
+  "focusCowork": {
+    "group": "Coworking",
+    "name": "How it works",
+    "placeholders": ["streamer"],
+    "variants": ["Body doubling time! {streamer}’s list is at !tasks, the clock is at !timer, and !join gets you a ping at every break.", "We work side by side here. !timer shows the clock, !tasks shows {streamer}’s list, !join pings you at breaks."]
+  },
+  "focusWork": {
+    "group": "Coworking",
+    "name": "Work starts",
+    "placeholders": ["minutes", "round"],
+    "variants": ["Focus time! {minutes} minutes, round {round}. You’ve got this.", "Heads down for {minutes} minutes. Round {round} starts now.", "Round {round}: {minutes} minutes of quiet work. Go gently."]
+  },
+  "focusBreak": {
+    "group": "Coworking",
+    "name": "Break starts",
+    "placeholders": ["minutes", "round"],
+    "variants": ["Break time! {minutes} minutes. Stand up, stretch, sip something.", "Round {round} done. Take {minutes} minutes for yourself.", "Pens down! {minutes} minute break."]
+  },
+  "focusPingBreak": {
+    "group": "Coworking",
+    "name": "Ping, break",
+    "placeholders": ["names"],
+    "variants": ["Break’s here: {names}", "Time to rest: {names}"]
+  },
+  "focusPingWork": {
+    "group": "Coworking",
+    "name": "Ping, work",
+    "placeholders": ["names"],
+    "variants": ["Back to it: {names}", "Focus is starting: {names}"]
+  },
+  "focusDone": {
+    "group": "Coworking",
+    "name": "All rounds done",
+    "placeholders": ["rounds"],
+    "variants": ["That’s all {rounds} rounds done. Lovely work, everyone!", "{rounds} rounds finished. Be proud of that."]
+  },
+  "focusDoneOne": {
+    "group": "Coworking",
+    "name": "A single round done",
+    "variants": ["That’s the round done. Lovely work, everyone!"]
+  },
+  "focusBreakOver": {
+    "group": "Coworking",
+    "name": "A single break is over",
+    "variants": ["Break’s over. Welcome back!"]
+  },
+  "focusStatus": {
+    "group": "Coworking",
+    "name": "Timer status",
+    "placeholders": ["phase", "left", "round"],
+    "variants": ["{phase}: {left} left, round {round}.", "{left} to go in this {phase}."]
+  },
+  "focusStatusPaused": {
+    "group": "Coworking",
+    "name": "Timer status, paused",
+    "placeholders": ["phase", "left", "round"],
+    "variants": ["The timer is paused with {left} left."]
+  },
+  "focusNone": {
+    "group": "Coworking",
+    "name": "No timer",
+    "variants": ["No focus timer is running."]
+  },
+  "focusPaused": {
+    "group": "Coworking",
+    "name": "Timer paused",
+    "variants": ["The timer is paused."]
+  },
+  "focusResumed": {
+    "group": "Coworking",
+    "name": "Timer resumed",
+    "variants": ["And we’re back, timer running."]
+  },
+  "focusStopped": {
+    "group": "Coworking",
+    "name": "Timer stopped",
+    "variants": ["Focus timer stopped."]
+  },
+  "focusAlready": {
+    "group": "Coworking",
+    "name": "A timer is already running",
+    "variants": ["The focus timer is already running. !stopfocus ends it."]
+  },
+  "focusAlreadyPaused": {
+    "group": "Coworking",
+    "name": "Already paused",
+    "variants": ["The timer is already paused. !resume continues it."]
+  },
+  "focusNotPaused": {
+    "group": "Coworking",
+    "name": "Not paused",
+    "variants": ["The timer isn’t paused."]
+  },
+  "focusHelp": {
+    "group": "Coworking",
+    "name": "How to use !focus",
+    "variants": ["Try: !focus 45 15 4. Work is 5 to 180 minutes, breaks 1 to 60, and up to 12 rounds. 0 rounds means until stopped."]
+  },
+  "focusJoined": {
+    "group": "Coworking",
+    "name": "Joined",
+    "placeholders": ["user", "followtime", "watchtime", "streams", "messages", "focus", "since"],
+    "variants": ["You’re in, {user}. I’ll ping you at each change.", "Got you, {user}."]
+  },
+  "focusLeft": {
+    "group": "Coworking",
+    "name": "Left",
+    "placeholders": ["user", "followtime", "watchtime", "streams", "messages", "focus", "since"],
+    "variants": ["No more pings, {user}."]
+  },
+  "taskList": {
+    "group": "Coworking",
+    "name": "Her list",
+    "placeholders": ["streamer", "tasks", "done"],
+    "variants": ["{streamer}’s list: {tasks}. Done so far: {done}.", "On {streamer}’s plate: {tasks}. Finished: {done}."]
+  },
+  "taskListEmpty": {
+    "group": "Coworking",
+    "name": "Her list, empty",
+    "placeholders": ["streamer"],
+    "variants": ["{streamer}’s list is clear right now.", "Nothing on the list at the moment."]
+  },
+  "taskAdded": {
+    "group": "Coworking",
+    "name": "Task added",
+    "placeholders": ["text"],
+    "variants": ["Added: {text}", "On the list: {text}"]
+  },
+  "taskDone": {
+    "group": "Coworking",
+    "name": "Task done",
+    "placeholders": ["text"],
+    "variants": ["Done: {text}. Nice work!", "Ticked off: {text}", "That’s {text} finished. Go you!"]
+  },
+  "taskEdited": {
+    "group": "Coworking",
+    "name": "Task changed",
+    "placeholders": ["text"],
+    "variants": ["Changed to: {text}"]
+  },
+  "taskRemoved": {
+    "group": "Coworking",
+    "name": "Task removed",
+    "placeholders": ["text"],
+    "variants": ["Off the list: {text}"]
+  },
+  "tasksCleared": {
+    "group": "Coworking",
+    "name": "List cleared",
+    "variants": ["The list is clear. Fresh start!"]
+  },
+  "tasksDoneCleared": {
+    "group": "Coworking",
+    "name": "Finished tasks hidden",
+    "variants": ["Finished tasks are tidied away."]
+  },
+  "taskWhich": {
+    "group": "Coworking",
+    "name": "Which task",
+    "placeholders": ["tasks"],
+    "variants": ["Which number? {tasks}"]
+  },
+  "taskFull": {
+    "group": "Coworking",
+    "name": "List is full",
+    "variants": ["The list already has 10 open tasks. Finish or remove one first."]
+  },
+  "taskTooLong": {
+    "group": "Coworking",
+    "name": "Task too long",
+    "placeholders": ["length"],
+    "variants": ["That task is {length} characters. The list takes up to 120."]
+  },
+  "taskNoText": {
+    "group": "Coworking",
+    "name": "Task without text",
+    "variants": ["The task needs some text."]
+  },
+  "taskViewer": {
+    "group": "Coworking",
+    "name": "Viewer typed !task",
+    "placeholders": ["user", "streamer", "followtime", "watchtime", "streams", "messages", "focus", "since"],
+    "variants": ["Only {streamer}’s list lives here, {user}. Cheer her on with !tasks."]
+  },
+  "adSoon": {
+    "group": "Stream life",
+    "name": "Ads soon",
+    "placeholders": ["minutes"],
+    "variants": ["Ads in about {minutes} minutes. Good moment to refill your drink.", "Heads up: a short ad break in {minutes} minutes.", "Ad break coming in {minutes} minutes. Stretch time!"]
+  },
+  "adStart": {
+    "group": "Stream life",
+    "name": "Ads start",
+    "placeholders": ["seconds"],
+    "variants": ["Ads are running for about {seconds} seconds. See you on the other side!", "Quick ad break, {seconds} seconds. Back in a moment.", "Ad time, about {seconds} seconds. Roll your shoulders, wiggle your fingers."]
+  },
+  "adOver": {
+    "group": "Stream life",
+    "name": "Ads over",
+    "variants": ["Ads are done. Welcome back!", "And we’re back. Thanks for waiting!", "That’s the ads finished. Where were we?"]
+  },
+  "remindSet": {
+    "group": "Tools and errors",
+    "name": "Reminder set",
+    "placeholders": ["user", "minutes", "followtime", "watchtime", "streams", "messages", "focus", "since"],
+    "variants": ["Got it, {user}. I’ll remind you in {minutes} minutes."]
+  },
+  "remindDue": {
+    "group": "Tools and errors",
+    "name": "Reminder",
+    "placeholders": ["user", "text"],
+    "variants": ["@{user} reminder: {text}"]
+  },
+  "remindHelp": {
+    "group": "Tools and errors",
+    "name": "How to use !remind",
+    "variants": ["Try: !remind 20 check the oven. 1 to 240 minutes, and up to 200 characters."]
+  },
+  "remindFull": {
+    "group": "Tools and errors",
+    "name": "Too many reminders",
+    "variants": ["10 reminders are waiting already. Try again when one has gone out."]
+  },
+  "psstHelp": {
+    "group": "Tools and errors",
+    "name": "How to use !psst",
+    "variants": ["Try: !psst your lamp is off"]
+  },
+  "psstFull": {
+    "group": "Tools and errors",
+    "name": "Psst tray full",
+    "placeholders": ["user", "followtime", "watchtime", "streams", "messages", "focus", "since"],
+    "variants": ["She has a full tray of notes already, {user}. Try !sos if it’s urgent."]
+  },
+  "sosSent": {
+    "group": "Tools and errors",
+    "name": "SOS sent",
+    "variants": ["Sent. She’s been pinged.", "Alarm raised. She’ll see it now."]
+  },
+  "sosFailed": {
+    "group": "Tools and errors",
+    "name": "SOS not shown",
+    "variants": ["The alarm didn’t reach her screen. Please try her another way."]
+  },
+  "endstreamAsk": {
+    "group": "Tools and errors",
+    "name": "Emergency stop, are you sure",
+    "placeholders": ["user", "streamer"],
+    "variants": ["{user}, this ends {streamer}’s stream for everyone. Type !endstream yes within 30 seconds to do it."]
+  },
+  "endstreamDone": {
+    "group": "Tools and errors",
+    "name": "Emergency stop, done",
+    "placeholders": ["user", "streamer"],
+    "variants": ["The stream has been stopped."]
+  },
+  "endstreamNoObs": {
+    "group": "Tools and errors",
+    "name": "Emergency stop, no OBS",
+    "placeholders": ["user", "streamer"],
+    "variants": ["I can’t reach OBS, so I couldn’t end the stream. Please try to reach {streamer} another way."]
+  },
+  "endstreamNotStreaming": {
+    "group": "Tools and errors",
+    "name": "Emergency stop, not streaming",
+    "placeholders": ["user", "streamer"],
+    "variants": ["OBS isn’t streaming right now, so there was nothing to stop."]
+  },
+  "endstreamStillOn": {
+    "group": "Tools and errors",
+    "name": "Emergency stop, still streaming",
+    "placeholders": ["user", "streamer"],
+    "variants": ["I told OBS to stop, but it’s still streaming. Please try to reach {streamer} another way."]
+  },
+  "endstreamUnsure": {
+    "group": "Tools and errors",
+    "name": "Emergency stop, something failed",
+    "placeholders": ["user", "streamer"],
+    "variants": ["Something went wrong with OBS and the stream may still be on. Please try to reach {streamer} another way."]
+  },
+  "endstreamAllowed": {
+    "group": "Tools and errors",
+    "name": "Emergency stop, person allowed",
+    "placeholders": ["target"],
+    "variants": ["{target} can now end the stream with !endstream."]
+  },
+  "endstreamAlready": {
+    "group": "Tools and errors",
+    "name": "Emergency stop, already allowed",
+    "placeholders": ["target"],
+    "variants": ["{target} can already end the stream."]
+  },
+  "endstreamRemoved": {
+    "group": "Tools and errors",
+    "name": "Emergency stop, person removed",
+    "placeholders": ["target"],
+    "variants": ["{target} can no longer end the stream."]
+  },
+  "endstreamNotListed": {
+    "group": "Tools and errors",
+    "name": "Emergency stop, not on the list",
+    "placeholders": ["target"],
+    "variants": ["{target} isn’t on the !endstream list."]
+  },
+  "endstreamList": {
+    "group": "Tools and errors",
+    "name": "Emergency stop, list",
+    "placeholders": ["names"],
+    "variants": ["These people can end the stream: {names}"]
+  },
+  "endstreamListEmpty": {
+    "group": "Tools and errors",
+    "name": "Emergency stop, empty list",
+    "variants": ["Nobody but you can end the stream."]
+  },
+  "endstreamHelp": {
+    "group": "Tools and errors",
+    "name": "How to manage !endstream",
+    "variants": ["Try: !endstream allow @name, !endstream remove @name or !endstream list"]
+  },
+  "nudgeSameTitle": {
+    "group": "Pop-ups",
+    "name": "Same title as last stream",
+    "placeholders": ["title"],
+    "variants": ["Title is the same as last time: “{title}”. Still right?"]
+  },
+  "nudgeStale": {
+    "group": "Pop-ups",
+    "name": "Stream info unchanged",
+    "placeholders": ["title", "game"],
+    "variants": ["Still “{title}” in {game}?"]
+  },
+  "adNudge": {
+    "group": "Pop-ups",
+    "name": "Ads coming",
+    "placeholders": ["minutes"],
+    "variants": ["Ads in {minutes} min."]
+  },
+  "adSnoozeRefused": {
+    "group": "Pop-ups",
+    "name": "Snooze refused",
+    "variants": ["Twitch didn’t accept the snooze. The ad stays where it was."]
+  },
+  "nudgeBreak": {
+    "group": "Pop-ups",
+    "name": "Break due",
+    "placeholders": ["time"],
+    "variants": ["You’ve been live {time} without a break. Stretch?"]
+  },
+  "nudgeMic": {
+    "group": "Pop-ups",
+    "name": "Mic muted",
+    "placeholders": ["time"],
+    "variants": ["Your mic has been muted for {time}."]
+  },
+  "remindCard": {
+    "group": "Pop-ups",
+    "name": "Reminder after the stream",
+    "placeholders": ["user", "text"],
+    "variants": ["Reminder from {user}: {text}"]
+  },
+  "psstCard": {
+    "group": "Pop-ups",
+    "name": "!psst",
+    "placeholders": ["user", "text"],
+    "variants": ["{user}: {text}"]
+  },
+  "sosCard": {
+    "group": "Pop-ups",
+    "name": "!sos",
+    "placeholders": ["user", "text"],
+    "variants": ["SOS from {user}: {text}"]
+  },
+  "sosCardNoText": {
+    "group": "Pop-ups",
+    "name": "!sos without text",
+    "placeholders": ["user"],
+    "variants": ["SOS from {user}. Please check your chat."]
+  },
+  "endstreamCard": {
+    "group": "Pop-ups",
+    "name": "!endstream worked",
+    "placeholders": ["user"],
+    "variants": ["{user} ended your stream with !endstream."]
+  },
+  "endstreamFailedCard": {
+    "group": "Pop-ups",
+    "name": "!endstream failed",
+    "placeholders": ["user"],
+    "variants": ["{user} tried to end your stream with !endstream, but it may still be on. Check OBS."]
+  }
+}

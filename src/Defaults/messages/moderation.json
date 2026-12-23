@@ -1,0 +1,121 @@
+{
+  "moderationLink": {
+    "group": "Moderation notes",
+    "name": "Link removed",
+    "placeholders": ["user", "login", "followtime", "watchtime", "streams", "messages", "focus", "since"],
+    "variants": [
+      "{user}, links need a mod’s okay first. Ask and they can !permit you.",
+      "No links just yet, {user}. A mod can let one through.",
+      "{user}, I tidied that link away. Ask a mod if it’s important."
+    ]
+  },
+  "moderationTopic": {
+    "group": "Moderation notes",
+    "name": "Topic removed",
+    "placeholders": ["user", "login", "followtime", "watchtime", "streams", "messages", "focus", "since"],
+    "variants": [
+      "{user}, let’s keep chat cozy. That one’s off the menu here.",
+      "Gentle nudge, {user}: we steer clear of that topic here.",
+      "{user}, I tidied that message away. Thanks for keeping it cozy."
+    ]
+  },
+  "moderationCaps": {
+    "group": "Moderation notes",
+    "name": "Too many capitals",
+    "placeholders": ["user", "login", "followtime", "watchtime", "streams", "messages", "focus", "since"],
+    "variants": [
+      "{user}, a little quieter please. That was mostly capitals.",
+      "Indoor voices, {user}. Try that again in lower case?",
+      "{user}, I tidied that one away. It was a bit loud."
+    ]
+  },
+  "moderationRepeats": {
+    "group": "Moderation notes",
+    "name": "Repeated message",
+    "placeholders": ["user", "login", "followtime", "watchtime", "streams", "messages", "focus", "since"],
+    "variants": [
+      "We heard you the first time, {user}.",
+      "{user}, once is plenty. No need to repeat it.",
+      "{user}, I tidied away the extra copies."
+    ]
+  },
+  "moderationSymbols": {
+    "group": "Moderation notes",
+    "name": "Too many symbols",
+    "placeholders": ["user", "login", "followtime", "watchtime", "streams", "messages", "focus", "since"],
+    "variants": [
+      "{user}, fewer symbols please, so chat stays easy to read.",
+      "That was a lot of symbols, {user}. I tidied it away.",
+      "{user}, could you say that in words?"
+    ]
+  },
+  "moderationEmotes": {
+    "group": "Moderation notes",
+    "name": "Too many emotes",
+    "placeholders": ["user", "login", "followtime", "watchtime", "streams", "messages", "focus", "since"],
+    "variants": [
+      "{user}, a few less emotes at once, please.",
+      "That was a big pile of emotes, {user}. I tidied it away.",
+      "Lovely emotes, {user}. Just not so many in one go."
+    ]
+  },
+  "moderationPermit": {
+    "group": "Tools and errors",
+    "name": "Permit",
+    "placeholders": ["target", "time"],
+    "variants": ["{target} can post one link within {time}."]
+  },
+  "moderationNoName": {
+    "group": "Tools and errors",
+    "name": "Name missing",
+    "placeholders": ["command"],
+    "variants": ["Try: !{command} @name"]
+  },
+  "moderationWhisperOnly": {
+    "group": "Tools and errors",
+    "name": "Mod note typed in chat",
+    "placeholders": ["user"],
+    "variants": ["Mod notes are private, {user}. Whisper that to me instead. Nothing was saved."]
+  },
+  "moderationNoteSaved": {
+    "group": "Tools and errors",
+    "name": "Mod note saved",
+    "placeholders": ["target"],
+    "variants": ["Noted for {target}."]
+  },
+  "moderationNoteHelp": {
+    "group": "Tools and errors",
+    "name": "Mod note without text",
+    "variants": ["Try: !note @name what happened"]
+  },
+  "moderationNoteLong": {
+    "group": "Tools and errors",
+    "name": "Mod note too long",
+    "placeholders": ["length"],
+    "variants": ["That note is {length} characters. I can keep up to 400."]
+  },
+  "moderationTotals": {
+    "group": "Tools and errors",
+    "name": "Mod record totals",
+    "placeholders": ["target", "removed", "timeouts", "warnings", "bans"],
+    "variants": ["{target}: removed messages {removed}, timeouts {timeouts}, warnings {warnings}, bans {bans}."]
+  },
+  "moderationNoNotes": {
+    "group": "Tools and errors",
+    "name": "No mod notes",
+    "placeholders": ["target"],
+    "variants": ["No notes yet."]
+  },
+  "moderationRepeatOffender": {
+    "group": "Pop-ups",
+    "name": "Repeat offender",
+    "placeholders": ["user", "count"],
+    "variants": ["{user} has been caught {count} times in 10 minutes."]
+  },
+  "moderationYouTube": {
+    "group": "Pop-ups",
+    "name": "Caught on YouTube",
+    "placeholders": ["user", "filter"],
+    "variants": ["The filter “{filter}” caught {user} on YouTube. I can’t remove messages there."]
+  }
+}

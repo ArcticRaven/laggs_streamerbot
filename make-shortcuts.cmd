@@ -1,0 +1,3 @@
+@echo off
+powershell -NoProfile -Command "$s = New-Object -ComObject WScript.Shell; $d = [Environment]::GetFolderPath('Desktop'); $r = '%~dp0'.TrimEnd('\'); $a = $s.CreateShortcut($d + '\Streamer.bot.lnk'); $a.TargetPath = $r + '\Streamer.bot\Streamer.bot.exe'; $a.WorkingDirectory = $r + '\Streamer.bot'; $a.Save(); $b = $s.CreateShortcut($d + '\Restart the bot.lnk'); $b.TargetPath = $r + '\restart-bot.cmd'; $b.WorkingDirectory = $r; $b.WindowStyle = 7; $b.IconLocation = $r + '\Streamer.bot\Streamer.bot.exe'; $b.Save()"
+if errorlevel 1 (echo The shortcuts couldn't be made. & pause) else (echo Two shortcuts are on your desktop: Streamer.bot, and Restart the bot. & "%SystemRoot%\System32\timeout.exe" /t 5 >nul)

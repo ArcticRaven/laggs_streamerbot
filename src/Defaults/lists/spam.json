@@ -1,0 +1,22 @@
+{
+  "key": "spam",
+  "version": 1,
+  "order": 3,
+  "name": "Spam bots",
+  "strictness": "smart",
+  "exempt": ["mod", "editor"],
+  "scope": "firstTimers",
+  "note": false,
+  "hidden": false,
+  "terms": [
+    "buy followers", "buy viewers", "buy views", "buy subs", "buy primes", "cheap viewers", "cheap followers", "cheap views",
+    "best viewers on", "best viewers and", "real viewers and", "viewers and followers", "followers and viewers", "followers, viewers",
+    "viewers, followers", "viewers followers", "followers primes", "followers, primes", "viewbot", "viewbots", "viewbotting",
+    "become famous", "wanna become famous", "want to become famous", "wanna be famous", "want to be famous", "get famous on twitch",
+    "free followers", "free viewers", "get more followers", "get more viewers", "increase your viewers", "increase your followers",
+    "boost your channel", "boost your stream", "promote your channel", "promote your stream", "promotion of your channel",
+    "channel promotion", "stream promotion", "twitch promotion", "grow your channel fast", "top of the category", "top the category",
+    "raise your stream to the top", "bigfollows", "streamboo", "streamrise", "viewerlabs", "followerlabs", "dogehype"
+  ],
+  "allowed": []
+}

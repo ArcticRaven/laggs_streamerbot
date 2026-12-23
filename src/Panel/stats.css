@@ -1,0 +1,45 @@
+svg.chart { display: block; width: calc(100% - 44px); margin: 2px 4px 2px 40px; overflow: visible; touch-action: pan-y; }
+.chart text { fill: var(--dim); font-size: 15px; }
+.hide-numbers .num::after { white-space: nowrap; }
+.hide-numbers .chart .num { fill: transparent; }
+.plot { overflow: visible; }
+.grid { stroke: rgb(93 86 64 / .45); stroke-dasharray: 2 4; stroke-linecap: round; }
+/* The viewer line is a backstitch. */
+.line { fill: none; stroke: var(--teal); stroke-width: 2.2; stroke-dasharray: 7 3; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.dip { fill: var(--red-thread); opacity: .22; }
+.marker { fill: var(--butter); stroke: var(--ink); stroke-width: 1.5; }
+.cross { stroke: var(--ink); }
+.point { fill: var(--red-thread); stroke: var(--butter); stroke-width: 2; }
+.readout { min-height: 2.9em; }
+
+.ranges svg, .goal-bar { display: block; width: calc(100% - 12px); margin: 0 6px; overflow: visible; }
+.range { padding: 6px 0 8px; background: var(--run-soft) 0 100% / 14px 4px repeat-x; }
+.range-head { display: flex; justify-content: space-between; gap: 12px; }
+.extremes { stroke: var(--thread); stroke-width: 2; stroke-dasharray: 5 3; }
+.usual { fill: var(--felt); opacity: .4; }
+.goal-bar { width: 100%; margin: 6px 0; }
+.track { fill: var(--butter); stroke: var(--thread); }
+.fill { fill: var(--felt); }
+.reached .fill { fill: var(--teal); }
+
+.week { cursor: pointer; user-select: none; }
+.week .hover { fill: var(--butter); }
+.planned { fill: var(--felt); }
+
+.scroller { max-height: 260px; overflow: auto; }
+.lines li { padding: 2px 0; overflow-wrap: anywhere; }
+.headlines { grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); }
+.headlines .dim, .export .help { font-size: 15px; overflow-wrap: anywhere; }
+.words dt { margin-top: 4px; }
+.words dd { margin: 0; }
+.suggestion { padding: 4px 0 8px; }
+.editor { max-width: 460px; padding: 4px 0 8px; }
+.notes { margin: 4px 0; padding-left: 16px; list-style: disc; }
+.update ol.notes { list-style: decimal; }
+.row-buttons { display: inline-flex; gap: 4px; }
+.no-restore .row-buttons button:first-child { display: none; }
+.first-steps input { margin-top: 3px; }
+
+@media (max-width: 300px) {
+  .week text { font-size: 11px; }
+}
