@@ -39,9 +39,11 @@ function buildShell() {
   store.notices.watch(all => showNotices(Object.entries(all).map(([id, text]) => ({ id, text }))));
   store.settings.watch('panel.hideNumbers', on => document.body.classList.toggle('hide-numbers', on));
 
+  const number = el('span');
+  store.version.watch(version => setText(number, 'Version ' + version));
   menu.append(searchBox(go), el('div', { class: 'links' },
     pages.map(p => el('a', { href: '#' + p.id, on: { click: () => openMenu(false) } }, icon(p.id), el('span', { text: p.name })))),
-    el('p', { class: 'made', text: 'Stitched together for Laggieo' }));
+    el('p', { class: 'made' }, 'Stitched together for Laggieo', number));
   menuButton.addEventListener('keydown', e => { if (e.key === 'Escape') openMenu(false); });
   menu.addEventListener('keydown', e => { if (e.key === 'Escape' && !e.defaultPrevented && !e.target.value) { openMenu(false); menuButton.focus(); } });
   store.updates.watch(({ available }) => {
