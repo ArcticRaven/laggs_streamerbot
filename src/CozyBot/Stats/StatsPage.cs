@@ -82,7 +82,7 @@ namespace CozyBot
             JObject data = request.Data;
             int id = new Choices(request, Options).Id();
             StreamRecord stream = id == Bot.Live.StreamId ? Bot.Live.Stream : Store.Streams.FindById(id);
-            if (stream == null) throw new InvalidValueException("That stream isn’t in the record anymore.");
+            if (stream == null) throw new InvalidValueException("That stream was deleted.");
             if (data["exclude"] != null) stream.Exclude = (bool)data["exclude"];
             if (data["note"] != null) stream.Note = ((string)data["note"] ?? "").Trim();
             Store.Streams.Update(stream);
@@ -99,7 +99,7 @@ namespace CozyBot
             StreamRows rows = await history.Rows(id).ConfigureAwait(false);
             PastStream stream = id == running
                 ? await history.LoadRunning(id, rows).ConfigureAwait(false)
-                : past.Find(p => p.Record.Id == id) ?? throw new InvalidValueException("That stream isn’t in the record anymore.");
+                : past.Find(p => p.Record.Id == id) ?? throw new InvalidValueException("That stream was deleted.");
             Dictionary<string, string> raiders = await Bot.Loop.Ask(() => NamesOfRaiders(rows)).ConfigureAwait(false);
             return StreamReport.Make(stream, rows, past, raiders, choices);
         }
@@ -151,7 +151,7 @@ namespace CozyBot
         {
             Experiment experiment = request.Data.ToObject<Experiment>(Json.Serializer);
             experiment.Name = (experiment.Name ?? "").Trim();
-            if (experiment.Name.Length == 0) throw new InvalidValueException("Give it a name first.");
+            if (experiment.Name.Length == 0) throw new InvalidValueException("Add a name first.");
             Metric.Find(experiment.Metric);
             experiment.StartUtc = StartOf(experiment.StartUtc);
             experiment.EndUtc = EndOf(experiment.EndUtc, experiment.StartUtc);
@@ -192,7 +192,7 @@ namespace CozyBot
         object Remove<T>(LiteDB.ILiteCollection<T> rows, Request request)
         {
             int id = new Choices(request, Options).Id();
-            if (!rows.Delete(id)) throw new InvalidValueException("That one is already gone.");
+            if (!rows.Delete(id)) throw new InvalidValueException("That was already deleted.");
             Changed();
             return new { id };
         }

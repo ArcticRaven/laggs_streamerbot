@@ -22,13 +22,13 @@ export default function (page, stats) {
 
 function suggested(stats, { streams, locked, note, items }) {
   if (locked) return [
-    el('p', { class: 'dim', text: 'Suggestions come from streams that already happened. They start once two groups have 8 streams each.' }),
+    el('p', { class: 'dim', text: 'Suggestions show up once you have more streams to compare.' }),
     lockedLine(locked)
   ];
   if (note) return [el('p', { class: 'dim' }, figures(note))];
   return items.map(s => el('div', { class: 'suggestion' }, el('p', {}, figures(s.text)),
     fold('Show streams', el('h3', { text: s.group }), streamLinks(stats, s.streamIds), el('h3', { text: 'Other streams' }), streamLinks(stats, s.otherStreamIds)),
-    actions(button('Don’t show this again', () => post('stats/suggestions/dismiss', { id: s.id }), { kind: 'quiet' }))));
+    actions(button('Hide this', () => post('stats/suggestions/dismiss', { id: s.id }), { kind: 'quiet' }))));
 }
 
 function week(page) {
@@ -41,7 +41,7 @@ function week(page) {
     open: id => { list.rows.open(id); list.rows.node.querySelector(`[data-target="${id}"]`).scrollIntoView({ block: 'center' }); }
   });
   const list = listRows(page, 'stats.plan', {
-    label: 'Planned streams', none: 'Nothing planned. Click a time in the week to add a stream.',
+    label: 'Planned streams', none: 'Nothing planned. Click a time to add a stream.',
     columns: [
       { name: 'When', cell: r => choiceName(r.day) + ', ' + clockTime(r.startMinute) },
       { name: 'Length', cell: r => span(r.lengthMinutes) },
@@ -61,9 +61,9 @@ function week(page) {
         part('Stream type', 'type', selectControl([['', 'Any'], ...types.map(t => [t, t])])),
         part('Note', 'note', textControl({ max: 200 }))
       ];
-      return { nodes: [...parts.map(p => p.node), actions(button('Remove from the plan', remove, { kind: 'danger' }))], show: s => parts.forEach(p => p.show(s)) };
+      return { nodes: [...parts.map(p => p.node), actions(button('Remove', remove, { kind: 'danger' }))], show: s => parts.forEach(p => p.show(s)) };
     }
   });
-  return section('Your week', el('p', { class: 'help', text: 'Only for you. Nothing is posted or scheduled from here.' }), grid.node, problem, list.rows.node,
+  return section('Your week', el('p', { class: 'help', text: 'Plan your week. This doesn’t change your Twitch schedule.' }), grid.node, problem, list.rows.node,
     actions(button('Add a stream', () => add('monday', 18 * 60))));
 }

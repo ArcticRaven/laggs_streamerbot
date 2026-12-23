@@ -70,7 +70,7 @@ namespace CozyBot
             }
             if (LoadProblem == null || !File.Exists(file)) return;
             File.Copy(file, file + ".damaged", true);
-            LoadProblem = "messages.json couldn’t be read, so the default messages are in use. The old file is kept as messages.json.damaged.";
+            LoadProblem = "Your messages couldn’t be loaded and were reset. The old file was saved as messages.json.damaged.";
         }
 
         public MessageText Get(string key)

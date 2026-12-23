@@ -24,10 +24,10 @@ namespace CozyBot
         {
             Bot.Router.Add("watchtime", "Everyone", "Shows how long someone has been in chat.", Roles.Everyone, 5, 60, WatchTime);
             Bot.Router.Add("followage", "Everyone", "Shows how long someone has followed.", Roles.Everyone, 5, 60, Followage);
-            Bot.Router.Add("stats", "Everyone", "Shows someone’s lifetime numbers.", Roles.Everyone, 5, 60, Stats, "mystats");
+            Bot.Router.Add("stats", "Everyone", "Shows someone’s stats.", Roles.Everyone, 5, 60, Stats, "mystats");
             // A cooldown would swallow the confirmation, so ForgetMe ignores a repeated question itself.
-            Bot.Router.Add("forgetme", "Everyone", "Deletes someone’s own history after they confirm.", Roles.Everyone, 0, 0, ForgetMe).YouTube = true;
-            Bot.Router.Add("rememberme", "Everyone", "Starts counting again for someone who used !forgetme.", Roles.Everyone, 0, 60, RememberMe)
+            Bot.Router.Add("forgetme", "Everyone", "Lets a viewer delete their stats.", Roles.Everyone, 0, 0, ForgetMe).YouTube = true;
+            Bot.Router.Add("rememberme", "Everyone", "Turns tracking back on after !forgetme.", Roles.Everyone, 0, 60, RememberMe)
                 .YouTube = true;
             Bot.Settings.Watch("commands.followage", ShowFollowageNotice);
             Bot.Started += ShowFollowageNotice;
@@ -195,7 +195,7 @@ namespace CozyBot
             if (!Store.GetState<bool>(FollowageOff)) return;
             if (FollowageOn) Store.SetState(FollowageOff, false);
             Bot.SetNotice(FollowageOff, FollowageOn ? null
-                : "!followage is off because Twitch refused to look up follow dates. Connect Twitch again in Streamer.bot, then switch the command back on.");
+                : "!followage was turned off because Twitch denied access. Reconnect Twitch in Streamer.bot, then turn it back on.");
         }
 
         void ForgetMe(Call call)

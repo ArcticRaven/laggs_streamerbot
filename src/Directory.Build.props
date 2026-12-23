@@ -5,7 +5,7 @@
     <Nullable>disable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
     <StreamerBot>$(MSBuildThisFileDirectory)..\Streamer.bot\</StreamerBot>
-    <Version>1.0.3</Version>
+    <Version>1.0.4</Version>
     <Company></Company>
     <Product>CozyBot</Product>
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>

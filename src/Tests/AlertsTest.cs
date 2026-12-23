@@ -66,7 +66,7 @@ namespace CozyBot.Tests
                 test.Settle();
                 Assert.Equal("Break", test.Streamerbot.Calls.Single(c => c.Name == "ObsSetScene").Args[0]);
 
-                Assert.Contains("sound track", Panel(test, "POST", "alerts/images?name=a.webm", Clip(1, 2)));
+                Assert.Contains("has sound", Panel(test, "POST", "alerts/images?name=a.webm", Clip(1, 2)));
                 Assert.Contains("PNG, GIF", Panel(test, "POST", "alerts/images?name=a.png", Encoding.ASCII.GetBytes("MZ not a picture")));
                 Assert.Equal("my-cat.webm", (string)JObject.Parse(Panel(test, "POST", "alerts/images?name=..%2F..%2Fmy%20cat.png", Clip(1)))["name"]);
                 Assert.True(File.Exists(Path.Combine(test.Root, "assets", "images", "my-cat.webm")));

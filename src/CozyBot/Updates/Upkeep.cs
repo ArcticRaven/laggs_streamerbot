@@ -52,7 +52,7 @@ namespace CozyBot
             catch (Win32Exception e)
             {
                 Bot.Log.Error("The restart helper didn't start", e);
-                throw new InvalidValueException("The restart helper didn’t start. Close Streamer.bot yourself and open it again.");
+                throw new InvalidValueException("Couldn’t restart. Close Streamer.bot and open it again.");
             }
         }
 

@@ -1,21 +1,91 @@
 {
   "key": "political",
-  "version": 1,
-  "order": 2,
-  "name": "Political topics",
+  "version": 2,
+  "order": 3,
+  "name": "Politics",
   "strictness": "plain",
-  "exempt": ["mod", "editor"],
+  "exempt": [
+    "mod",
+    "editor"
+  ],
   "scope": "always",
   "note": true,
   "hidden": false,
-  "terms": [
-    "trump", "donald trump", "jd vance", "biden", "joe biden", "kamala", "kamala harris", "obama", "newsom", "desantis",
-    "bernie sanders", "maga", "make america great again", "republican", "republicans", "democrat", "democrats", "democratic party", "gop",
-    "starmer", "keir starmer", "badenoch", "kemi badenoch", "farage", "nigel farage", "ed davey", "boris johnson", "tory", "tories",
-    "labour party", "labour government", "conservative party", "lib dem", "lib dems", "liberal democrats", "reform uk", "green party",
-    "putin", "netanyahu", "election", "elections", "presidential", "midterm elections", "who did you vote for", "who are you voting for",
-    "left wing", "right wing", "leftist", "leftists", "far right", "far left", "brexit", "abortion", "gun control",
-    "pro life", "pro choice", "border wall", "mass deportation", "mass deportations", "gaza", "hamas"
-  ],
-  "allowed": ["trump card", "trump cards", "trump suit", "no trump"]
+  "patterns": [
+    {
+      "name": "US politicians",
+      "find": "(?<![^\\W_])(?:(?:donald\\W+)?trump(?!\\W+(?:cards?|suits?|tricks?)\\b)|biden|kamala|obama|desantis|jd\\W+vance|maga|make\\W+america\\W+great)(?:\\W?s)?(?![^\\W_])",
+      "words": [
+        "donald trump",
+        "biden",
+        "kamala",
+        "obama",
+        "desantis",
+        "jd vance",
+        "maga"
+      ]
+    },
+    {
+      "name": "UK politicians",
+      "find": "(?<![^\\W_])(?:starmer|farage|badenoch|boris\\W+johnson|rishi\\W+sunak|reform\\W+uk|lib\\W+dems?|(?:labour|conservative|tory)\\W+(?:party|government|voters?))(?![^\\W_])",
+      "words": [
+        "starmer",
+        "farage",
+        "badenoch",
+        "boris johnson",
+        "reform uk",
+        "labour party"
+      ]
+    },
+    {
+      "name": "Other leaders",
+      "find": "(?<![^\\W_])(?:putin|netanyahu|zelensk+y+|xi\\W+jinping|kim\\W+jong\\W+un)(?:\\W?s)?(?![^\\W_])",
+      "words": [
+        "putin",
+        "netanyahu",
+        "zelensky"
+      ]
+    },
+    {
+      "name": "US parties",
+      "find": "(?<![^\\W_])(?:republicans?|democrats?|democratic\\W+party|gop|libtards?)(?![^\\W_])",
+      "words": [
+        "republican",
+        "republicans",
+        "democrat",
+        "democrats"
+      ]
+    },
+    {
+      "name": "Asking who people vote for",
+      "find": "(?<![^\\W_])(?:who|what)\\W+(?:did|do|are|will|would)\\W+(?:you|u|yall|y\\Wall)\\W+(?:vote|voting)(?:\\W+for)?(?![^\\W_])",
+      "words": [
+        "who did you vote for",
+        "who are you voting for"
+      ]
+    },
+    {
+      "name": "Hot topics",
+      "find": "(?<![^\\W_])(?:abortions?|pro\\W+(?:life|choice)|gun\\W+control|border\\W+wall|mass\\W+deportations?|brexit|(?:presidential|general|midterm)\\W+elections?)(?![^\\W_])",
+      "words": [
+        "abortion",
+        "pro life",
+        "pro choice",
+        "gun control",
+        "border wall",
+        "mass deportation",
+        "brexit"
+      ]
+    },
+    {
+      "name": "Wars and conflicts",
+      "find": "(?<![^\\W_])(?:gaza|hamas|hezbollah|free\\W+palestine|zionis(?:t|ts|m)|ukraine\\W+war|war\\W+in\\W+ukraine)(?![^\\W_])",
+      "words": [
+        "gaza",
+        "hamas",
+        "free palestine",
+        "zionist"
+      ]
+    }
+  ]
 }

@@ -13,7 +13,7 @@ const heading = el('h1', { tabIndex: -1 });
 const place = el('main', {});
 const menu = el('nav', { id: 'menu', tabIndex: -1, 'aria-label': 'Pages' });
 const menuButton = el('button', { type: 'button', class: 'menu-button', 'aria-controls': 'menu', 'aria-expanded': 'false', on: { click: () => openMenu(!app.classList.contains('menu-open')) } }, icon('menu'), 'Menu');
-const coverText = el('p', { text: 'Back in a moment' });
+const coverText = el('p', { text: 'Reconnecting' });
 const cover = el('div', { class: 'cover', role: 'status', hidden: true }, coverText);
 const app = el('div', { class: 'app' });
 let page, opened;
@@ -126,7 +126,7 @@ function away() {
 
 function back() {
   cover.hidden = true;
-  setText(coverText, 'Back in a moment');
+  setText(coverText, 'Reconnecting');
   app.inert = false;
 }
 
@@ -152,10 +152,10 @@ async function follow() {
       });
     } catch (e) {
       if (e instanceof Locked) return;
-      if (e instanceof NoKey) { showOnly('The panel’s key has changed. Close this and open the panel in OBS again.'); return; }
+      if (e instanceof NoKey) { showOnly('Close this panel and open it again in OBS.'); return; }
     }
     away();
-    if (++tries === 40) setText(coverText, 'The bot has been away for a while. If Streamer.bot is open, close this panel in OBS and open it again.');
+    if (++tries === 40) setText(coverText, 'Can’t reach the bot. Make sure Streamer.bot is open, then reopen this panel.');
     await wait(retry);
   }
 }
@@ -173,7 +173,7 @@ function askPassword() {
     setText(error, '');
     try {
       if (await unlock(input.value)) { location.reload(); return; }
-      setText(error, 'That isn’t it.');
+      setText(error, 'Wrong password.');
     } catch { setText(error, 'The bot isn’t answering right now.'); }
     input.select();
   });
@@ -187,8 +187,8 @@ async function start() {
   try { await load(); }
   catch (e) {
     if (e instanceof Locked) return;
-    if (e instanceof NoKey) { showOnly('Open the panel from OBS. This address needs the key that OBS has.'); return; }
-    showOnly('Back in a moment');
+    if (e instanceof NoKey) { showOnly('Open this panel from OBS.'); return; }
+    showOnly('Reconnecting');
     await wait(retry);
     location.reload();
     return;

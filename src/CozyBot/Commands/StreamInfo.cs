@@ -36,7 +36,7 @@ namespace CozyBot
         const int UndoSteps = 5;
         const int ChangesKept = 50;
         const string NoCategoryId = "0";
-        const string Refused = "Twitch didn’t accept that. Check that Twitch is connected in Streamer.bot.";
+        const string Refused = "That didn’t work. Check that Twitch is connected in Streamer.bot.";
 
         List<InfoChange> changes;
 
@@ -47,14 +47,14 @@ namespace CozyBot
             changes = Store.GetState<List<InfoChange>>("streamInfoChanges") ?? new List<InfoChange>();
 
             Router router = Bot.Router;
-            router.Add("title", "Editors", "Shows the stream title. Editors can type a new one after it.",
+            router.Add("title", "Editors", "Shows or changes the title.",
                 Roles.Everyone, 15, 30, Title).YouTube = true;
-            router.Add("category", "Editors", "Shows the category. Editors can type a new one after it.",
+            router.Add("category", "Editors", "Shows or changes the category.",
                 Roles.Everyone, 15, 30, Category, "game").YouTube = true;
-            router.Add("tags", "Editors", "Shows the tags. Editors can type new ones after it.",
+            router.Add("tags", "Editors", "Shows or changes the tags.",
                 Roles.Everyone, 15, 30, Tags).YouTube = true;
-            router.Add("mode", "Editors", "Applies a saved stream setup.", Roles.Editor, 0, 0, Mode);
-            router.Add("undo", "Editors", "Puts the stream info back to how it was.", Roles.Editor, 0, 0, UndoFromChat);
+            router.Add("mode", "Editors", "Switches to a saved stream setup.", Roles.Editor, 0, 0, Mode);
+            router.Add("undo", "Editors", "Undoes the last title, category or tag change.", Roles.Editor, 0, 0, UndoFromChat);
 
             Bot.Web.Get("info", r => State());
             Bot.Web.Post("info", r => SaveFromPanel(r.Data));
@@ -352,7 +352,7 @@ namespace CozyBot
 
         object UndoFromPanel() => ReplyWhenDone(done =>
         {
-            if (!StepBack(done)) throw new InvalidValueException("There’s nothing to undo.");
+            if (!StepBack(done)) throw new InvalidValueException("Nothing to undo.");
         });
 
         string PanelName => Bot.Twitch.Broadcaster?.Name ?? "Panel";

@@ -79,6 +79,7 @@ namespace CozyBot
             Bot.Live.Ended += () => Bot.Loop.After(ShortDrop, () => { if (!Bot.Live.IsLive) newcomers.Clear(); });
             Bot.Judge = Judge;
             Bot.Router.Add("permit", "Mods", "Lets someone post one link.", Roles.Mod, 0, 0, Permit);
+            Bot.Router.Add("phrase", "Mods", "Bans or allows a phrase. Use !phrase ban \"text\" or !phrase allow \"text\".", Roles.Mod, 0, 0, new PhraseCommand(this).Run);
             new ModerationPanel(Bot, this).Start();
             new ListSharing(Bot, Lists).Start();
         }
@@ -229,6 +230,9 @@ namespace CozyBot
         internal Caught CheckList(ChatMessage message, int listId) =>
             CheckList(Lists.Ready.First(r => r.List.Id == listId), new TextForms(Strip(message)));
 
+        internal bool IsHate(string text) => Lists.Ready.Any(r => r.List.IsHate && r.Find(new TextForms(text)) != null);
+        internal bool IsOnAnyList(string text) => Lists.Ready.Any(r => r.List.State != FilterState.Off && r.Find(new TextForms(text)) != null);
+
         static bool Applies(Rule rule, Judged judged) => Applies(rule.Options, rule.People, judged);
 
         static bool Applies(FilterOptions options, HashSet<string> people, Judged judged)
@@ -339,8 +343,8 @@ namespace CozyBot
         {
             bool timeoutRefused = caught.Rule.Options.TimeoutSeconds > 0 && !timedOut;
             Bot.SetNotice("moderation", (deleted || timedOut) && !timeoutRefused ? null
-                : deleted ? "A message was deleted, but Twitch refused the timeout. Check that the bot’s account is a mod."
-                : "Twitch wouldn’t let the bot delete a message. Make the bot’s account a mod, or sign in to Twitch again in Streamer.bot.");
+                : deleted ? "The timeout didn’t go through. Make sure the bot’s account is a mod."
+                : "The bot couldn’t delete a message. Make sure its account is a mod.");
             // A timeout removes everything the person said.
             Write(message, caught, timedOut ? "timeout" : deleted ? "deleted" : "refused");
             if (!deleted && !timedOut) return;
@@ -362,7 +366,7 @@ namespace CozyBot
                 Login = message.Login,
                 Filter = caught.Rule.Filter,
                 ListId = caught.Rule.List?.Id ?? 0,
-                Term = caught.Term?.Text ?? caught.Word,
+                Term = caught.Term?.Label ?? caught.Word,
                 Action = action,
                 Text = Options.Moderation.KeepText ? message.Text : null
             };

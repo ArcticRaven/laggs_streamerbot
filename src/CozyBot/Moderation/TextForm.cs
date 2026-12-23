@@ -205,6 +205,33 @@ namespace CozyBot
 
         public string Text => text;
 
+        readonly List<(string Text, TextForm Form)>[] readings = new List<(string, TextForm)>[3];
+
+        // What the regexes read: the message as typed, then folded and decoded without squeezing. No form means as typed.
+        public List<(string Text, TextForm Form)> ForPatterns(Strictness strictness)
+        {
+            if (readings[(int)strictness] is { } known) return known;
+            var all = new List<(string Text, TextForm Form)> { (text, null) };
+            TextForm folded = TextForm.Fold(text, strictness == Strictness.Strict);
+            Add(folded);
+            if (strictness != Strictness.Plain)
+            {
+                TextForm leet = folded.Leet();
+                Add(leet);
+                if (strictness == Strictness.Strict)
+                {
+                    Add(folded.Join());
+                    Add(leet?.Join());
+                }
+            }
+            return readings[(int)strictness] = all;
+
+            void Add(TextForm form)
+            {
+                if (form?.ToString() is string read && !all.Exists(a => a.Text.Equals(read, StringComparison.OrdinalIgnoreCase))) all.Add((read, form));
+            }
+        }
+
         public List<(string Name, TextForm Form)> For(Strictness strictness) => made[(int)strictness] ??= Make(text, strictness);
 
         // The spellings a term is looked for in.

@@ -10,7 +10,7 @@ namespace CozyBot
     // Finds, checks and installs new versions, and goes back to older ones. The loader does the swap itself.
     public sealed class Updater : Module
     {
-        const int OldVersionsKept = 2;
+        const int OldVersionsKept = 5;
         const long SpareBytes = 100 * 1024 * 1024;
         const int UnpackedTimesZip = 4;
         static readonly TimeSpan CheckEvery = TimeSpan.FromHours(12);
@@ -78,7 +78,7 @@ namespace CozyBot
             else if (swap != null)
             {
                 memory.Add(swap.From, swap.To, "failed");
-                result = new { kind = "failed", text = $"The update didn’t work, so you’re back on {Bot.Version}. Nothing was lost." };
+                result = new { kind = "failed", text = $"The update failed, so you’re still on {Bot.Version}." };
             }
             else if (before != null && before != Bot.Version) memory.Add(before, Bot.Version, "wentBack", before + " didn’t keep running");
 
@@ -97,7 +97,7 @@ namespace CozyBot
             memory.WaitingForImport = null;
             // Otherwise the card would offer the version she just left.
             if (swap.Back) memory.Skipped = swap.From;
-            result = new { kind = swap.Back ? "wentBack" : "updated", text = (swap.Back ? "Back on " : "Updated to ") + Bot.Version };
+            result = new { kind = swap.Back ? "wentBack" : "updated", text = (swap.Back ? "Rolled back to " : "Updated to ") + Bot.Version };
         }
 
         void ForgetRelease()
@@ -126,7 +126,7 @@ namespace CozyBot
             Bot.Loop.Background(source.Latest, Checked, e =>
             {
                 checking = false;
-                if (asked) checkProblem = "The update page didn’t answer. The bot will look again later.";
+                if (asked) checkProblem = "Couldn’t check for updates. Try again later.";
                 Bot.Log.Warn("Couldn't check for updates: " + e.Message);
                 Changed();
             });
@@ -233,14 +233,14 @@ namespace CozyBot
         void CheckFit(UpdateManifest manifest, long dataBytes)
         {
             if (manifest.MinLoader > Bot.LoaderVersion && !manifest.Files.Keys.Any(f => f.StartsWith("actions/", StringComparison.Ordinal)))
-                throw new UpdateRefusedException("This version needs a newer CozyBot action in Streamer.bot, and it didn’t come with one. Nothing changed.",
+                throw new UpdateRefusedException("This update is missing a file and can’t be installed.",
                     "needs loader " + manifest.MinLoader);
             if (app != null && AppVersion(manifest.MinStreamerBot) is Version oldest && app < oldest)
                 throw new UpdateRefusedException($"This version needs Streamer.bot {oldest} or newer, and you have {app}. Update Streamer.bot first.",
                     "Streamer.bot is too old");
             long needed = manifest.ZipSize * UnpackedTimesZip + dataBytes * 2 + SpareBytes;
             if (new DriveInfo(Path.GetPathRoot(Bot.Root)).AvailableFreeSpace < needed)
-                throw new UpdateRefusedException("There isn’t enough free space on this drive for the update. Nothing changed.", "needs " + needed + " bytes");
+                throw new UpdateRefusedException("There isn’t enough free space for the update.", "needs " + needed + " bytes");
         }
 
         void CopyAndSwap(UpdateManifest manifest)
@@ -283,7 +283,7 @@ namespace CozyBot
         {
             var refused = e as UpdateRefusedException;
             problem = refused?.Message ?? (step == "downloading" ? "The download didn’t finish." : "The update couldn’t be finished.")
-                + " Nothing changed, and you can try again.";
+                + " Try again.";
             step = null;
             Bot.Log.Error("The update was not installed. " + refused?.Detail, refused == null ? e : null);
             memory.Add(Bot.Version, memory.Release?.Version, "refused", refused?.Detail ?? e.Message);
@@ -299,11 +299,11 @@ namespace CozyBot
 
         internal void GoBack(string version)
         {
-            if (!OlderVersions().Take(OldVersionsKept).Contains(version)) throw new InvalidValueException("That version isn’t on this PC any more.");
+            if (!OlderVersions().Take(OldVersionsKept).Contains(version)) throw new InvalidValueException("That version is no longer on this PC.");
             if (step != null) throw new InvalidValueException("An update is running. Wait for it to finish.");
             Store.BreakingStep needed = CopyNeededBy(version);
             if (needed != null && !Directory.Exists(Path.Combine(Store.BackupFolder, needed.Copy)))
-                throw new InvalidValueException("Going back needs the copy made before the update, and that copy is gone.");
+                throw new InvalidValueException("The backup needed for that version was deleted.");
             memory.AfterStream = false;
             step = "switching";
             SwapTo(version, true);
@@ -345,7 +345,7 @@ namespace CozyBot
 
         void ShowImportFile()
         {
-            string file = ImportFile() ?? throw new InvalidValueException("There is nothing to import right now.");
+            string file = ImportFile() ?? throw new InvalidValueException("Nothing to import.");
             Process.Start("explorer.exe", "/select,\"" + file + "\"")?.Dispose();
         }
 
@@ -353,7 +353,7 @@ namespace CozyBot
             && Process.GetCurrentProcess().StartTime.ToUniversalTime() < at;
 
         string AppNote() => app != null && AppVersion(installed?.TestedStreamerBot) is Version tested && app > tested
-            ? $"Streamer.bot {app} is newer than the one this version was tried with ({tested}). If something acts up, open Settings and run “Is everything connected?”."
+            ? $"Streamer.bot {app} is newer than the tested version ({tested})."
             : null;
 
         internal object State()

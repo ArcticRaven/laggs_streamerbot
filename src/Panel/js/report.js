@@ -15,7 +15,7 @@ export function reportButton(name) {
       // OBS refuses the newer clipboard call in a dock.
       const copied = document.execCommand('copy');
       text.hidden = copied;
-      setText(said, copied ? 'Copied. Paste it to whoever looks after the bot.' : 'It couldn’t be copied by itself. Press Ctrl+C to copy it.');
+      setText(said, copied ? 'Copied.' : 'Press Ctrl+C to copy it.');
     })
   };
 }

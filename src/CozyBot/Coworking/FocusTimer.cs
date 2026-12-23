@@ -51,14 +51,14 @@ namespace CozyBot
         {
             const Roles crew = Roles.Mod | Roles.Editor;
             Router router = Bot.Router;
-            router.Add("focus", "Mods and Editors", "Starts the focus timer. Work minutes, break minutes and rounds are optional.", crew, 0, 0, OnFocus);
+            router.Add("focus", "Mods and Editors", "Starts the focus timer.", crew, 0, 0, OnFocus);
             router.Add("pause", "Mods and Editors", "Pauses the focus timer.", crew, 0, 0, c => Answer(c, Pause(Voice.Tool)));
-            router.Add("resume", "Mods and Editors", "Continues a paused focus timer.", crew, 0, 0, c => Answer(c, Resume(Voice.Tool)));
+            router.Add("resume", "Mods and Editors", "Resumes the focus timer.", crew, 0, 0, c => Answer(c, Resume(Voice.Tool)));
             router.Add("stopfocus", "Mods and Editors", "Ends the focus timer.", crew, 0, 0, c => Answer(c, StopTimer(Voice.Tool)));
-            router.Add("timer", "Everyone", "Shows the phase, time left and round.", Roles.Everyone, 10, 30, OnTimer).YouTube = true;
-            router.Add("join", "Everyone", "Pings you when a break or focus time starts.", Roles.Everyone, 0, 10, OnJoin).YouTube = true;
-            router.Add("leave", "Everyone", "Stops the focus timer pings.", Roles.Everyone, 0, 10, OnLeave).YouTube = true;
-            router.Add("cowork", "Everyone", "Explains the timer, her list and !join.", Roles.Everyone, 30, 60,
+            router.Add("timer", "Everyone", "Shows the time left.", Roles.Everyone, 10, 30, OnTimer).YouTube = true;
+            router.Add("join", "Everyone", "Tags you at each break.", Roles.Everyone, 0, 10, OnJoin).YouTube = true;
+            router.Add("leave", "Everyone", "Stops tagging you.", Roles.Everyone, 0, 10, OnLeave).YouTube = true;
+            router.Add("cowork", "Everyone", "Explains how coworking works.", Roles.Everyone, 30, 60,
                 c => c.Reply("focusCowork", "streamer", Streamer)).YouTube = true;
         }
 

@@ -1,0 +1,15 @@
+{
+  "key": "chat",
+  "version": 2,
+  "order": 5,
+  "name": "Added by mods",
+  "strictness": "strict",
+  "exempt": [
+    "mod",
+    "editor"
+  ],
+  "scope": "always",
+  "note": false,
+  "hidden": false,
+  "patterns": []
+}

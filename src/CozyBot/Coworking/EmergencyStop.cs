@@ -22,7 +22,7 @@ namespace CozyBot
 
         public override void Start()
         {
-            Command command = Bot.Router.Add("endstream", "Laggieo", "Ends the stream in an emergency. Only for people you allow by name.",
+            Command command = Bot.Router.Add("endstream", "Laggieo", "Ends the stream in an emergency.",
                 Roles.Streamer, 0, 0, OnEndStream);
             command.RoleLocked = true;
             command.Only = Bot.People.MayEndStream;

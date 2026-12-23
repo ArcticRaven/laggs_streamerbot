@@ -83,7 +83,7 @@ namespace CozyBot
             return Draw(popup);
         }
 
-        public void Test() => Draw(new Popup { Kind = PopupKind.Nudge, Text = "This is where pop-ups will show." });
+        public void Test() => Draw(new Popup { Kind = PopupKind.Nudge, Text = "Pop-ups will show here." });
 
         void Keep(Popup popup)
         {
@@ -137,7 +137,7 @@ namespace CozyBot
             {
                 helper = null;
                 bot.Log.Error("The pop-up helper didn't answer", e);
-                bot.SetNotice("popups", "Pop-ups can’t be shown. Check whether your antivirus blocked CozyBotHelper.exe.");
+                bot.SetNotice("popups", "Pop-ups aren’t working. Your antivirus may be blocking CozyBotHelper.exe.");
                 return false;
             }
         }

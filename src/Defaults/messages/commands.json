@@ -3,54 +3,63 @@
     "group": "Stream life",
     "name": "Commands list",
     "placeholders": ["list"],
-    "variants": ["You can use: {list}", "Here’s what I answer to: {list}"]
+    "variants": ["Commands: {list}"]
   },
   "commandsUptime": {
     "group": "Stream life",
     "name": "Uptime",
     "placeholders": ["streamer", "time"],
-    "variants": ["{streamer} has been live for {time}.", "We’ve been cozy for {time} so far.", "{time} in, and still going."]
+    "variants": ["{streamer} has been live for {time}."]
   },
   "commandsUptimeOffline": {
     "group": "Stream life",
     "name": "Uptime, offline",
     "placeholders": ["streamer", "schedule"],
-    "variants": ["{streamer} isn’t live right now.", "No stream at the moment. Check {schedule}."]
+    "variants": ["{streamer} isn’t live right now."]
   },
   "commandsRules": {
     "group": "Stream life",
     "name": "Rules",
-    "variants": ["Be kind, keep it cozy, and no spoilers or backseating unless asked."]
+    "variants": ["Be kind, no spoilers and no backseating unless asked."]
   },
   "commandsLurk": {
     "group": "Stream life",
     "name": "Lurk",
     "placeholders": ["user", "login", "followtime", "watchtime", "streams", "messages", "focus", "since"],
-    "variants": ["{user} is settling in for a cozy lurk. Thanks for being here!", "{user} grabs a blanket and lurks. Enjoy!", "Lurk well, {user}. We’re glad you’re around."]
+    "variants": [
+      "{user} is lurking. Thanks for hanging out!",
+      "Enjoy the lurk, {user}!"
+    ]
   },
   "commandsUnlurk": {
     "group": "Stream life",
     "name": "Unlurk",
     "placeholders": ["user", "login", "followtime", "watchtime", "streams", "messages", "focus", "since"],
-    "variants": ["Welcome back, {user}!", "{user} has returned!", "Good to have you back, {user}."]
+    "variants": ["Welcome back, {user}!"]
   },
   "commandsClip": {
     "group": "Stream life",
     "name": "Clip made",
     "placeholders": ["url"],
-    "variants": ["Clipped! {url}", "Got it: {url}", "Saved that moment: {url}"]
+    "variants": ["Here’s the clip: {url}"]
   },
   "shoutout": {
     "group": "Stream life",
     "name": "Shoutout",
     "placeholders": ["target", "channel", "game", "followtime", "watchtime", "streams", "messages", "focus", "since"],
-    "variants": ["Go say hi to {target}! They were last streaming {game}: https://twitch.tv/{channel}", "{target} is wonderful. Find them at https://twitch.tv/{channel}, last seen in {game}.", "Show {target} some love: https://twitch.tv/{channel}. Last stream: {game}."]
+    "variants": [
+      "Go check out {target}! They were last streaming {game}: https://twitch.tv/{channel}",
+      "Go give {target} a follow! Last seen streaming {game}: https://twitch.tv/{channel}"
+    ]
   },
   "shoutoutNoGame": {
     "group": "Stream life",
     "name": "Shoutout, no category known",
     "placeholders": ["target", "channel", "followtime", "watchtime", "streams", "messages", "focus", "since"],
-    "variants": ["Go say hi to {target}: https://twitch.tv/{channel}", "{target} is wonderful. Find them at https://twitch.tv/{channel}", "Show {target} some love: https://twitch.tv/{channel}"]
+    "variants": [
+      "Go check out {target}: https://twitch.tv/{channel}",
+      "Go give {target} a follow: https://twitch.tv/{channel}"
+    ]
   },
   "shoutoutHelp": {
     "group": "Tools and errors",
@@ -96,7 +105,7 @@
     "group": "Tools and errors",
     "name": "Category not found",
     "placeholders": ["input"],
-    "variants": ["I couldn’t find a category like “{input}”. Nothing changed."]
+    "variants": ["I couldn’t find the category “{input}”."]
   },
   "streamInfoTags": {
     "group": "Tools and errors",
@@ -118,18 +127,18 @@
   "streamInfoTagsCleared": {
     "group": "Tools and errors",
     "name": "Tags cleared",
-    "variants": ["All tags are gone."]
+    "variants": ["Tags cleared."]
   },
   "streamInfoTagsRefused": {
     "group": "Tools and errors",
     "name": "Tags refused",
-    "variants": ["Tags need letters and numbers only, 25 characters each, 10 at most."]
+    "variants": ["Tags can only have letters and numbers, up to 25 characters each and 10 tags total."]
   },
   "streamInfoModeSet": {
     "group": "Tools and errors",
     "name": "Mode set",
     "placeholders": ["mode"],
-    "variants": ["Switched to {mode}. Changed your mind? !undo"]
+    "variants": ["Switched to {mode}. Use !undo to switch back."]
   },
   "streamInfoModes": {
     "group": "Tools and errors",
@@ -140,24 +149,24 @@
   "streamInfoModesNone": {
     "group": "Tools and errors",
     "name": "Mode list, empty",
-    "variants": ["There are no setups yet. They’re made in the panel."]
+    "variants": ["No setups yet. Add one in the panel."]
   },
   "streamInfoUndo": {
     "group": "Tools and errors",
     "name": "Undo",
     "placeholders": ["title", "game"],
-    "variants": ["Put back: “{title}” in {game}."]
+    "variants": ["Changed back to “{title}” in {game}."]
   },
   "streamInfoUndoTitle": {
     "group": "Tools and errors",
     "name": "Undo, no category",
     "placeholders": ["title"],
-    "variants": ["Put back: “{title}”."]
+    "variants": ["Changed back to “{title}”."]
   },
   "streamInfoUndoNone": {
     "group": "Tools and errors",
     "name": "Undo, nothing left",
-    "variants": ["There’s nothing to undo."]
+    "variants": ["Nothing to undo."]
   },
   "commandsMarker": {
     "group": "Tools and errors",
@@ -168,7 +177,7 @@
     "group": "Tools and errors",
     "name": "Poll started",
     "placeholders": ["question"],
-    "variants": ["Poll’s open: {question}"]
+    "variants": ["Poll started: {question}"]
   },
   "commandsPollHelp": {
     "group": "Tools and errors",
@@ -178,23 +187,23 @@
   "commandsPollRunning": {
     "group": "Tools and errors",
     "name": "Poll already running",
-    "variants": ["A poll is already open. Let that one finish first."]
+    "variants": ["There’s already a poll running."]
   },
   "commandsMute": {
     "group": "Tools and errors",
     "name": "Mute",
-    "variants": ["Going quiet. !unmutebot brings me back.", "Shh mode on. I’ll be here when you need me."]
+    "variants": ["Bot muted. Use !unmutebot to turn me back on."]
   },
   "commandsUnmute": {
     "group": "Tools and errors",
     "name": "Unmute",
-    "variants": ["I’m back!", "Hello again!"]
+    "variants": ["I’m back!"]
   },
   "commandsModAdded": {
     "group": "Tools and errors",
     "name": "Mod added",
     "placeholders": ["target"],
-    "variants": ["{target} is now a mod. Welcome to the team!"]
+    "variants": ["{target} is now a mod!"]
   },
   "commandsModRemoved": {
     "group": "Tools and errors",
@@ -205,7 +214,7 @@
   "commandsModRefused": {
     "group": "Tools and errors",
     "name": "Mod change refused",
-    "variants": ["I couldn’t change that. They may be a VIP, banned, or already set that way."]
+    "variants": ["That didn’t work. They may be a VIP, banned or already a mod."]
   },
   "commandsModHelp": {
     "group": "Tools and errors",
@@ -216,25 +225,25 @@
     "group": "Tools and errors",
     "name": "Editor added",
     "placeholders": ["target"],
-    "variants": ["{target} is now an Editor and can update the title, category and tags."]
+    "variants": ["{target} is now an editor and can change the title, category and tags."]
   },
   "commandsEditorRemoved": {
     "group": "Tools and errors",
     "name": "Editor removed",
     "placeholders": ["target"],
-    "variants": ["{target} is no longer an Editor."]
+    "variants": ["{target} is no longer an editor."]
   },
   "commandsEditorAlready": {
     "group": "Tools and errors",
-    "name": "Already an Editor",
+    "name": "Already an editor",
     "placeholders": ["target"],
-    "variants": ["{target} is already an Editor."]
+    "variants": ["{target} is already an editor."]
   },
   "commandsEditorNot": {
     "group": "Tools and errors",
-    "name": "Not an Editor",
+    "name": "Not an editor",
     "placeholders": ["target"],
-    "variants": ["{target} isn’t an Editor."]
+    "variants": ["{target} isn’t an editor."]
   },
   "commandsEditorList": {
     "group": "Tools and errors",
@@ -245,7 +254,7 @@
   "commandsEditorNone": {
     "group": "Tools and errors",
     "name": "Editor list, empty",
-    "variants": ["There are no Editors yet."]
+    "variants": ["There are no editors yet."]
   },
   "commandsEditorHelp": {
     "group": "Tools and errors",
@@ -256,19 +265,19 @@
     "group": "Tools and errors",
     "name": "Text command saved",
     "placeholders": ["name"],
-    "variants": ["Saved. Try !{name}"]
+    "variants": ["Saved !{name}."]
   },
   "customSavedOff": {
     "group": "Tools and errors",
     "name": "Text command saved, switched off",
     "placeholders": ["name"],
-    "variants": ["Saved. !{name} is switched off right now. It can be switched on in the panel."]
+    "variants": ["Saved !{name}. It’s turned off, you can turn it on in the panel."]
   },
   "customRemoved": {
     "group": "Tools and errors",
     "name": "Text command removed",
     "placeholders": ["name"],
-    "variants": ["!{name} is gone."]
+    "variants": ["Deleted !{name}."]
   },
   "customTaken": {
     "group": "Tools and errors",
@@ -286,11 +295,11 @@
     "group": "Tools and errors",
     "name": "Text command is built in",
     "placeholders": ["name"],
-    "variants": ["!{name} is built in. It can be switched off in the panel."]
+    "variants": ["!{name} is a built-in command. You can turn it off in the panel."]
   },
   "customHelp": {
     "group": "Tools and errors",
     "name": "Text command, wrong shape",
-    "variants": ["Try: !addcom name text, !editcom name text or !delcom name. Names use letters, numbers and _, up to 25. Text goes up to 400 characters and can’t start with / or a dot."]
+    "variants": ["Try: !addcom name text, !editcom name text or !delcom name"]
   }
 }

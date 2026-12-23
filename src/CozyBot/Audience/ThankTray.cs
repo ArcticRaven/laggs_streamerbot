@@ -57,7 +57,7 @@ namespace CozyBot
 
         public void Tick(int id, bool done)
         {
-            Item item = content.Items.Find(i => i.Id == id) ?? throw new InvalidValueException("That one isn't on the list any more.");
+            Item item = content.Items.Find(i => i.Id == id) ?? throw new InvalidValueException("That was already removed.");
             item.Done = done;
             Changed();
         }

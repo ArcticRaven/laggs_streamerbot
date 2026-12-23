@@ -1,22 +1,130 @@
 {
   "key": "sexual",
-  "version": 1,
-  "order": 1,
-  "name": "Sexual topics",
-  "strictness": "plain",
-  "exempt": ["mod", "editor"],
+  "version": 2,
+  "order": 2,
+  "name": "Sexual",
+  "strictness": "smart",
+  "exempt": [
+    "mod",
+    "editor"
+  ],
   "scope": "always",
   "note": true,
   "hidden": false,
-  "terms": [
-    "sex", "sexy", "sexual", "sexting", "have sex", "horny", "nude", "nudes", "send nudes", "naked pics", "nsfw",
-    "porn", "porno", "pornography", "hentai", "rule34", "rule 34", "xxx", "pornhub", "xvideos", "xhamster", "xnxx", "onlyfans",
-    "only fans", "fansly", "chaturbate", "boob", "boobs", "boobies", "tits", "titties", "titty", "nipple", "nipples",
-    "penis", "dick", "dicks", "dick pic", "cock", "cocks", "vagina", "pussy", "clit", "blowjob", "blowjobs", "blow job",
-    "handjob", "hand job", "deepthroat", "rimjob", "orgasm", "orgasms", "masturbate", "masturbating", "masturbation",
-    "jerk off", "jerking off", "jack off", "wank", "wanking", "fap", "fapping", "cum", "cumming", "cumshot", "creampie",
-    "gangbang", "threesome", "bdsm", "dildo", "dildos", "vibrator", "buttplug", "butt plug", "erection", "boner",
-    "milf", "slut", "sluts", "whore", "whores", "show feet", "feet pics", "take it off", "take your top off", "show us your body"
-  ],
-  "allowed": ["moby dick", "dick van dyke", "magna cum laude", "summa cum laude", "cum laude", "sex and the city", "pussy willow", "pussy cat", "take it off the"]
+  "patterns": [
+    {
+      "name": "Porn and porn sites",
+      "find": "(?<![^\\W_])(?:p+[o0]+r+n+(?:o+|h+u+b+|o+g+r+a+p+h+y+)?s*|xvideos|xhamster|xnxx|redtube|youporn|chaturbate|hentai|rule[\\W_]*34|r34)(?![^\\W_])",
+      "words": [
+        "porn",
+        "pornhub",
+        "hentai",
+        "rule34",
+        "xvideos",
+        "xhamster",
+        "chaturbate"
+      ]
+    },
+    {
+      "name": "OnlyFans and Fansly",
+      "find": "(?<![^\\W_])(?:only[\\W_]*fans?|fansly)(?![^\\W_])",
+      "words": [
+        "onlyfans",
+        "only fans",
+        "fansly"
+      ]
+    },
+    {
+      "name": "Asking for nudes or photos",
+      "find": "(?<![^\\W_])(?:send|show|post|sell|trade|see)\\W+(?:(?:me|us|your|ur|some|the|more|those|them|yo|chat)\\W+){0,3}(?:nudes?|boobs?|boobies|tits|titties|ass|booty|pussy|feet|nipples|dick|cock)(?![^\\W_])",
+      "words": [
+        "send nudes",
+        "show boobs",
+        "show tits",
+        "show feet",
+        "feet pics"
+      ]
+    },
+    {
+      "name": "Photos of body parts",
+      "find": "(?<![^\\W_])(?:dick|cock|pussy|boob|tit|ass|feet|foot|nude|naked)\\W*(?:pics?|pictures?|photos?|vids?|videos?)(?![^\\W_])",
+      "words": [
+        "dick pic",
+        "naked pics"
+      ]
+    },
+    {
+      "name": "Telling her to undress",
+      "find": "(?<![^\\W_])take\\W+(?:off\\W+(?:your|ur)\\W+(?:clothes|top|shirt|bra|pants)|(?:your|ur)\\W+(?:clothes|top|shirt|bra|pants)\\W+off)(?![^\\W_])",
+      "words": [
+        "take your top off",
+        "take your clothes off"
+      ]
+    },
+    {
+      "name": "Saying they are turned on",
+      "find": "(?<![^\\W_])(?:h+o+r+n+y+|turned\\W+on\\W+by\\W+(?:you|u)|(?:hard|wet)\\W+for\\W+(?:you|u))(?![^\\W_])",
+      "words": [
+        "horny"
+      ]
+    },
+    {
+      "name": "Offering or asking for sex",
+      "find": "(?<![^\\W_])(?:have\\W+sex|sex\\W+with\\W+(?:me|you|u|her)|(?:wanna|want\\W+to|lets|let\\W?s|would|id|i\\W?d|gonna|can\\W+i)\\W+(?:f+u+c+k+|bang|breed)\\W+(?:me|you|u|her)|f+u+c+k+\\W+me\\W+(?:daddy|hard|harder)|sit\\W+on\\W+my\\W+(?:face|lap|dick|cock)|suck\\W+(?:my|a|ur|your|his)\\W+(?:dick|cock|balls|tits))(?![^\\W_])",
+      "words": [
+        "have sex",
+        "sex with me",
+        "fuck me daddy",
+        "suck my dick",
+        "sit on my face"
+      ]
+    },
+    {
+      "name": "Sex acts",
+      "find": "(?<![^\\W_])(?:b+l+o+w+[\\W_]*j+o+b+|h+a+n+d+[\\W_]*j+o+b+|r+i+m+[\\W_]*j+o+b+|b+o+o+b+[\\W_]*j+o+b+|deep\\W*throat(?:ing)?|cum\\W*shot|cumming|cream\\W*pie[ds]?\\W+(?:her|me|you)|gang\\W*bang|jerk(?:ing)?\\W+(?:it\\W+)?off|jack(?:ing)?\\W+off|masturbat(?:e|es|ed|ing|ion)|fapp?(?:ing)?|(?:make|made)\\W+me\\W+cum|cum\\W+(?:on|in|inside|for)\\W+(?:me|you|u|her|my|your))s?(?![^\\W_])",
+      "words": [
+        "blowjob",
+        "handjob",
+        "rimjob",
+        "deepthroat",
+        "cumshot",
+        "cumming",
+        "gangbang",
+        "jerk off",
+        "jerking off",
+        "masturbate",
+        "masturbating"
+      ]
+    },
+    {
+      "name": "Sex toys",
+      "find": "(?<![^\\W_])(?:dildo|butt\\W*plug|fleshlight)e?s?(?![^\\W_])",
+      "words": [
+        "dildo",
+        "dildos",
+        "buttplug",
+        "butt plug"
+      ]
+    },
+    {
+      "name": "Sexual insults",
+      "find": "(?<![^\\W_])(?:s+l+u+t+|w+h+o+r+e+|c+u+m+[\\W_]*(?:d+u+m+p+s*t*e*r*|s+l+u+t+))s*(?![^\\W_])",
+      "words": [
+        "slut",
+        "sluts",
+        "whore",
+        "whores"
+      ]
+    },
+    {
+      "name": "Rape",
+      "find": "(?<![^\\W_])(?:r+a+p+e+(?:d+|s+|r+)?|r+a+p+i+n+g+|r+a+p+i+s+t+s*|molest(?:ed|ing|er)?)(?![^\\W_])",
+      "words": [
+        "rape",
+        "raped",
+        "raping",
+        "rapist"
+      ]
+    }
+  ]
 }

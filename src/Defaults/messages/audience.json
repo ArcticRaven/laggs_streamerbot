@@ -4,9 +4,9 @@
     "name": "First-time welcome",
     "placeholders": ["user", "followtime", "watchtime", "streams", "messages", "focus", "since"],
     "variants": [
-      "Welcome in, {user}! Pull up a chair and get comfy.",
-      "Hi {user}, so glad you found us. Make yourself at home.",
-      "A new face! Hello {user}, the kettle’s on."
+      "Welcome in, {user}!",
+      "Hi {user}, welcome to the stream!",
+      "Hello {user}, thanks for stopping by!"
     ]
   },
   "welcomeRegular": {
@@ -14,9 +14,9 @@
     "name": "Regular welcome",
     "placeholders": ["user", "followtime", "watchtime", "streams", "messages", "focus", "since"],
     "variants": [
-      "Welcome back, {user}! Your usual spot is free.",
-      "{user} is here! Good to see you again.",
-      "Hi again, {user}. It’s cozier with you around."
+      "Welcome back, {user}!",
+      "Hey {user}, good to see you again!",
+      "{user} is here! Hi!"
     ]
   },
   "thanksFollow": {
@@ -24,9 +24,9 @@
     "name": "Follow",
     "placeholders": ["user", "followtime", "watchtime", "streams", "messages", "focus", "since"],
     "variants": [
-      "Thank you for the follow, {user}! Glad you’re staying.",
-      "{user} just followed. Welcome to the cozy corner!",
-      "Thanks for the follow, {user}. Happy to have you."
+      "Thank you for the follow, {user}!",
+      "Thanks for following, {user}! Welcome in.",
+      "{user} just followed, thank you!"
     ]
   },
   "thanksSub": {
@@ -34,9 +34,9 @@
     "name": "Sub",
     "placeholders": ["user", "followtime", "watchtime", "streams", "messages", "focus", "since"],
     "variants": [
-      "{user} just subscribed! Thank you so much.",
-      "Thank you for the sub, {user}! That means a lot.",
-      "{user} joined the subs. You’re the best!"
+      "{user} just subscribed! Thank you so much!",
+      "Thank you for the sub, {user}!",
+      "{user} subscribed! Thank you!"
     ]
   },
   "thanksResub": {
@@ -44,9 +44,9 @@
     "name": "Resub",
     "placeholders": ["user", "months", "followtime", "watchtime", "streams", "messages", "focus", "since"],
     "variants": [
-      "{user} has been here {months} months! Thank you for sticking around.",
-      "{months} months with {user}. Thank you for coming back every time.",
-      "Thank you for {months} months, {user}!"
+      "{user} has been subbed for {months} months! Thank you!",
+      "Thank you for {months} months, {user}!",
+      "{months} months! Thank you so much, {user}!"
     ]
   },
   "thanksGift": {
@@ -54,9 +54,9 @@
     "name": "Gift sub",
     "placeholders": ["user", "recipient", "followtime", "watchtime", "streams", "messages", "focus", "since"],
     "variants": [
-      "{user} gifted a sub to {recipient}. So kind!",
-      "A gift from {user} to {recipient}. Thank you!",
-      "{recipient}, {user} just treated you to a sub!"
+      "{user} gifted a sub to {recipient}! Thank you!",
+      "Thank you {user} for gifting {recipient} a sub!",
+      "{recipient}, you got a sub from {user}!"
     ]
   },
   "thanksPayItForward": {
@@ -64,9 +64,8 @@
     "name": "Gift sub passed on",
     "placeholders": ["user", "followtime", "watchtime", "streams", "messages", "focus", "since"],
     "variants": [
-      "{user} got a gift sub and passed the kindness on. Thank you!",
-      "{user} is paying a gift sub forward. So kind!",
-      "Thank you for passing a gift on, {user}!"
+      "{user} is paying their gift sub forward! Thank you!",
+      "Thank you for paying it forward, {user}!"
     ]
   },
   "thanksGiftBomb": {
@@ -74,9 +73,8 @@
     "name": "Gift bomb",
     "placeholders": ["user", "count", "followtime", "watchtime", "streams", "messages", "focus", "since"],
     "variants": [
-      "{user} just gifted {count} subs! Thank you for spoiling us.",
-      "{count} gift subs from {user}! What a sweetheart.",
-      "{user} is sharing the love with {count} subs. Thank you!"
+      "{user} just gifted {count} subs! Thank you so much!",
+      "{count} gift subs from {user}! Thank you!"
     ]
   },
   "thanksBits": {
@@ -85,8 +83,7 @@
     "placeholders": ["user", "bits", "followtime", "watchtime", "streams", "messages", "focus", "since"],
     "variants": [
       "Thank you for the {bits} bits, {user}!",
-      "{user} cheered {bits} bits. Thank you kindly!",
-      "{bits} bits from {user}. You’re lovely!"
+      "{user} cheered {bits} bits! Thank you!"
     ]
   },
   "thanksRaid": {
@@ -94,9 +91,8 @@
     "name": "Raid",
     "placeholders": ["user", "viewers", "login", "followtime", "watchtime", "streams", "messages", "focus", "since"],
     "variants": [
-      "Welcome, raiders! {user} brought {viewers} friends. Get comfy, everyone.",
-      "A raid! Thank you {user}, and hello to all {viewers} of you.",
-      "{user} and {viewers} friends just arrived. So happy you’re here!"
+      "Welcome raiders! Thank you for the raid of {viewers}, {user}!",
+      "{user} is raiding with {viewers}! Welcome in, everyone!"
     ]
   },
   "thanksRaidGame": {
@@ -105,8 +101,7 @@
     "placeholders": ["user", "game", "login", "viewers", "followtime", "watchtime", "streams", "messages", "focus", "since"],
     "variants": [
       "{user} was just streaming {game}: https://twitch.tv/{login}",
-      "Go follow {user} for more {game}: https://twitch.tv/{login}",
-      "{user} is over at https://twitch.tv/{login}, last seen in {game}."
+      "Go follow {user}, they were playing {game}: https://twitch.tv/{login}"
     ]
   },
   "thanksTogether": {
@@ -114,9 +109,8 @@
     "name": "Combined thanks",
     "placeholders": ["names"],
     "variants": [
-      "And thank you {names} too!",
-      "Thank you as well, {names}!",
-      "Not forgetting {names}. Thank you!"
+      "Thank you {names} too!",
+      "And thank you to {names}!"
     ]
   },
   "thanksAnonymous": {
@@ -133,96 +127,81 @@
   "thanksFollowBots": {
     "group": "Pop-ups",
     "name": "Possible follow bots",
-    "variants": ["Lots of follows at once. I’ve paused follow thank-yous for 5 minutes."]
+    "variants": ["Lots of follows at once, this may be a bot attack. Follow thank-yous are paused for 5 minutes."]
   },
   "watchtime": {
     "group": "Stream life",
     "name": "Watch time",
     "placeholders": ["user", "time", "followtime", "watchtime", "streams", "messages", "focus", "since"],
     "variants": [
-      "{user}, you’ve spent {time} here since {since}.",
-      "{time} of cozy time for {user} so far.",
-      "{user}: {time} with us, and counting."
+      "{user} has watched for {time} since {since}.",
+      "{user}, you’ve been here for {time}!"
     ]
   },
   "watchtimeNew": {
     "group": "Stream life",
     "name": "Watch time, new",
     "placeholders": ["user"],
-    "variants": [
-      "{user}, you’ve only just got here. Welcome!",
-      "Fresh arrival! Ask me again in a bit, {user}."
-    ]
+    "variants": ["{user}, you just got here! Try again in a bit."]
   },
   "watchtimeSelf": {
     "group": "Stream life",
     "name": "Watch time and stats, Laggieo",
     "placeholders": ["user"],
-    "variants": ["{user}, it’s your channel. I don’t keep count for you."]
+    "variants": ["{user}, that’s your own channel!"]
   },
   "watchtimeOptedOut": {
     "group": "Stream life",
     "name": "Watch time, opted out",
     "placeholders": ["user"],
-    "variants": ["{user}, I’m not keeping track for you, as you asked. !rememberme changes that."]
+    "variants": ["{user}, tracking is off for you. Use !rememberme to turn it back on."]
   },
   "followage": {
     "group": "Stream life",
     "name": "Followage",
     "placeholders": ["user", "streamer", "time", "followtime", "watchtime", "streams", "messages", "focus", "since"],
-    "variants": [
-      "{user}, you’ve been following {streamer} for {time}!",
-      "{time} of following for {user}. Thank you!",
-      "{user} followed {time} ago, and we’re glad."
-    ]
+    "variants": ["{user} has been following {streamer} for {time}!"]
   },
   "followageNone": {
     "group": "Stream life",
     "name": "Followage, not following",
     "placeholders": ["user"],
-    "variants": [
-      "{user}, you’re not following yet. No pressure!",
-      "Not following yet, {user}. The door’s always open."
-    ]
+    "variants": ["{user}, you’re not following yet."]
   },
   "followageSelf": {
     "group": "Stream life",
     "name": "Followage, Laggieo",
     "placeholders": ["user"],
-    "variants": ["You can’t follow yourself, {user}, but we admire the loyalty."]
+    "variants": ["You can’t follow yourself, {user}!"]
   },
   "stats": {
     "group": "Stream life",
     "name": "Lifetime stats",
     "placeholders": ["user", "followtime", "watchtime", "streams", "messages", "focus", "since"],
-    "variants": [
-      "{user}: following {followtime}, {streams} streams, {watchtime} together, {messages} messages.",
-      "The story so far, {user}: {streams} streams and {watchtime} of cozy time.",
-      "{user} has shared {watchtime} with us over {streams} streams. Thank you for being here!"
-    ]
+    "variants": ["{user}: following for {followtime}, {streams} streams, {watchtime} watched, {messages} messages."]
   },
   "statsShort": {
     "group": "Stream life",
     "name": "Lifetime stats, when some numbers are missing",
     "placeholders": ["user", "numbers"],
-    "variants": ["The story so far, {user}: {numbers}."]
+    "variants": ["{user}: {numbers}."]
   },
   "forgetmeAsk": {
     "group": "Tools and errors",
     "name": "Forget me, asking first",
     "placeholders": ["user"],
-    "variants": ["{user}, this deletes your history here for good. Type !forgetme yes within a minute to confirm."]
+    "variants": ["{user}, this permanently deletes your stats. Type !forgetme yes within a minute to confirm."]
   },
   "forgetmeDone": {
     "group": "Tools and errors",
     "name": "Forget me, done",
     "placeholders": ["user"],
-    "variants": ["Done, {user}. I’ve forgotten your history and won’t count anything from now on."]
+    "variants": ["Done, {user}. Your stats are deleted and tracking is off."]
   },
   "rememberme": {
     "group": "Tools and errors",
     "name": "Remember me",
     "placeholders": ["user"],
-    "variants": ["Welcome back to the books, {user}. Counting from today."]
+    "variants": ["Tracking is back on, {user}!"]
   }
 }

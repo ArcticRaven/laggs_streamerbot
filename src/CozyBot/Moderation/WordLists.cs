@@ -9,6 +9,14 @@ using Newtonsoft.Json.Linq;
 
 namespace CozyBot
 {
+    public sealed class ShippedPattern
+    {
+        public string Name;
+        public string Find;
+        // How to write it on Twitch, which has no regex.
+        public List<string> Words;
+    }
+
     // A list as it ships with a version.
     public sealed class ShippedList
     {
@@ -21,18 +29,15 @@ namespace CozyBot
         public FilterScope Scope { get; set; }
         public bool Note { get; set; }
         public bool Hidden { get; set; }
-        public List<string> Terms { get; set; } = new();
-        public List<string> Allowed { get; set; } = new();
-        // Base64 of {"terms":[],"allowed":[]}, so slurs are not in plain sight in the repository.
+        public List<ShippedPattern> Patterns { get; set; } = new();
+        // Base64 of {"patterns":[]}, so slurs are not in plain sight in the repository.
         public string Encoded { get; set; }
 
         public static ShippedList Read(string file)
         {
             var list = Json.Read<ShippedList>(File.ReadAllText(file));
             if (list.Encoded == null) return list;
-            var words = Json.Read<ShippedList>(Encoding.UTF8.GetString(Convert.FromBase64String(list.Encoded)));
-            list.Terms = words.Terms;
-            list.Allowed = words.Allowed;
+            list.Patterns = Json.Read<ShippedList>(Encoding.UTF8.GetString(Convert.FromBase64String(list.Encoded))).Patterns;
             return list;
         }
     }
@@ -116,13 +121,8 @@ namespace CozyBot
             Hidden = shipped.Hidden
         };
 
-        static List<Term> ShippedTerms(ShippedList shipped, int listId)
-        {
-            var fresh = shipped.Terms.Select(t => Parse(t, TermMatch.Word)).ToList();
-            fresh.AddRange(shipped.Allowed.Select(a => new Term { Text = a, Allow = true }));
-            foreach (Term term in fresh) term.ListId = listId;
-            return fresh;
-        }
+        static List<Term> ShippedTerms(ShippedList shipped, int listId) => shipped.Patterns
+            .Select(p => new Term { ListId = listId, Match = TermMatch.Pattern, Text = p.Find, Phrase = p.Name, Words = p.Words }).ToList();
 
         // Counts of terms that stay are kept.
         void ReplaceTerms(int listId, List<Term> fresh)
@@ -164,10 +164,10 @@ namespace CozyBot
 
         // 0 is the phrases allowed everywhere.
         public WordList Get(int id) => id == 0 ? everywhere
-            : All.FirstOrDefault(l => l.Id == id) ?? throw new InvalidValueException("That list is gone.");
+            : All.FirstOrDefault(l => l.Id == id) ?? throw new InvalidValueException("That list was deleted.");
 
         public Term GetTerm(int id) => terms.Values.SelectMany(t => t).FirstOrDefault(t => t.Id == id)
-            ?? throw new InvalidValueException("That term is gone.");
+            ?? throw new InvalidValueException("That phrase was deleted.");
 
         public void CountHit(Term term)
         {
@@ -232,7 +232,7 @@ namespace CozyBot
         public static string CleanName(string name)
         {
             name = (name ?? "").Trim();
-            if (name.Length is 0 or > 60) throw new InvalidValueException("Give the list a name of up to 60 characters.");
+            if (name.Length is 0 or > 60) throw new InvalidValueException("Use a name of up to 60 characters.");
             return name;
         }
 
@@ -251,7 +251,7 @@ namespace CozyBot
                 l.NoteTexts = source.NoteTexts.ToList();
                 l.Hidden = source.Hidden;
             });
-            Fill(copy, TermsOf(id).Select(t => new Term { Text = t.Text, Match = t.Match, Allow = t.Allow, Note = t.Note }));
+            Fill(copy, TermsOf(id).Select(t => new Term { Text = t.Text, Match = t.Match, Phrase = t.Phrase, Words = t.Words, Allow = t.Allow, Note = t.Note }));
             return copy;
         }
 
@@ -267,7 +267,7 @@ namespace CozyBot
         public void Delete(int id)
         {
             WordList list = Get(id);
-            if (list.BuiltIn != null || id == 0) throw new InvalidValueException("Built-in lists can be switched off, but not deleted.");
+            if (list.BuiltIn != null || id == 0) throw new InvalidValueException("Built-in lists can’t be deleted, but you can turn them off.");
             RefuseWhileSent(id);
             Remember(list);
             Drop(id);
@@ -277,7 +277,7 @@ namespace CozyBot
         void RefuseWhileSent(int id)
         {
             if (bot.Store.Of<SentTerm>("modsent").Exists(s => s.ListId == id))
-                throw new InvalidValueException("Some of this list’s terms are on Twitch. Use Remove from Twitch first, then delete the list.");
+                throw new InvalidValueException("Use Remove from Twitch first, then delete the list.");
         }
 
         void Drop(int id)
@@ -292,7 +292,7 @@ namespace CozyBot
         public void SetOrder(List<int> ids)
         {
             if (ids.Count != ready.Count || ids.Distinct().Count() != ids.Count) throw new InvalidValueException("The lists changed. Reload the page and try again.");
-            if (!Get(ids[0]).IsHate) throw new InvalidValueException("The racist language list is always checked first.");
+            if (!Get(ids[0]).IsHate) throw new InvalidValueException("The slurs list always stays first.");
             List<int> before = All.Select(l => l.Id).ToList();
             ApplyOrder(ids);
             bot.Undo.Push("list order", () => ApplyOrder(before.Where(id => All.Any(l => l.Id == id)).ToList()));
@@ -337,8 +337,8 @@ namespace CozyBot
                 throw new InvalidValueException("A timeout can be 10 seconds to 1 day.");
             if (list.NoteTexts.Exists(Wording.StartsCommand)) throw new InvalidValueException("A message can't start with / or a dot.");
             if (!list.IsHate) return;
-            if (list.Exempt != Roles.None || list.ExemptPeople.Count > 0) throw new InvalidValueException("Nobody can be exempt from this list.");
-            if (list.Note) throw new InvalidValueException("This list never sends a note, so the bot doesn't draw attention to the message.");
+            if (list.Exempt != Roles.None || list.ExemptPeople.Count > 0) throw new InvalidValueException("This list applies to everyone.");
+            if (list.Note) throw new InvalidValueException("This list doesn’t send a message in chat.");
         }
 
         public void Reset(int id)
@@ -377,16 +377,16 @@ namespace CozyBot
             foreach (Term term in wanted)
             {
                 string problem = ProblemWith(term);
-                if (problem != null) result.Refused.Add(new Refusal { Text = term.Text, Reason = problem });
-                else if (taken.Contains(KeyOf(term, list.Strictness))) result.Duplicates.Add(term.Text);
-                else if (!broadIsFine && WhyBroad(term) is string broad) result.Broad.Add(new Refusal { Text = term.Text, Reason = broad });
+                if (problem != null) result.Refused.Add(new Refusal { Text = term.Label, Reason = problem });
+                else if (taken.Contains(KeyOf(term, list.Strictness))) result.Duplicates.Add(term.Label);
+                else if (!broadIsFine && WhyBroad(term) is string broad) result.Broad.Add(new Refusal { Text = term.Label, Reason = broad });
                 else
                 {
                     taken.Add(KeyOf(term, list.Strictness));
                     result.Added.Add(term);
                 }
             }
-            if (TermsOf(list.Id).Count + result.Added.Count > MostTerms) throw new InvalidValueException($"A list can hold {MostTerms} terms.");
+            if (TermsOf(list.Id).Count + result.Added.Count > MostTerms) throw new InvalidValueException($"A list can have up to {MostTerms} phrases.");
             return result;
         }
 
@@ -402,7 +402,7 @@ namespace CozyBot
         {
             if (term.Text.Length is < 2 or > 500) return "Use 2 to 500 characters.";
             if (term.Match == TermMatch.Pattern && !term.Allow) return ProblemWithPattern(term.Text);
-            if (TextForm.Fold(term.Core()).Length == 0) return "There is nothing to look for in this.";
+            if (TextForm.Fold(term.Core()).Length == 0) return "Use letters or numbers.";
             if (term.Allow || term.Match == TermMatch.Exact) return null;
             if (term.Text.Trim('*').IndexOf('*') >= 0) return "The * can only go at the start or the end.";
             if (term.Match != TermMatch.Wildcard) return null;
@@ -415,7 +415,7 @@ namespace CozyBot
             try
             {
                 Regex regex = ReadyList.Compile(pattern);
-                if (regex.IsMatch("")) return "This pattern matches every message.";
+                if (regex.IsMatch("")) return "This regex matches every message.";
                 foreach (string sample in new[] { new string('a', 500), new string('1', 500), string.Concat(Enumerable.Repeat("ab c1 ", 80)) })
                 {
                     regex.IsMatch(sample);
@@ -424,16 +424,16 @@ namespace CozyBot
                 }
                 return null;
             }
-            catch (RegexMatchTimeoutException) { return "This pattern is too slow."; }
-            catch (ArgumentException) { return "This isn't a valid pattern."; }
+            catch (RegexMatchTimeoutException) { return "This regex is too slow."; }
+            catch (ArgumentException) { return "This regex isn’t valid."; }
         }
 
         public string WhyBroad(Term term)
         {
-            if (term.Allow || term.Match is TermMatch.Pattern or TermMatch.Exact) return null;
-            string plain = TextForm.Fold(term.Text.Trim('*')).ToString();
-            if (plain.Length <= 3) return "Very short, so it may catch innocent messages.";
-            return term.Match == TermMatch.Part && commonWords.Contains(plain) ? "A common word, so it may catch innocent messages." : null;
+            if (term.Allow || term.Match == TermMatch.Exact || term.Match == TermMatch.Pattern && (term.Phrase == null || term.Words != null)) return null;
+            string plain = TextForm.Fold(term.Label.Trim('*')).ToString();
+            if (plain.Length <= 3) return "Very short, so it could delete normal messages.";
+            return term.Match is TermMatch.Part or TermMatch.Pattern && commonWords.Contains(plain) ? "A common word, so it could delete normal messages." : null;
         }
 
         public AddResult Add(int listId, IEnumerable<Term> wanted, bool broadIsFine)
@@ -455,7 +455,7 @@ namespace CozyBot
         {
             Term term = GetTerm(id);
             bool keepStars = match == term.Match || match == TermMatch.Wildcard;
-            var changed = new Term { Text = keepStars ? term.Text : term.Text.Trim('*'), Match = match, Allow = term.Allow };
+            var changed = new Term { Text = keepStars ? term.Text : term.Text.Trim('*'), Match = match, Phrase = match == TermMatch.Pattern ? term.Phrase : null, Allow = term.Allow };
             string problem = ProblemWith(changed) ?? (broadIsFine || match == term.Match ? null : WhyBroad(changed));
             if (problem != null) throw new InvalidValueException(problem);
             WordList list = Get(term.ListId);

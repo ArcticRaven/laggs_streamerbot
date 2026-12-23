@@ -44,7 +44,7 @@ namespace CozyBot.Tests
                 test.On(() => updater.Check(true));
                 Until(() => (string)State().SelectToken("available.version") == "1.1.0" && !(bool)State()["checking"]);
                 InstallAndWait();
-                Assert.StartsWith("The download couldn’t be checked", (string)State()["problem"]);
+                Assert.StartsWith("The download couldn’t be verified", (string)State()["problem"]);
                 Assert.StartsWith(reason, (string)State().SelectToken("history[0].detail"));
                 Assert.False(Directory.Exists(Path.Combine(bot, "versions", "1.1.0")));
                 Assert.Null(test.Swapped);

@@ -5,9 +5,9 @@ import { settings } from '../store.js';
 import { variants } from '../wording.js';
 
 const examples = [
-  { name: 'Sip of water', variants: ['Time for a sip of something. What’s in your mug?'], types: [] },
-  { name: 'Stretch', variants: ['Shoulders down, everyone. How’s your posture?'], types: [] },
-  { name: 'Join in', variants: ['Working on something too? Type !join and the bot tags you when it’s break time.'], types: ['Coworking'] }
+  { name: 'Sip of water', variants: ['Hydration check! Go grab a drink.'], types: [] },
+  { name: 'Stretch', variants: ['Time to stretch! Check your posture.'], types: [] },
+  { name: 'Join in', variants: ['Working on something? Type !join to get tagged at break time.'], types: ['Coworking'] }
 ];
 const blank = { on: true, variants: [], everyMinutes: 30, minChatLines: 5, types: [] };
 
@@ -36,7 +36,7 @@ export function timedReminders(page, first) {
       { name: 'On', of: r => [r.name, r.on], cell: r => toggle(r) },
       { name: 'Every', of: r => r.everyMinutes, cell: r => r.everyMinutes + ' min' },
       { name: 'Streams', of: r => r.types, cell: r => r.types.length ? r.types.join(', ') : 'All' },
-      { name: 'Text', of: r => r.variants, cell: r => r.variants[0] ?? el('span', { class: 'dim', text: 'Nothing to say yet' }) }
+      { name: 'Text', of: r => r.variants, cell: r => r.variants[0] ?? el('span', { class: 'dim', text: 'Empty' }) }
     ]
   });
   const save = async reminder => show(await post('reminders/save', reminder));
@@ -53,16 +53,16 @@ export function timedReminders(page, first) {
     const part = fieldsOf(change);
     const text = variants({ label: 'Text of the reminder', placeholders: [], max: 450, save: variants => change({ variants }) });
     const parts = [
-      part('Name', 'name', textControl({ max: 60, check: t => t ? null : 'Give the reminder a name.' }), { help: 'Only you see this.' }),
-      part('Say it every', 'everyMinutes', numberControl({ min: 5, max: 240, unit: 'minutes' })),
-      part('Wait for at least', 'minChatLines', numberControl({ min: 0, max: 1000, unit: 'chat lines' }), { help: 'Since the last time, so it never talks to a quiet chat.' }),
-      part('Only on these streams', 'types', typesControl(), { help: 'With none ticked it runs on every stream.' })
+      part('Name', 'name', textControl({ max: 60, check: t => t ? null : 'Add a name.' }), { help: '' }),
+      part('Repeat every', 'everyMinutes', numberControl({ min: 5, max: 240, unit: 'minutes' })),
+      part('Wait for', 'minChatLines', numberControl({ min: 0, max: 1000, unit: 'chat lines' }), { help: 'Number of chat messages needed before it repeats.' }),
+      part('Stream types', 'types', typesControl(), { help: 'Leave empty for every stream.' })
     ];
     const refresh = r => { text.show(r.variants); parts.forEach(p => p.show(r)); };
     open.set(id, refresh);
     refresh(find(id));
     return el('div', {}, el('h3', { text: 'Text' }), text.node, parts.map(p => p.node), actions(button('Delete this reminder', async () => {
-      if (await confirm({ title: 'Delete ' + find(id).name + '?', text: 'Undo brings it back until the bot restarts.', button: 'Delete', danger: true })) show(await post('reminders/delete', { id }));
+      if (await confirm({ title: 'Delete ' + find(id).name + '?', text: 'This deletes the reminder.', button: 'Delete', danger: true })) show(await post('reminders/delete', { id }));
     }, { kind: 'danger' })));
   }
 
@@ -71,7 +71,7 @@ export function timedReminders(page, first) {
     await save({ ...blank, ...reminder });
     rows.open(list.find(r => !before.has(r.id)).id);
   }
-  const none = el('div', { class: 'empty' }, el('p', { text: 'Try one of these, or write your own.' }),
+  const none = el('div', { class: 'empty' }, el('p', { text: 'Pick one to start with, or write your own.' }),
     actions(...examples.map(e => button(e.name, () => {
       const types = settings.value('general.streamTypes');
       return add({ ...e, types: e.types.filter(t => types.includes(t)) });
@@ -87,6 +87,6 @@ export function timedReminders(page, first) {
   show(first);
   page.on('reminders', show);
   page.keep(settings.follow('general.streamTypes', () => show(list)));
-  return anchor('timed-reminders', drawer('Timed reminders', 'Said in chat while you’re live, at least a minute apart.', none, rows.node,
+  return anchor('timed-reminders', drawer('Timed reminders', 'Sent in chat while you’re live.', none, rows.node,
     actions(button('Add a reminder', () => add({ name: 'New reminder' })))));
 }

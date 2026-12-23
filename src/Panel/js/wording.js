@@ -77,7 +77,7 @@ export function variants({ label, placeholders, max = twitchLength, save }) {
     const shown = el('p', { class: 'preview' });
     const length = el('span', { class: 'length' });
     const row = el('div', { class: 'variant' }, area,
-      el('button', { type: 'button', class: 'plain', title: 'Remove', 'aria-label': 'Remove this wording', on: { click: () => { row.remove(); keep(); } } }, icon('close')),
+      el('button', { type: 'button', class: 'plain', title: 'Remove', 'aria-label': 'Remove this version', on: { click: () => { row.remove(); keep(); } } }, icon('close')),
       el('div', { class: 'under' }, shown, length));
     const redraw = () => {
       area.style.height = 'auto';
@@ -86,7 +86,7 @@ export function variants({ label, placeholders, max = twitchLength, save }) {
       const count = fillSample(area.value).length;
       setText(length, count + ' / ' + max);
       length.classList.toggle('over', count > max);
-      length.title = count > max ? 'The end will be cut off' : '';
+      length.title = count > max ? 'Too long, the end will be cut off' : '';
     };
     area.addEventListener('input', redraw);
     area.addEventListener('focus', () => { active = area; });
@@ -103,7 +103,7 @@ export function variants({ label, placeholders, max = twitchLength, save }) {
 
   return {
     node: el('div', { class: 'wording' }, rows, error, el('div', { class: 'under-variants' },
-      button('Add variant', () => add('').focus(), { kind: 'quiet' }), placeholders.length > 0 && inserts)),
+      button('Add another', () => add('').focus(), { kind: 'quiet' }), placeholders.length > 0 && inserts)),
     show(list) {
       const unchanged = same(list, stored);
       stored = list;
@@ -120,7 +120,7 @@ export function variants({ label, placeholders, max = twitchLength, save }) {
 function newDefault(item) {
   const list = el('ul', { class: 'plain-list', hidden: true }, item.defaults.map(line => el('li', { text: line })));
   const view = button('View', () => { list.hidden = !list.hidden; }, { kind: 'quiet' });
-  const text = 'The default wording has changed since you wrote yours.';
+  const text = 'The default message has changed.';
   return [el('div', { class: 'actions' }, el('span', { text }), view), list];
 }
 
@@ -156,10 +156,10 @@ export function messageEditor(page, key) {
     fresh.replaceChildren(...(item.defaultUpdated ? newDefault(item) : []));
   }));
   page.keep(live.watch(now => setText(test, now.isLive || !inChat ? 'Preview' : 'Send test')));
-  setText(note, 'No wording, so this stays silent.');
+  setText(note, 'Empty, so nothing is sent.');
 
   return el('div', { class: 'message-editor' }, fresh, main.node, note,
-    inChat && el('label', { class: 'choice' }, separate, el('span', { text: 'Different wording on YouTube' })), youTube.node,
+    inChat && el('label', { class: 'choice' }, separate, el('span', { text: 'Use a different message on YouTube' })), youTube.node,
     el('div', { class: 'actions' }, test, reset), said);
 }
 
@@ -167,7 +167,7 @@ export function messageEditor(page, key) {
 export function messageRow(page, key) {
   const item = messages.items.get(key);
   const more = el('div', { hidden: true });
-  const updated = el('span', { class: 'mark', text: 'default updated' });
+  const updated = el('span', { class: 'mark', text: 'Default changed' });
   const opener = el('button', { type: 'button', class: 'opener', 'aria-expanded': 'false' }, icon('open'), el('span', { text: item.name }), updated);
   const line = el('span', { class: 'line' });
   const toggle = field({ label: item.name + ' on', bare: true, control: switchControl(), save: on => messages.set(key, { ...messages.items.get(key), on }) });
@@ -184,7 +184,7 @@ export function messageRow(page, key) {
   page.keep(messages.watch(key, now => {
     toggle.show(now.on, now.changed);
     updated.hidden = !now.defaultUpdated;
-    setText(line, now.variants[0] ?? 'No wording');
+    setText(line, now.variants[0] ?? 'Empty');
     node.classList.toggle('silent', !now.on || now.variants.length === 0);
     node.dataset.words = [now.name, now.group, ...now.variants].join(' ');
   }));

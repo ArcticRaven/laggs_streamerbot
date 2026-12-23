@@ -9,10 +9,10 @@ export function focusPart(page) {
 
 export function popupPart(page) {
   const row = (path, ...more) => el('div', {}, option(page, 'nudges.' + path), more.length > 0 && el('div', { class: 'nested' }, more.map(m => option(page, 'nudges.' + m))));
-  return anchor('popups', drawer('Pop-ups for you', 'Little reminders only you see.',
+  return anchor('popups', drawer('Pop-ups', 'Reminders on your screen.',
     row('sameTitle'), row('staleInfo', 'staleHours'), row('ads', 'adMinutes'), row('break', 'breakAfterMinutes', 'breakRepeatMinutes'),
     mic(page), row('raid'), row('followBots'), row('repeatOffender'), option(page, 'nudges.minGapMinutes'),
-    el('h3', { text: 'Where they show' }), ['corner', 'screen', 'sizePercent', 'seconds'].map(o => option(page, 'popups.' + o)),
+    el('h3', { text: 'Look and position' }), ['corner', 'screen', 'sizePercent', 'seconds'].map(o => option(page, 'popups.' + o)),
     actions(button('Show a test pop-up', () => post('popups/test')))));
 }
 
@@ -29,7 +29,7 @@ function mic(page) {
     source.write(picked);
     source.input.disabled = !sources;
     toggle.input.disabled = !connected || !picked;
-    setText(why, !connected ? 'Connect OBS in Streamer.bot to use this one.' : problem ?? (!sources ? '' : !names.length ? 'OBS has no mic in it yet.' : picked ? '' : 'Pick your mic below to turn this on.'));
+    setText(why, !connected ? 'Connect OBS in Streamer.bot to use this.' : problem ?? (!sources ? '' : !names.length ? 'No mic found in OBS.' : picked ? '' : 'Pick your mic below first.'));
     why.hidden = !why.textContent;
   }
   async function read() {

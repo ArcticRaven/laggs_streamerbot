@@ -236,7 +236,7 @@ namespace CozyBot
             string copy = Path.Combine(BackupFolder, step.Copy);
             if (!Directory.Exists(copy))
             {
-                LoadProblem = "A newer version changed the database, and the copy from before that is gone. Some things may be missing.";
+                LoadProblem = "Some data from a newer version can’t be read by this one.";
                 return;
             }
             Close();

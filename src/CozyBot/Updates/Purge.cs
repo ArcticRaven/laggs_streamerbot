@@ -75,7 +75,7 @@ namespace CozyBot
             // Someone removed earlier can still have a mod record.
             return Store.ModLog.FindOne(m => m.Viewer == typed || m.Login == login)?.Viewer
                 ?? Store.ModNotes.FindOne(n => n.Viewer == typed || n.Login == login)?.Viewer
-                ?? throw new InvalidValueException("The bot doesn’t know anyone by that name.");
+                ?? throw new InvalidValueException("No viewer found with that name.");
         }
 
         void Drop<T>(ILiteCollection<T> from, Expression<Func<T, bool>> which) => rows += apply ? from.DeleteMany(which) : from.Count(which);

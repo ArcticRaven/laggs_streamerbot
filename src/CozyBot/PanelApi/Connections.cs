@@ -51,23 +51,23 @@ namespace CozyBot
             twitch = Twitch(),
             botAccount = bot.Twitch.BotAccount != null
                 ? Light("good", "Chats as " + bot.Twitch.BotAccount.Name + ".")
-                : Light("warn", "No bot account, so the bot chats as you. Add one in Streamer.bot under Platforms, Twitch, Accounts."),
+                : Light("warn", "No bot account. The bot chats from yours."),
             youTube = youTube
                 ? Light("good", "YouTube is connected.")
-                : Light("off", "YouTube isn’t connected. Connect it in Streamer.bot if you stream there."),
+                : Light("off", "YouTube isn’t connected."),
             obs = obs
                 ? Light("good", "OBS is connected.")
-                : Light("warn", "OBS isn’t connected. Turn on its WebSocket server and add it in Streamer.bot under Stream Apps."),
+                : Light("warn", "OBS isn’t connected. Set it up in Streamer.bot under Stream Apps."),
             database = bot.Store.LoadProblem == null
-                ? Light("good", "The database is open.")
+                ? Light("good", "Your data is saving.")
                 : Light("warn", bot.Store.LoadProblem)
         };
 
         object Twitch()
         {
-            if (!bot.Twitch.Ready) return Light("bad", "Twitch isn’t connected. Sign in to it in Streamer.bot under Platforms, Twitch, Accounts.");
+            if (!bot.Twitch.Ready) return Light("bad", "Twitch isn’t connected. Sign in from Streamer.bot under Platforms, Twitch, Accounts.");
             return twitchDropped
-                ? Light("warn", "Streamer.bot lost its connection to Twitch and is trying again.")
+                ? Light("warn", "Reconnecting to Twitch.")
                 : Light("good", "Connected as " + bot.Twitch.Broadcaster.Name + ".");
         }
 

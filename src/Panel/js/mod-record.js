@@ -8,7 +8,7 @@ const filters = { links: 'Links', caps: 'Caps', repeats: 'Repeated messages', sy
 
 function what(entry) {
   if (entry.source === 'log' && entry.kind === 'refused') return 'Twitch refused to delete a message caught by ' + (filters[entry.by] ?? entry.by);
-  if (entry.source === 'log') return (entry.kind === 'watched' ? 'Would have been removed' : 'Message removed') + ' by ' + (filters[entry.by] ?? entry.by);
+  if (entry.source === 'log') return (entry.kind === 'watched' ? 'Flagged' : 'Message removed') + ' by ' + (filters[entry.by] ?? entry.by);
   const by = entry.by ? ' by ' + entry.by : '';
   switch (entry.kind) {
     case 'note': return 'Note' + by;
@@ -48,7 +48,7 @@ export async function modRecord(page, key) {
   function show(record) {
     const counted = [[record.removed, 'removed message'], [record.timeouts, 'timeout'], [record.warnings, 'warning'], [record.bans, 'ban']];
     const some = counted.filter(([n]) => n > 0).map(([n, name]) => plural(n, name));
-    totals.textContent = some.length ? some.join(', ') : 'Nothing on record.';
+    totals.textContent = some.length ? some.join(', ') : 'No mod history.';
     draw(record.entries);
   }
   const read = async () => show(await get('moderation/person?viewer=' + encodeURIComponent(key)));

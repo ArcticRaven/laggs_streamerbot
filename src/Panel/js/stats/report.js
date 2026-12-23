@@ -21,11 +21,11 @@ export default function (page, stats) {
   picker.setAttribute('aria-label', 'Which stream');
   picker.addEventListener('change', () => { id = picker.value; stats.load(); });
   const body = el('div');
-  const none = empty('No streams yet. The first report shows up while you’re live.');
+  const none = empty('No streams yet.');
 
-  const note = field({ label: 'Note to yourself', control: textControl({ placeholder: 'Only you see this' }), save: text => post('stats/stream', { id: report.id, note: text }) });
+  const note = field({ label: 'Notes', control: textControl({ placeholder: 'Add a note' }), save: text => post('stats/stream', { id: report.id, note: text }) });
   const exclude = field({
-    label: 'Leave this stream out', help: 'It stays here but isn’t used in comparisons or return rates.', control: switchControl(),
+    label: 'Exclude this stream', help: 'Don’t use it in comparisons.', control: switchControl(),
     save: on => post('stats/stream', { id: report.id, exclude: on })
   });
   const about = drawer('About this stream', null, note.node, exclude.node, exportButton('report', () => ({ id: report.id })));
@@ -64,7 +64,7 @@ function draw(report) {
     section(report.title || 'No title',
       el('p', { class: 'dim' }, dateTime(report.startUtc) + (where ? ', ' + where : '') + ', ', figures(span(report.lengthMinutes))),
       remarks(report).map(text => el('p', { class: 'help', text })),
-      report.viewers.some(v => v !== null) ? viewerPart(report) : empty('No viewer counts were recorded for this stream.'),
+      report.viewers.some(v => v !== null) ? viewerPart(report) : empty('No viewer data for this stream.'),
       facts.get('Viewers')),
     ...[...facts].filter(([name]) => name !== 'Viewers').map(([name, list]) => drawer(name, null, list, name === 'Raids and ads' && [raids, ads]))
   ];
@@ -72,19 +72,19 @@ function draw(report) {
 
 function remarks({ running, complete, exclude, comparable, raidAdjusted }) {
   return [
-    running && 'You’re live. These are the numbers saved so far.',
-    !running && !complete && 'The bot missed part of this stream, so it isn’t used in comparisons.',
-    !running && complete && !exclude && !comparable && 'Streams under 30 minutes aren’t used in comparisons.',
-    raidAdjusted && 'A raid raised the numbers a lot, so viewer numbers use only the time before it.'
+    running && 'You’re live. Numbers so far.',
+    !running && !complete && 'Some data is missing, so this stream isn’t compared.',
+    !running && complete && !exclude && !comparable && 'Streams under 30 minutes aren’t compared.',
+    raidAdjusted && 'Viewer counts here are from before the raid.'
   ].filter(Boolean);
 }
 
 function viewerPart(report) {
-  const minutes = fold('Every minute as a table');
+  const minutes = fold('Show as table');
   minutes.addEventListener('toggle', () => minutes.append(el('div', { class: 'scroller' }, minuteTable(report.viewers))), { once: true });
   return el('div', {},
     viewerChart(report),
-    report.dips.length > 0 && el('div', {}, el('h3', { text: 'Dips' }), el('ul', { class: 'lines' }, report.dips.map(d => el('li', {}, figures(d.text))))),
+    report.dips.length > 0 && el('div', {}, el('h3', { text: 'Drops in viewers' }), el('ul', { class: 'lines' }, report.dips.map(d => el('li', {}, figures(d.text))))),
     report.markers.length > 0 && fold('What happened', el('ul', { class: 'lines' }, report.markers.map(m => el('li', {}, el('span', { class: 'dim', text: elapsed(m.minute) }), ' ', figures(m.text))))),
     minutes);
 }
@@ -94,7 +94,7 @@ function minuteTable(viewers) {
     label: 'Viewers by minute', keyOf: r => r.minute,
     columns: [
       { name: 'Time', cell: r => elapsed(r.minute) },
-      { name: 'Viewers', number: true, cell: r => r.value === null ? 'nothing recorded' : figures(show('count', r.value)) }
+      { name: 'Viewers', number: true, cell: r => r.value === null ? 'no data' : figures(show('count', r.value)) }
     ]
   });
   made.show(viewers.map((value, minute) => ({ minute, value })));
@@ -139,7 +139,7 @@ function raidPart({ raids }) {
     ]
   });
   made.show(raids.map((r, id) => ({ id, ...r })));
-  return el('div', {}, el('h3', { text: 'Raids' }), el('p', { class: 'help', text: 'Estimates. Twitch doesn’t say who came with a raid.' }), made.node);
+  return el('div', {}, el('h3', { text: 'Raids' }), el('p', { class: 'help', text: 'These are estimates.' }), made.node);
 }
 
 function adPart({ ads }) {

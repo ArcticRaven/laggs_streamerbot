@@ -11,7 +11,7 @@ export function firstSteps() {
   const run = button('Check again', check);
 
   async function check() {
-    setText(progress, 'Looking at what is connected');
+    setText(progress, 'Checking connections');
     try {
       const found = new Map((await post('setup/check')).map(line => [line.id, line]));
       const seen = {};
@@ -22,7 +22,7 @@ export function firstSteps() {
 
   count();
   run.click();
-  return [el('p', { class: 'help', text: 'The bot ticks what it can see by itself. The rest is for you to tick.' }), progress,
+  return [el('p', { class: 'help', text: 'Some of these check off automatically.' }), progress,
     el('ul', { class: 'checks first-steps' }, rows.map(r => r.node)), actions(run)];
 }
 
@@ -43,8 +43,8 @@ function checkedRow(step) {
       const lines = step.checks.map(id => found.get(id)).filter(Boolean);
       const done = lines.length === step.checks.length && lines.every(l => l.state !== 'warn');
       light.className = 'light ' + (done ? 'good' : 'warn');
-      setText(said, done ? ', done' : ', not done yet');
-      text.replaceChildren(...lines.length ? lines.map(l => el('p', { text: step.checks.length > 1 ? l.name + ': ' + l.text : l.text })) : [el('p', { text: 'This waits until you’re signed in to Twitch.' })]);
+      setText(said, done ? ', done' : ', not done');
+      text.replaceChildren(...lines.length ? lines.map(l => el('p', { text: step.checks.length > 1 ? l.name + ': ' + l.text : l.text })) : [el('p', { text: 'Sign in to Twitch first.' })]);
       return done;
     }
   };

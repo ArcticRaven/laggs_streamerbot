@@ -45,7 +45,7 @@ function status(page) {
     const trouble = Object.keys(lightNames).filter(id => all[id].state === 'bad' || all[id].state === 'warn' && id !== 'botAccount');
     open.hidden = !trouble.length && list.hidden;
     spot.className = 'light ' + (trouble.length ? all[trouble[0]].state : 'good');
-    setText(said, !trouble.length ? 'All connected' : trouble.length > 1 ? trouble.length + ' things to check' : 'Check ' + lightNames[trouble[0]]);
+    setText(said, !trouble.length ? 'All connected' : trouble.length > 1 ? trouble.length + ' issues' : 'Check ' + lightNames[trouble[0]]);
     list.replaceChildren(...Object.entries(lightNames).map(([id, name]) => el('li', {}, el('span', { class: 'light ' + (id === 'botAccount' && all[id].state === 'warn' ? 'off' : all[id].state) }),
       el('div', {}, el('strong', { text: name }), el('p', { class: 'dim', text: all[id].text })))));
   });
@@ -79,10 +79,10 @@ function streamInfo(page, first) {
   const tags = field({ label: 'Tags', control: tagControl({ placeholder: 'Add a tag', max: 25, clean: t => t.replace(/^#/, '') }), save: list => save({ tags: list }) });
   title.node.classList.add('unnamed');
   category.node.classList.add('unnamed');
-  const picks = el('div', { class: 'picks', role: 'group', 'aria-label': 'Quick categories' });
+  const picks = el('div', { class: 'picks', role: 'group', 'aria-label': 'Pinned categories' });
   const pins = () => settings.value('panel.pinnedCategories');
   const pin = button('Pin', () => settings.set('panel.pinnedCategories', [...pins(), { name: now.category, id: now.categoryId ?? '' }]), { label: 'Pin this category' });
-  const undo = button('Put back the last change', async () => show(await post('info/undo')), { kind: 'quiet' });
+  const undo = button('Undo last change', async () => show(await post('info/undo')), { kind: 'quiet' });
   const tagLine = el('summary');
 
   function show(info) {
@@ -120,7 +120,7 @@ function streamInfo(page, first) {
     show(await get('info'));
   });
 
-  return el('section', { class: 'stream', 'aria-label': 'Your stream' }, status(page), needs(page, 'twitch', 'Sign in to Twitch in Streamer.bot, then you can change these here.',
+  return el('section', { class: 'stream', 'aria-label': 'Your stream' }, status(page), needs(page, 'twitch', 'Connect Twitch in Streamer.bot to edit your stream info.',
     title.node, el('div', { class: 'category-row', data: { target: 'category' } }, category.node, pin), picks, el('details', {}, tagLine, tags.node), actions(undo)));
 }
 
@@ -186,7 +186,7 @@ function taskList(page, first, timer) {
   });
   const hide = button('Hide finished', async () => show(await post('tasks/clear', { doneOnly: true })), { kind: 'quiet' });
   const clear = button('Clear the list', async () => {
-    if (await confirm({ title: 'Clear your list?', text: 'Open tasks are removed. Finished ones stay in your history.', button: 'Clear' })) show(await post('tasks/clear', {}));
+    if (await confirm({ title: 'Clear your list?', text: 'This removes all of your open tasks.', button: 'Clear' })) show(await post('tasks/clear', {}));
   }, { kind: 'quiet' });
 
   const showOpen = keyed(open, t => t.id, task => {
@@ -273,7 +273,7 @@ function nextAd(page, first) {
   const draw = () => {
     if (!state.known) return;
     const minutes = Math.max(0, Math.round((new Date(state.nextUtc) - Date.now()) / 60000));
-    setText(when, 'Next ad at ' + time(state.nextUtc) + ', ' + (minutes ? 'in ' + span(minutes) : 'any moment now') + '. It runs ' + plural(state.lengthSeconds, 'second') + '.');
+    setText(when, 'Next ad at ' + time(state.nextUtc) + ', ' + (minutes ? 'in ' + span(minutes) : 'any moment') + '. It runs ' + plural(state.lengthSeconds, 'second') + '.');
   };
   function show(next) {
     state = next;
@@ -294,7 +294,7 @@ function theBot(page) {
   const isOn = until => Boolean(until) && new Date(until) > Date.now();
   const mute = async minutes => chat.set(await post('chat/mute', minutes ? { minutes } : {}));
 
-  const talk = field({ label: 'Bot talks in chat', control: switchControl(), save: async on => on ? chat.set(await post('chat/unmute')) : mute() });
+  const talk = field({ label: 'Bot messages in chat', control: switchControl(), save: async on => on ? chat.set(await post('chat/unmute')) : mute() });
   const quiet = el('p', { class: 'help', role: 'status' });
   const sooner = el('div', { class: 'actions' }, el('span', { class: 'dim', text: 'Just for' }), lengths.map(([minutes, text]) => button(text, () => mute(minutes))));
   // While something is switched off, Home says so at the top, with the way back.
@@ -304,7 +304,7 @@ function theBot(page) {
   };
   const quietNote = note(async () => chat.set(await post('chat/unmute')));
   const pausedNote = note(async () => popups.set(await post('popups/pause', { minutes: 0 })));
-  const notes = el('section', { 'aria-label': 'Switched off' }, el('ul', { class: 'banners' }, quietNote.node, pausedNote.node));
+  const notes = el('section', { 'aria-label': 'Off' }, el('ul', { class: 'banners' }, quietNote.node, pausedNote.node));
   const drawChat = () => {
     const until = chat.value.mutedUntilUtc, muted = isOn(until);
     talk.show(!muted);
@@ -312,11 +312,11 @@ function theBot(page) {
     notes.hidden = !muted && pausedNote.node.hidden;
     if (!muted) return;
     const when = until.startsWith('9999') ? 'until your next stream.' : 'until ' + time(until) + '.';
-    setText(quiet, 'Quiet ' + when);
-    setText(quietNote.text, 'The bot is quiet in chat ' + when);
+    setText(quiet, 'Muted ' + when);
+    setText(quietNote.text, 'The bot is muted in chat ' + when);
   };
 
-  const nudge = field({ label: 'Pop-ups for you', control: switchControl(), save: async on => popups.set(await post('popups/pause', { minutes: on ? 0 : 30 })) });
+  const nudge = field({ label: 'Pop-ups', control: switchControl(), save: async on => popups.set(await post('popups/pause', { minutes: on ? 0 : 30 })) });
   const paused = el('p', { class: 'help', role: 'status' });
   const drawPopups = () => {
     const until = popups.value.pausedUntilUtc, off = isOn(until);
@@ -334,7 +334,7 @@ function theBot(page) {
   // Pausing remembers which welcomes were on, so resuming brings back only those.
   const greetings = ['welcomes.firstTime', 'welcomes.regulars'];
   const greet = field({
-    label: 'Bot welcomes people', control: switchControl(),
+    label: 'Welcome messages', control: switchControl(),
     save: async on => {
       const paused = localStorage.getItem('pausedWelcomes')?.split(',') ?? greetings;
       const paths = on ? paused : greetings.filter(path => settings.value(path));

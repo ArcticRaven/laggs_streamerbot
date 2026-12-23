@@ -22,8 +22,8 @@ export function experiments(page, stats) {
     const type = select([['', 'All streams'], ...types.map(t => [t, t])], old.compareType ?? '');
     return {
       fields: [
-        labelled('Name', name), labelled('What you changed', change), labelled('Number to watch', metric), labelled('Starts on', start),
-        labelled('Ends on', end, 'Leave it empty while it’s still going.'), labelled('Look at', type), labelled('Note', note)
+        labelled('Name', name), labelled('What you changed', change), labelled('Stat to track', metric), labelled('Starts on', start),
+        labelled('Ends on', end, 'Leave empty if it’s still running.'), labelled('Look at', type), labelled('Note', note)
       ],
       read: () => ({
         id: old.id, name: name.value, change: change.value.trim(), metric: metric.value, startUtc: dayStart(start.value), endUtc: dayEnd(end.value), compareType: type.value, note: note.value.trim()
@@ -32,7 +32,7 @@ export function experiments(page, stats) {
   }, item => post('stats/experiments/save', item));
 
   return {
-    node: el('div', {}, el('p', { class: 'help', text: 'Change one thing, pick one number, and see your streams before and after.' }), form.node, list, exportButton('experiments')),
+    node: el('div', {}, el('p', { class: 'help', text: 'Track how a change affects your streams.' }), form.node, list, exportButton('experiments')),
     path: () => 'stats/experiments',
     show: all => list.replaceChildren(...all.length ? all.map(e => experiment(stats, e, form.open)) : [empty('No experiments yet.')])
   };
@@ -71,7 +71,7 @@ export function goals(page, stats) {
     metric.addEventListener('change', name);
     name();
     return {
-      fields: [labelled('Number', metric), aim, labelled('Counted', scope), labelled('Counts from', start), labelled('Ends on', end, 'Leave it empty for a goal without an end.')],
+      fields: [labelled('Number', metric), aim, labelled('Counted', scope), labelled('Counts from', start), labelled('Ends on', end, 'Optional')],
       read: () => ({
         id: old.id, metric: metric.value, scope: scope.value, target: Number(target.value) / (unitOf(metric.value) === 'percent' ? 100 : 1), startUtc: dayStart(start.value), endUtc: dayEnd(end.value)
       })
@@ -79,7 +79,7 @@ export function goals(page, stats) {
   }, item => post('stats/goals/save', item));
 
   return {
-    node: el('div', {}, el('p', { class: 'help', text: 'Only you see these. The bot never mentions a goal in chat.' }), form.node, list, exportButton('goals')),
+    node: el('div', {}, el('p', { class: 'help', text: 'Set targets for your channel.' }), form.node, list, exportButton('goals')),
     path: () => 'stats/goals',
     show: all => list.replaceChildren(...all.length ? all.map(g => section(g.label,
       el('p', {}, g.reached && el('strong', { text: 'Reached. ' }), figures(g.text)), goalBar(g.share, g.reached),

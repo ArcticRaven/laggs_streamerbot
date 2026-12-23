@@ -207,8 +207,8 @@ namespace CozyBot
                 int status = (int)refused.StatusCode;
                 using (refused) bot.Log.Warn($"Twitch refused {method} {path}: {status} {ReadAll(refused)}");
                 throw new TwitchRefusedException(status, status is 401 or 403
-                    ? "Twitch said no. Sign in to Twitch again in Streamer.bot."
-                    : "Twitch said no.");
+                    ? "Twitch denied that. Sign in to Twitch again in Streamer.bot."
+                    : "Twitch denied that.");
             }
             catch (WebException e)
             {

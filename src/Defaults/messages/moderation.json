@@ -3,67 +3,43 @@
     "group": "Moderation notes",
     "name": "Link removed",
     "placeholders": ["user", "login", "followtime", "watchtime", "streams", "messages", "focus", "since"],
-    "variants": [
-      "{user}, links need a mod’s okay first. Ask and they can !permit you.",
-      "No links just yet, {user}. A mod can let one through.",
-      "{user}, I tidied that link away. Ask a mod if it’s important."
-    ]
+    "variants": ["{user}, please ask a mod before posting links."]
   },
   "moderationTopic": {
     "group": "Moderation notes",
     "name": "Topic removed",
     "placeholders": ["user", "login", "followtime", "watchtime", "streams", "messages", "focus", "since"],
-    "variants": [
-      "{user}, let’s keep chat cozy. That one’s off the menu here.",
-      "Gentle nudge, {user}: we steer clear of that topic here.",
-      "{user}, I tidied that message away. Thanks for keeping it cozy."
-    ]
+    "variants": ["{user}, please keep that topic out of chat."]
   },
   "moderationCaps": {
     "group": "Moderation notes",
     "name": "Too many capitals",
     "placeholders": ["user", "login", "followtime", "watchtime", "streams", "messages", "focus", "since"],
-    "variants": [
-      "{user}, a little quieter please. That was mostly capitals.",
-      "Indoor voices, {user}. Try that again in lower case?",
-      "{user}, I tidied that one away. It was a bit loud."
-    ]
+    "variants": ["{user}, please ease up on the caps."]
   },
   "moderationRepeats": {
     "group": "Moderation notes",
     "name": "Repeated message",
     "placeholders": ["user", "login", "followtime", "watchtime", "streams", "messages", "focus", "since"],
-    "variants": [
-      "We heard you the first time, {user}.",
-      "{user}, once is plenty. No need to repeat it.",
-      "{user}, I tidied away the extra copies."
-    ]
+    "variants": ["{user}, please don’t repeat messages."]
   },
   "moderationSymbols": {
     "group": "Moderation notes",
     "name": "Too many symbols",
     "placeholders": ["user", "login", "followtime", "watchtime", "streams", "messages", "focus", "since"],
-    "variants": [
-      "{user}, fewer symbols please, so chat stays easy to read.",
-      "That was a lot of symbols, {user}. I tidied it away.",
-      "{user}, could you say that in words?"
-    ]
+    "variants": ["{user}, please use fewer symbols."]
   },
   "moderationEmotes": {
     "group": "Moderation notes",
     "name": "Too many emotes",
     "placeholders": ["user", "login", "followtime", "watchtime", "streams", "messages", "focus", "since"],
-    "variants": [
-      "{user}, a few less emotes at once, please.",
-      "That was a big pile of emotes, {user}. I tidied it away.",
-      "Lovely emotes, {user}. Just not so many in one go."
-    ]
+    "variants": ["{user}, please use fewer emotes."]
   },
   "moderationPermit": {
     "group": "Tools and errors",
     "name": "Permit",
     "placeholders": ["target", "time"],
-    "variants": ["{target} can post one link within {time}."]
+    "variants": ["{target}, you can post one link in the next {time}."]
   },
   "moderationNoName": {
     "group": "Tools and errors",
@@ -75,13 +51,13 @@
     "group": "Tools and errors",
     "name": "Mod note typed in chat",
     "placeholders": ["user"],
-    "variants": ["Mod notes are private, {user}. Whisper that to me instead. Nothing was saved."]
+    "variants": ["{user}, whisper that to me instead so it stays private. The note wasn’t saved."]
   },
   "moderationNoteSaved": {
     "group": "Tools and errors",
     "name": "Mod note saved",
     "placeholders": ["target"],
-    "variants": ["Noted for {target}."]
+    "variants": ["Note saved for {target}."]
   },
   "moderationNoteHelp": {
     "group": "Tools and errors",
@@ -92,7 +68,7 @@
     "group": "Tools and errors",
     "name": "Mod note too long",
     "placeholders": ["length"],
-    "variants": ["That note is {length} characters. I can keep up to 400."]
+    "variants": ["That note is too long. The limit is 400 characters."]
   },
   "moderationTotals": {
     "group": "Tools and errors",
@@ -110,12 +86,47 @@
     "group": "Pop-ups",
     "name": "Repeat offender",
     "placeholders": ["user", "count"],
-    "variants": ["{user} has been caught {count} times in 10 minutes."]
+    "variants": ["{user} has had {count} messages deleted in 10 minutes."]
   },
   "moderationYouTube": {
     "group": "Pop-ups",
     "name": "Caught on YouTube",
     "placeholders": ["user", "filter"],
-    "variants": ["The filter “{filter}” caught {user} on YouTube. I can’t remove messages there."]
+    "variants": ["“{filter}” flagged {user} on YouTube. You’ll need to delete it there."]
+  },
+  "phraseHelp": {
+    "group": "Tools and errors",
+    "name": "!phrase, how to use",
+    "variants": ["Try: !phrase ban \"text\" or !phrase allow \"text\""]
+  },
+  "phraseBanned": {
+    "group": "Tools and errors",
+    "name": "Phrase banned",
+    "variants": ["Phrase banned."]
+  },
+  "phraseAllowed": {
+    "group": "Tools and errors",
+    "name": "Phrase allowed",
+    "variants": ["Phrase allowed."]
+  },
+  "phraseAlready": {
+    "group": "Tools and errors",
+    "name": "Phrase, no change",
+    "variants": ["That’s already set."]
+  },
+  "phraseBroad": {
+    "group": "Tools and errors",
+    "name": "Phrase too short or common",
+    "variants": ["That’s too short or too common to ban from chat. You can still ban it in the panel."]
+  },
+  "phraseInvalid": {
+    "group": "Tools and errors",
+    "name": "Phrase can’t be used",
+    "variants": ["I can’t use that phrase."]
+  },
+  "phraseRefused": {
+    "group": "Tools and errors",
+    "name": "Phrase can’t be allowed",
+    "variants": ["That one can’t be allowed."]
   }
 }

@@ -40,14 +40,14 @@ async function send(path, options = {}) {
     throw new Away('The bot isn’t answering right now.');
   }
   if (reply.ok) return reply;
-  if (reply.status === 401) throw new NoKey('This page doesn’t have the right key.');
+  if (reply.status === 401) throw new NoKey('Open this panel from OBS.');
   if (reply.status === 423) {
     dispatchEvent(new Event('locked'));
     throw new Locked('The panel is locked.');
   }
   if (reply.status === 400) throw new Error((await reply.json()).error);
-  if (reply.status === 404) throw new Error('This version of the bot can’t do that.');
-  throw new Error('That didn’t work. The bot’s log has the details.');
+  if (reply.status === 404) throw new Error('This version can’t do that.');
+  throw new Error('Something went wrong. Try again.');
 }
 
 export const get = async path => (await request(path)).json();

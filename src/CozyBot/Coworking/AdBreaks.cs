@@ -131,7 +131,7 @@ namespace CozyBot
             catch (Exception e) when (e is TwitchRefusedException || e is WebException)
             {
                 Bot.Loop.Post(() => Refused(e));
-                throw new InvalidValueException("Twitch didn’t accept the snooze. The ad stays where it was.");
+                throw new InvalidValueException("Twitch couldn’t snooze the ad.");
             }
         }
 

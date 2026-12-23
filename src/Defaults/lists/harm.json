@@ -1,0 +1,57 @@
+{
+  "key": "harm",
+  "version": 2,
+  "order": 1,
+  "name": "Threats and self-harm",
+  "strictness": "smart",
+  "exempt": [
+    "mod",
+    "editor"
+  ],
+  "scope": "always",
+  "note": false,
+  "hidden": false,
+  "patterns": [
+    {
+      "name": "Telling someone to kill themselves",
+      "find": "(?<![^\\W_])(?:k+\\W*y+\\W*s+|(?:kill|hang|shoot|neck|off|unalive)\\W+(?:your|ur|yo)\\W*self|go\\W+(?:and\\W+)?die|end\\W+your\\W+life|drink\\W+bleach|rope\\W+yourself)(?![^\\W_])",
+      "words": [
+        "kys",
+        "kill yourself",
+        "kill urself",
+        "go die",
+        "end your life",
+        "hang yourself",
+        "drink bleach"
+      ]
+    },
+    {
+      "name": "Wishing someone dead",
+      "find": "(?<![^\\W_])(?:i\\W+)?(?:hope|wish)\\W+(?:you|u|she|he|they)\\W+(?:\\w+\\W+)?(?:dies?|died|get\\W+(?:cancer|raped|killed|shot))(?![^\\W_])",
+      "words": [
+        "hope you die",
+        "hope u die"
+      ]
+    },
+    {
+      "name": "Threats",
+      "find": "(?<![^\\W_])(?:(?:i\\W?ll|ill|i\\W+will|im\\W+gonna|i\\W?m\\W+gonna|im\\W+going\\W+to)\\W+(?:kill|murder|stab|shoot|rape|strangle)\\W+(?:you|u|her|ur|your)|(?:i\\W+)?know\\W+where\\W+(?:you|u|she)\\W+(?:lives?|works?))(?![^\\W_])",
+      "words": [
+        "i will kill you",
+        "i know where you live"
+      ]
+    },
+    {
+      "name": "Doxxing and swatting",
+      "find": "(?<![^\\W_])(?:d+o+x{1,}(?:e+d+|i+n+g+|e+s+)?(?:\\W+(?:you|u|her|him|them))?|s+w+a+t{2,}(?:e+d+|i+n+g+)|swat\\W+(?:you|u|her|him|them)|(?:her|your|ur)\\W+(?:home\\W+)?address\\W+is)(?![^\\W_])",
+      "words": [
+        "dox",
+        "doxx",
+        "doxxed",
+        "doxxing",
+        "swatted",
+        "swatting"
+      ]
+    }
+  ]
+}

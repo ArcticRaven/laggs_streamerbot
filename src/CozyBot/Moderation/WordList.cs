@@ -12,6 +12,8 @@ namespace CozyBot
     public sealed class WordList : FilterOptions
     {
         public const string Hate = "hate";
+        // What mods ban with !phrase.
+        public const string FromChat = "chat";
 
         public WordList()
         {
@@ -51,6 +53,10 @@ namespace CozyBot
         public int ListId { get; set; }
         public string Text { get; set; }
         public TermMatch Match { get; set; }
+        // What a pattern looks for in plain words. Shown instead of the regex.
+        public string Phrase { get; set; }
+        // The spellings of a pattern that Twitch can block. Without them it is the phrase itself.
+        public List<string> Words { get; set; }
         // An allowed phrase: nothing inside it can be caught.
         public bool Allow { get; set; }
         public string Note { get; set; }
@@ -61,19 +67,24 @@ namespace CozyBot
         public DateTime AddedUtc { get; set; } = DateTime.UtcNow;
 
         [BsonIgnore] public int Overruns;
+        [BsonIgnore] public string Label => Phrase ?? Text;
 
         public Term Copy() => (Term)MemberwiseClone();
 
         // A star is a sign for the bot, except in a term that has to be the whole message.
         public string Core() => Match == TermMatch.Exact && !Allow ? Text : Text.Trim('*');
 
-        // How Twitch would write this term, or null when Twitch would refuse it.
-        public string ForTwitch()
+        // How Twitch would write this term. Empty when Twitch would refuse it.
+        public IEnumerable<string> ForTwitch()
         {
-            if (Match is TermMatch.Exact or TermMatch.Pattern || Allow) return null;
-            string text = Match == TermMatch.Part ? "*" + Text + "*" : Text;
-            int counted = text.Count(c => c != '*' && !char.IsWhiteSpace(c));
-            return text.Length <= 500 && counted >= (Match == TermMatch.Word ? 2 : 3) ? text : null;
+            if (Allow || Match == TermMatch.Exact) return Enumerable.Empty<string>();
+            IEnumerable<string> texts = Match switch
+            {
+                TermMatch.Pattern => Words ?? (Phrase == null ? new List<string>() : new List<string> { Phrase }),
+                TermMatch.Part => new[] { "*" + Text + "*" },
+                _ => new[] { Text }
+            };
+            return texts.Where(t => t.Length <= 500 && t.Count(c => c != '*' && !char.IsWhiteSpace(c)) >= (t.IndexOf('*') < 0 ? 2 : 3));
         }
     }
 
@@ -111,27 +122,24 @@ namespace CozyBot
             var allowed = new List<(int Start, int End)>();
             foreach ((_, TextForm form) in forms.For(List.Strictness))
                 if (matcher.Find(form, allowed) is WordHit hit) return hit;
-            return patterns.Count == 0 ? null : FindPattern(Blank(forms.Text, allowed));
+            return patterns.Count == 0 ? null : FindPattern(forms.ForPatterns(List.Strictness), allowed);
         }
 
-        static string Blank(string text, List<(int Start, int End)> allowed)
-        {
-            if (allowed.Count == 0) return text;
-            char[] chars = text.ToCharArray();
-            foreach ((int start, int end) in allowed)
-                for (int i = start; i < end; i++) chars[i] = ' ';
-            return new string(chars);
-        }
-
-        WordHit FindPattern(string text)
+        WordHit FindPattern(List<(string Text, TextForm Form)> readings, List<(int Start, int End)> allowed)
         {
             foreach ((Term term, Regex regex) in patterns)
             {
                 if (term.Off) continue;
                 try
                 {
-                    Match match = regex.Match(text);
-                    if (match.Success) return new WordHit { Term = term, Start = match.Index, End = match.Index + match.Length };
+                    foreach ((string text, TextForm form) in readings)
+                        for (Match match = regex.Match(text); match.Success; match = match.NextMatch())
+                        {
+                            if (match.Length == 0) continue;
+                            int last = match.Index + match.Length - 1;
+                            var hit = new WordHit { Term = term, Start = form?.From(match.Index) ?? match.Index, End = (form?.From(last) ?? last) + 1 };
+                            if (!allowed.Exists(a => a.Start < hit.End && hit.Start < a.End)) return hit;
+                        }
                 }
                 catch (RegexMatchTimeoutException)
                 {

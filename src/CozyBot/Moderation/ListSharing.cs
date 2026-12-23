@@ -18,6 +18,8 @@ namespace CozyBot
     {
         public string Text;
         public TermMatch Match;
+        public string Phrase;
+        public List<string> Words;
     }
 
     // The full export, for another streamer who uses this bot.
@@ -44,7 +46,7 @@ namespace CozyBot
         // Two calls a second keeps well inside Twitch's limits.
         static readonly TimeSpan Pace = TimeSpan.FromMilliseconds(500);
         const int RefusalsInARow = 5;
-        const string NoAnswer = "Twitch didn’t send the list. Check that your account is connected in Streamer.bot.";
+        const string NoAnswer = "Couldn’t get your list from Twitch. Check that it’s connected in Streamer.bot.";
 
         readonly Bot bot;
         readonly WordLists lists;
@@ -100,13 +102,13 @@ namespace CozyBot
             ? id : throw new InvalidValueException("The number of the list is missing.");
 
         List<string> ForTwitch(int id) =>
-            lists.TermsOf(id).Select(t => t.ForTwitch()).Where(t => t != null).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+            lists.TermsOf(id).SelectMany(t => t.ForTwitch()).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
 
         object Summary(int id)
         {
             WordList list = lists.Get(id);
             int terms = ForTwitch(id).Count;
-            return new { Terms = terms, LeftOut = lists.TermsOf(id).Count(t => !t.Allow) - terms, HasSlurs = list.IsHate };
+            return new { Terms = terms, LeftOut = lists.TermsOf(id).Count(t => !t.Allow && !t.ForTwitch().Any()), HasSlurs = list.IsHate };
         }
 
         FileReply ExportForTwitch(int id) =>
@@ -127,7 +129,7 @@ namespace CozyBot
                 TimeoutSeconds = list.TimeoutSeconds,
                 Note = list.Note,
                 NoteTexts = list.NoteTexts,
-                Terms = terms.Where(t => !t.Allow).Select(t => new SharedTerm { Text = t.Text, Match = t.Match }).ToList(),
+                Terms = terms.Where(t => !t.Allow).Select(t => new SharedTerm { Text = t.Text, Match = t.Match, Phrase = t.Phrase, Words = t.Words }).ToList(),
                 Allowed = terms.Where(t => t.Allow).Select(t => t.Text).ToList()
             }, true));
         }
@@ -148,19 +150,19 @@ namespace CozyBot
             SharedList list = isFull ? ReadFull(text) : ReadPlain(text);
             if (!string.IsNullOrWhiteSpace(name)) list.Name = name;
             list.Name = WordLists.CleanName(string.IsNullOrWhiteSpace(list.Name) ? "Imported list" : list.Name);
-            if (list.Terms.Count + list.Allowed.Count > WordLists.MostTerms) throw new InvalidValueException($"A list can hold {WordLists.MostTerms} terms.");
+            if (list.Terms.Count + list.Allowed.Count > WordLists.MostTerms) throw new InvalidValueException($"A list can have up to {WordLists.MostTerms} phrases.");
 
-            IEnumerable<Term> wanted = list.Terms.Select(t => new Term { Text = (t.Text ?? "").Trim(), Match = t.Match })
+            IEnumerable<Term> wanted = list.Terms.Select(t => new Term { Text = (t.Text ?? "").Trim(), Match = t.Match, Phrase = t.Phrase, Words = t.Words })
                 .Concat(list.Allowed.Select(a => new Term { Text = (a ?? "").Trim(), Allow = true }));
             AddResult all = lists.Check(wanted, new WordList { Id = -1, Strictness = list.Strictness }, true);
-            List<Refusal> broad = all.Added.Select(t => new Refusal { Text = t.Text, Reason = lists.WhyBroad(t) })
+            List<Refusal> broad = all.Added.Select(t => new Refusal { Text = t.Label, Reason = lists.WhyBroad(t) })
                 .Where(b => b.Reason != null).ToList();
             waiting = new Import { List = list, Terms = all.Added };
             return new
             {
                 waiting.Id,
                 list.Name,
-                New = all.Added.Where(t => !t.Allow).Select(t => new { t.Text, t.Match }),
+                New = all.Added.Where(t => !t.Allow).Select(t => new { Text = t.Label, t.Match }),
                 Allowed = all.Added.Where(t => t.Allow).Select(t => t.Text),
                 all.Duplicates,
                 all.Refused,
@@ -170,16 +172,16 @@ namespace CozyBot
 
         static SharedList ReadPlain(string text) => new()
         {
-            Terms = WordLists.Split(text).Select(t => WordLists.Parse(t, TermMatch.Word))
-                .Select(t => new SharedTerm { Text = t.Text, Match = t.Match }).ToList()
+            Terms = WordLists.Split(text).Select(PhraseRegex.Make)
+                .Select(t => new SharedTerm { Text = t.Text, Match = t.Match, Phrase = t.Phrase }).ToList()
         };
 
         static SharedList ReadFull(string text)
         {
             SharedList list;
             try { list = Json.Read<SharedList>(text.TrimStart('\uFEFF')); }
-            catch (Newtonsoft.Json.JsonException) { throw new InvalidValueException("This file is damaged and can’t be read."); }
-            if (list.Format != SharedList.Kind) throw new InvalidValueException("This file isn’t a word list from this bot.");
+            catch (Newtonsoft.Json.JsonException) { throw new InvalidValueException("This file can’t be read."); }
+            if (list.Format != SharedList.Kind) throw new InvalidValueException("This file isn’t a list from this bot.");
             if (list.TimeoutSeconds != 0 && list.TimeoutSeconds is < 10 or > 86400) list.TimeoutSeconds = 0;
             list.NoteTexts = (list.NoteTexts ?? new()).Where(n => !string.IsNullOrWhiteSpace(n) && !Wording.StartsCommand(n.Trim())).ToList();
             list.Terms ??= new();
@@ -214,7 +216,7 @@ namespace CozyBot
         void CheckFree()
         {
             if (!bot.Twitch.Ready) throw new InvalidValueException("Connect Twitch in Streamer.bot first.");
-            if (job?.Running == true) throw new InvalidValueException("The last one is still going. Wait for it to finish.");
+            if (job?.Running == true) throw new InvalidValueException("Wait for the last one to finish.");
         }
 
         object Send(int id)
@@ -222,7 +224,7 @@ namespace CozyBot
             CheckFree();
             lists.Get(id);
             List<string> terms = ForTwitch(id);
-            if (terms.Count == 0) throw new InvalidValueException("This list has no terms Twitch would accept.");
+            if (terms.Count == 0) throw new InvalidValueException("Twitch can’t use any of the phrases in this list.");
             return Begin(new Job { ListId = id, Kind = "send", Total = terms.Count }, terms);
         }
 
@@ -230,7 +232,7 @@ namespace CozyBot
         {
             CheckFree();
             List<string> terms = Sent.Find(s => s.ListId == id).Select(s => s.Text).ToList();
-            if (terms.Count == 0) throw new InvalidValueException("The bot hasn’t sent any terms from this list to Twitch.");
+            if (terms.Count == 0) throw new InvalidValueException("Nothing from this list is on Twitch.");
             return Begin(new Job { ListId = id, Kind = "remove", Total = terms.Count }, terms);
         }
 
@@ -275,7 +277,7 @@ namespace CozyBot
                 }
                 if (now.RefusedInARow >= RefusalsInARow)
                 {
-                    Finish("Twitch keeps saying no, so the bot stopped. Check that your account is connected in Streamer.bot.");
+                    Finish("Twitch stopped accepting changes. Check that it’s connected in Streamer.bot.");
                     return;
                 }
                 Push();
@@ -294,7 +296,7 @@ namespace CozyBot
         void Fail(Job failed, Exception e)
         {
             bot.Log.Error("Twitch blocked terms failed", e);
-            if (failed.Running) Finish("Twitch didn’t answer, so the bot stopped. What was done so far is kept.");
+            if (failed.Running) Finish("Twitch stopped responding. Try again later.");
         }
 
         void Finish(string problem)
@@ -321,8 +323,8 @@ namespace CozyBot
 
         object KeepFromTwitch(List<string> terms)
         {
-            if (terms.Count == 0) throw new InvalidValueException("There are no blocked terms on Twitch.");
-            AddResult result = lists.Check(terms.Select(t => WordLists.Parse(t, TermMatch.Word)), new WordList { Id = -1 }, true);
+            if (terms.Count == 0) throw new InvalidValueException("You have no blocked terms on Twitch.");
+            AddResult result = lists.Check(terms.Select(PhraseRegex.Make), new WordList { Id = -1 }, true);
             WordList list = lists.Create("From Twitch", FilterState.Off);
             lists.Fill(list, result.Added);
             return new { list.Id, list.Name, Terms = result.Added.Count, result.Refused };

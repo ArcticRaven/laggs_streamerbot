@@ -26,22 +26,22 @@ namespace CozyBot
         {
             texts = Bot.Modules.OfType<TextCommands>().Single();
             Router router = Bot.Router;
-            router.Add("commands", "Everyone", "Lists the commands this person can use.",
+            router.Add("commands", "Everyone", "Lists the commands you can use.",
                 Roles.Everyone, 15, 60, ListCommands, "help").YouTube = true;
-            router.Add("uptime", "Everyone", "Says how long the stream has been on.", Roles.Everyone, 10, 30, Uptime).YouTube = true;
+            router.Add("uptime", "Everyone", "Shows how long the stream has been live.", Roles.Everyone, 10, 30, Uptime).YouTube = true;
             router.Add("rules", "Everyone", "Shows the chat rules.", Roles.Everyone, 30, 60, c => c.Reply("commandsRules")).YouTube = true;
-            router.Add("lurk", "Everyone", "A friendly line for someone who stays quietly.",
+            router.Add("lurk", "Everyone", "Lets chat know you’re lurking.",
                 Roles.Everyone, 0, 60, c => Greet(c, "commandsLurk")).YouTube = true;
-            router.Add("unlurk", "Everyone", "A friendly line for someone who is back.",
+            router.Add("unlurk", "Everyone", "Lets chat know you’re back.",
                 Roles.Everyone, 0, 60, c => Greet(c, "commandsUnlurk")).YouTube = true;
-            router.Add("clip", "Everyone", "Makes a 30 second clip and posts its link.", Roles.Everyone, 30, 120, Clip).LiveOnly = true;
+            router.Add("clip", "Everyone", "Makes a 30 second clip.", Roles.Everyone, 30, 120, Clip).LiveOnly = true;
 
-            router.Add("marker", "Mods and Editors", "Adds a stream marker, with a note if you like.",
+            router.Add("marker", "Mods and Editors", "Adds a stream marker.",
                 Roles.Mod | Roles.Editor, 0, 0, Marker).LiveOnly = true;
             router.Add("poll", "Mods and Editors", "Starts a Twitch poll.", Roles.Mod | Roles.Editor, 0, 0, Poll);
-            router.Add("mutebot", "Mods", "Keeps the bot quiet until the next stream, or for some minutes.",
+            router.Add("mutebot", "Mods", "Mutes the bot until the next stream, or for a number of minutes.",
                 Roles.Mod, 0, 0, Mute).YouTube = true;
-            router.Add("unmutebot", "Mods", "Lets the bot talk again.", Roles.Mod, 0, 0, Unmute).YouTube = true;
+            router.Add("unmutebot", "Mods", "Unmutes the bot.", Roles.Mod, 0, 0, Unmute).YouTube = true;
 
             Bot.On(EventType.TwitchPollCreated, e => pollEndsUtc = e.Utc.AddSeconds(e.Number("poll.Duration", LongestPollSeconds)));
             foreach (EventType over in new[] { EventType.TwitchPollCompleted, EventType.TwitchPollTerminated, EventType.TwitchPollArchived })

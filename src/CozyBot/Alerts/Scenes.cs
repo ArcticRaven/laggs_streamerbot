@@ -36,7 +36,7 @@ namespace CozyBot
         object List()
         {
             string reply = Bot.Cph.ObsIsConnected() ? Bot.Cph.ObsSendRaw("GetSceneList", "{}") : null;
-            if (string.IsNullOrEmpty(reply)) throw new InvalidValueException("Connect OBS in Streamer.bot to list your scenes.");
+            if (string.IsNullOrEmpty(reply)) throw new InvalidValueException("Connect OBS in Streamer.bot to see your scenes.");
             // OBS lists them from the bottom up.
             return JObject.Parse(reply)["scenes"].OrderByDescending(s => (int)s["sceneIndex"]).Select(s => (string)s["sceneName"]).ToList();
         }

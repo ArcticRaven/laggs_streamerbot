@@ -13,7 +13,7 @@ const nameProblem = text => /^!?\w{1,25}$/.test(text) ? null : 'Use 1 to 25 lett
 const placeholders = ['user', 'target', 'count', 'uptime', 'title', 'game'];
 const example = {
   name: 'example', on: true, roles: ['everyone'], cooldown: 15, userCooldown: 30, aliases: [],
-  variants: ['Hi {user}! This is where your text goes.']
+  variants: ['Hi {user}! Type your message here.']
 };
 
 // A row is found as !name, because a message can have the same name as a command.
@@ -35,7 +35,7 @@ export async function commandParts(page) {
     if (!list.length) continue;
     const shown = builtIn(page, group, list, uses.counts);
     tables.push(shown);
-    builtIns.push(drawer(group === 'Laggieo' ? 'Just for you' : group === 'Everyone' ? 'For everyone' : 'For ' + group, null, shown.node));
+    builtIns.push(drawer(group === 'Laggieo' ? 'Only you' : group === 'Everyone' ? 'For everyone' : 'For ' + group, null, shown.node));
   }
   tables.forEach(t => t.open(page.target));
   const parts = [own.node, ...builtIns];
@@ -66,21 +66,21 @@ function details(page, command, uses) {
   return el('div', {},
     el('p', { class: 'help', text: (where ? 'Works ' + where + '. ' : '') + 'Used ' + plural(uses, 'time') + ' this month.' }),
     command.byPerson
-      ? el('p', {}, 'You choose who may use this, person by person, on the ', el('a', { href: '#people', text: 'People' }), ' page.')
+      ? el('p', {}, 'Choose who can use this on the ', el('a', { href: '#people', text: 'People' }), ' page.')
       : command.roleLocked
-        ? el('p', { class: 'dim', text: 'Always yours alone.' })
-        : option(page, path + 'roles', { name: 'Who can use it', help: 'You always can.' }),
-    option(page, path + 'cooldown', { name: 'Wait between uses in chat', unit: 'seconds', help: 'Mods and Editors never wait.' }),
-    option(page, path + 'userCooldown', { name: 'Wait for each viewer', unit: 'seconds' }),
+        ? el('p', { class: 'dim', text: 'Only you can use this.' })
+        : option(page, path + 'roles', { name: 'Who can use it', help: '' }),
+    option(page, path + 'cooldown', { name: 'Cooldown', unit: 'seconds', help: 'Mods and editors skip this.' }),
+    option(page, path + 'userCooldown', { name: 'Cooldown per viewer', unit: 'seconds' }),
     option(page, path + 'aliases', { name: 'Other names', control: tagControl({ placeholder: 'Add a name', prefix: '!', max: 26, clean: cleanName }) }),
-    wording.length > 0 && el('h3', { text: 'Wording' }), wording);
+    wording.length > 0 && el('h3', { text: 'Message' }), wording);
 }
 
 function ownCommands(page, uses) {
   let list = [];
   const open = new Map();
-  const none = empty('No commands of your own yet.', button('Add !' + example.name + ' as an example', () => save({ ...example }), { kind: 'quiet' }));
-  const rows = table({ label: 'Your own commands', keyOf: r => '!' + r.name, columns, plain: true, details: r => editor(r.name) });
+  const none = empty('No custom commands yet.', button('Add !' + example.name + ' as an example', () => save({ ...example }), { kind: 'quiet' }));
+  const rows = table({ label: 'Your commands', keyOf: r => '!' + r.name, columns, plain: true, details: r => editor(r.name) });
 
   const find = name => list.find(c => c.name === name);
   const save = async command => show(await post('commands/custom', command));
@@ -90,7 +90,7 @@ function ownCommands(page, uses) {
     none.hidden = list.length > 0;
     rows.node.hidden = list.length === 0;
     rows.show(list.map(c => ({
-      name: c.name, on: c.on, about: c.variants[0] ?? 'No text yet', toggle: () => toggle(c)
+      name: c.name, on: c.on, about: c.variants[0] ?? 'Empty', toggle: () => toggle(c)
     })));
     for (const [name, refresh] of open) {
       const command = find(name);
@@ -114,9 +114,9 @@ function ownCommands(page, uses) {
     });
     const text = variants({ label: 'Text of !' + name, placeholders, max: 400, save: variants => change({ variants }) });
     const fields = [
-      part('Who can use it', 'roles', roleControl(), { help: 'You always can.' }),
-      part('Wait between uses in chat', 'cooldown', numberControl(cooldown), { help: 'Mods and Editors never wait.' }),
-      part('Wait for each viewer', 'userCooldown', numberControl(cooldown)),
+      part('Who can use it', 'roles', roleControl(), { help: '' }),
+      part('Cooldown', 'cooldown', numberControl(cooldown), { help: 'Mods and editors skip this.' }),
+      part('Cooldown per viewer', 'userCooldown', numberControl(cooldown)),
       part('Other names', 'aliases', tagControl({ placeholder: 'Add a name', prefix: '!', max: 26, clean: cleanName }))
     ];
     const refresh = command => {
@@ -129,17 +129,17 @@ function ownCommands(page, uses) {
     return el('div', {}, el('p', { class: 'help', text: 'Used ' + plural(uses[name] ?? 0, 'time') + ' this month.' }), title.node, el('h3', { text: 'Text' }), text.node, fields.map(f => f.node), actions(
       button('Duplicate', async () => show(await post('commands/custom/duplicate', { name }))),
       button('Delete', async () => {
-        if (await confirm({ title: 'Delete !' + name + '?', text: 'Undo brings it back until the bot restarts.', button: 'Delete', danger: true }))
+        if (await confirm({ title: 'Delete !' + name + '?', text: 'This deletes the command.', button: 'Delete', danger: true }))
           show(await post('commands/custom/delete', { name }));
       }, { kind: 'danger' })));
   }
 
   const name = el('input', { type: 'text', placeholder: 'Name', 'aria-label': 'Name of the new command', maxLength: 26, required: true, autocomplete: 'off', spellcheck: false });
-  const text = el('input', { type: 'text', placeholder: 'What the bot answers', 'aria-label': 'What the bot answers', maxLength: 400, required: true, autocomplete: 'off' });
+  const text = el('input', { type: 'text', placeholder: 'Reply', 'aria-label': 'Reply', maxLength: 400, required: true, autocomplete: 'off' });
   const add = button('Add', async () => {
     const fresh = cleanName(name.value.trim()), problem = nameProblem(fresh);
     if (problem) throw new Error(problem);
-    if (!text.value.trim()) throw new Error('Write what the bot answers first.');
+    if (!text.value.trim()) throw new Error('Type a reply first.');
     await save({ ...example, name: fresh, variants: [text.value] });
     name.value = text.value = '';
     form.hidden = true;

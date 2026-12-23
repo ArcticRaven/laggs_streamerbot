@@ -92,7 +92,7 @@ namespace CozyBot
                         Terms = terms.Count(t => !t.Allow),
                         Allowed = terms.Count(t => t.Allow),
                         Hits = hits.TryGetValue(l.Id, out int count) ? count : 0,
-                        Noisy = terms.Where(t => t.Fine >= NoisyAt).Select(t => new { t.Id, t.Text, t.Fine })
+                        Noisy = terms.Where(t => t.Fine >= NoisyAt).Select(t => new { t.Id, Text = t.Label, t.Fine })
                     };
                 }),
                 AllowedEverywhere = Lists.TermsOf(0).Select(t => new { t.Id, t.Text })
@@ -111,9 +111,9 @@ namespace CozyBot
                 List = list,
                 Terms = terms.Where(t => !t.Allow).Select(t => new
                 {
-                    t.Id, t.Text, t.Match, t.Note, t.Hits, t.Fine, t.Off, t.AddedUtc,
+                    t.Id, Text = t.Label, Catches = t.Match == TermMatch.Pattern && (t.Phrase == null || t.Words != null) ? PatternWords.Read(t.Text) : null, t.Match, t.Note, t.Hits, t.Fine, t.Off, t.AddedUtc,
                     Noisy = t.Fine >= NoisyAt,
-                    BotOnly = t.ForTwitch() == null
+                    BotOnly = !t.ForTwitch().Any()
                 }),
                 Allowed = terms.Where(t => t.Allow).Select(t => new { t.Id, t.Text })
             };
@@ -130,7 +130,12 @@ namespace CozyBot
             List<string> pieces = (bool?)data["single"] == true ? new List<string> { text } : WordLists.Split(text);
             IEnumerable<Term> wanted = pieces.Select(p => allow
                 ? new Term { Text = p.Trim().Trim('*'), Allow = true }
-                : WordLists.Parse(p, match));
+                : match switch
+                {
+                    TermMatch.Pattern or TermMatch.Exact => WordLists.Parse(p, match),
+                    TermMatch.Part => PhraseRegex.Make("*" + p.Trim('*') + "*"),
+                    _ => PhraseRegex.Make(p)
+                });
             AddResult result = Lists.Add(id, wanted, (bool?)data["broadIsFine"] ?? false);
             return new { Added = result.Added.Count, result.Duplicates, result.Refused, result.Broad, List = Details(id) };
         }
@@ -159,7 +164,7 @@ namespace CozyBot
                     caught.Rule.Filter,
                     ListId = caught.Rule.List?.Id ?? 0,
                     Name = caught.Rule.Label,
-                    Term = caught.Term?.Text,
+                    Term = caught.Term?.Label,
                     caught.Word,
                     WouldDelete = caught.Rule.Options.State == FilterState.Delete && !moderator.Paused
                 },
@@ -193,10 +198,10 @@ namespace CozyBot
         static DateTime? Date(string text) => DateTime.TryParseExact(text, "yyyy-MM-dd", CultureInfo.InvariantCulture,
             DateTimeStyles.AssumeLocal | DateTimeStyles.AdjustToUniversal, out DateTime date) ? date : null;
 
-        ModEntry Entry(int id) => bot.Store.ModLog.FindById(id) ?? throw new InvalidValueException("That entry is gone.");
+        ModEntry Entry(int id) => bot.Store.ModLog.FindById(id) ?? throw new InvalidValueException("That entry was deleted.");
 
         Term TermOf(ModEntry entry) =>
-            entry.ListId == 0 ? null : Lists.TermsOf(entry.ListId).Find(t => !t.Allow && t.Text == entry.Term);
+            entry.ListId == 0 ? null : Lists.TermsOf(entry.ListId).Find(t => !t.Allow && t.Label == entry.Term);
 
         // Takes the message off the person's record and offers what can be fixed.
         object MarkFine(int id)
@@ -253,7 +258,7 @@ namespace CozyBot
                     AddToOption("moderation." + entry.Filter + ".exemptPeople", entry.Login);
                     break;
                 default:
-                    throw new InvalidValueException("That can’t be fixed this way any more.");
+                    throw new InvalidValueException("That can’t be changed anymore.");
             }
             return State();
         }

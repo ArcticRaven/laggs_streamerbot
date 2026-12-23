@@ -38,11 +38,11 @@ namespace CozyBot
         public void Delete(string name)
         {
             string file = Directory.GetFiles(folder).FirstOrDefault(f => string.Equals(Path.GetFileName(f), name, StringComparison.OrdinalIgnoreCase));
-            if (file == null) throw new InvalidValueException("That picture is already gone.");
+            if (file == null) throw new InvalidValueException("That picture was already deleted.");
             try { File.Delete(file); }
             catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
             {
-                throw new InvalidValueException("Windows wouldn’t delete that picture. It may be open in another program or marked read-only.");
+                throw new InvalidValueException("That picture couldn’t be deleted. Close any program using it and try again.");
             }
         }
 
@@ -53,7 +53,7 @@ namespace CozyBot
             if (Has(file, 0, "GIF87a") || Has(file, 0, "GIF89a")) return ".gif";
             if (Has(file, 0, "RIFF") && Has(file, 8, "WEBP")) return ".webp";
             if (!WebM.Is(file)) throw new InvalidValueException("Use a PNG, GIF, WebP or WebM file.");
-            if (WebM.HasSound(file)) throw new InvalidValueException("That video has a sound track. Alerts are silent, so save it without sound and try again.");
+            if (WebM.HasSound(file)) throw new InvalidValueException("That video has sound. Save it without sound and try again.");
             return ".webm";
         }
 

@@ -235,12 +235,12 @@ namespace CozyBot
 
         string WhyNotSent(string group, string text)
         {
-            if (text.Length == 0) throw new InvalidValueException("There is nothing to send yet.");
+            if (text.Length == 0) throw new InvalidValueException("Type a message first.");
             if (Wording.StartsCommand(text)) throw new InvalidValueException("A message can't start with / or a dot.");
-            if (group is "Pop-ups" or "Alerts") return "This one never goes to chat.";
-            if (Bot.Live.IsLive) return "You’re live, so this stayed here.";
-            if (!Bot.Twitch.Ready) return "Twitch isn’t connected, so this stayed here.";
-            return text == lastTest.Text && DateTime.UtcNow - lastTest.Utc < RepeatWindow ? "That line was just sent. Twitch drops repeats." : null;
+            if (group is "Pop-ups" or "Alerts") return "This one isn’t sent in chat.";
+            if (Bot.Live.IsLive) return "Tests can’t be sent while you’re live.";
+            if (!Bot.Twitch.Ready) return "Connect Twitch first.";
+            return text == lastTest.Text && DateTime.UtcNow - lastTest.Utc < RepeatWindow ? "That message was just sent." : null;
         }
 
         object StepBack()

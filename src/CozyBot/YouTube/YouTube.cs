@@ -71,7 +71,7 @@ namespace CozyBot
         void Mirrored(bool took)
         {
             if (!took) mirrored = null;
-            Bot.SetNotice("youtubeTitle", took ? null : "YouTube didn’t take the new title. You can change it in YouTube Studio.");
+            Bot.SetNotice("youtubeTitle", took ? null : "The YouTube title didn’t update. Change it in YouTube Studio.");
         }
 
         // YouTube allows 100 characters and no angle brackets; Twitch allows 140.

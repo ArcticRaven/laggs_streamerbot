@@ -85,7 +85,7 @@ namespace CozyBot.Tests
             test.Say("Laggieo", "!done 1", Her);
             Assert.Contains("wind yarn", Last());
             test.Say("Bo", "!task mine");
-            Assert.Contains("Only Laggieo’s list", Last());
+            Assert.Contains("just for Laggieo’s tasks", Last());
             before = test.Said.Count;
             test.Say("Cleo", "!done");
             Assert.Equal(before, test.Said.Count);
@@ -93,7 +93,7 @@ namespace CozyBot.Tests
             test.Fire(EventType.TwitchUpcomingAd, "minutes", 2, "adLength", 90, "snoozesLeft", 3);
             test.Fire(EventType.TwitchUpcomingAd, "minutes", 1, "adLength", 90, "snoozesLeft", 3);
             Assert.Single(test.Said, s => s.Contains("2 minutes") && s.ToLowerInvariant().Contains("ad"));
-            Assert.Single(test.On(() => bot.Popups.Banners.ToList()), b => b.Text == "Ads in 2 min." && b.Button == null);
+            Assert.Single(test.On(() => bot.Popups.Banners.ToList()), b => b.Text == "Ads in 2 min" && b.Button == null);
 
             // Nobody but the allowed person may end the stream, and muting doesn't silence the answers.
             test.Say("Mo", "!endstream", Mod);
@@ -108,7 +108,7 @@ namespace CozyBot.Tests
             System.Threading.Thread.Sleep(600);
             test.Settle();
             Assert.False(streaming);
-            Assert.Equal("The stream has been stopped.", Last());
+            Assert.Equal("Stream ended.", Last());
             Assert.Single(test.Streamerbot.Calls, c => c.Name == "ObsStopStreaming");
             Assert.Contains(test.On(() => bot.Popups.Banners.ToList()), b => b.Kind == PopupKind.Nudge && b.Text.StartsWith("Ana ended"));
             Assert.Single(test.On(() => bot.Store.Events.Find(e => e.Kind == "emergency_stop").ToList()));

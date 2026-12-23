@@ -32,7 +32,7 @@ namespace CozyBot
             foreach (OnceReminder reminder in Rows.FindAll())
                 Bot.Loop.At(reminder.DueUtc > settled ? reminder.DueUtc : settled, () => Deliver(reminder));
 
-            Bot.Router.Add("remind", "Mods and Editors", "Posts a text in chat after some minutes.", Roles.Mod | Roles.Editor, 0, 0, OnRemind);
+            Bot.Router.Add("remind", "Mods and Editors", "Sets a one-time reminder.", Roles.Mod | Roles.Editor, 0, 0, OnRemind);
         }
 
         void OnRemind(Call call)

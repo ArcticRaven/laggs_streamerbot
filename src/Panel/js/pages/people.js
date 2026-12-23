@@ -25,16 +25,16 @@ async function showLists(page) {
   const lists = await get('people/lists');
   const viewers = viewerTable(page);
   const editors = nameList(page, {
-    none: 'No Editors yet.', add: 'Add an Editor',
+    none: 'No editors yet.', add: 'Add as editor',
     change: person => post('people/editors', person)
   });
   const enders = nameList(page, {
-    none: 'Nobody but you can end the stream.', add: 'Allow someone',
-    ask: name => confirm({ title: 'Let ' + name + ' end your stream?', text: 'They can stop your stream from chat at any time with !endstream, even when you can’t answer. The bot asks them to confirm first.', button: 'Allow' }),
+    none: 'No one added yet.', add: 'Allow user',
+    ask: name => confirm({ title: 'Let ' + name + ' end your stream?', text: name + ' will be able to end your stream from chat with !endstream.', button: 'Allow' }),
     change: person => post('people/enders', person)
   });
   const ignored = nameList(page, {
-    none: 'No accounts are ignored.', add: 'Ignore an account',
+    none: 'No ignored accounts.', add: 'Ignore account',
     change: ({ name, on }) => post('people/ignored', { login: name, on })
   });
 
@@ -51,11 +51,11 @@ async function showLists(page) {
   page.body.append(
     el('section', { 'aria-label': 'Viewers' }, viewers.node),
     group(null,
-      part('mods', 'Mods', 'Your real Twitch mods. Changes here change them on Twitch.', mods(page)),
-      part('editors', 'Editors', 'Editors can change title, category and tags.', editors.node),
-      part('enders', 'Who can end the stream', 'For emergencies. Only the people here can use !endstream, whatever their role. It stops the stream in OBS.', enders.node),
+      part('mods', 'Mods', 'Add or remove mods for your channel.', mods(page)),
+      part('editors', 'Editors', 'Can change your title, category and tags.', editors.node),
+      part('enders', 'Emergency stop', 'Intended for emergencies, named users can remotely end the stream immediately.', enders.node),
       part('regulars', 'Regulars', null, option(page, 'general.regularStreams'), option(page, 'general.attendMinutes')),
-      part('ignored', 'Ignored accounts', 'Other bots. Yours never talks to them.', ignored.node)));
+      part('ignored', 'Ignored accounts', 'The bot won’t welcome, thank or count these accounts. Add your other bots here.', ignored.node)));
   await viewers.load();
 }
 
@@ -63,7 +63,7 @@ function viewerTable(page) {
   let at = 1, asked = 0, waiting;
   const search = el('input', { type: 'search', class: 'filter', placeholder: 'Find a person', 'aria-label': 'Find a person' });
   const rows = table({
-    label: 'Viewers', keyOf: v => v.key, none: 'Nobody here yet.',
+    label: 'Viewers', keyOf: v => v.key, none: 'No viewers yet.',
     columns: [
       { name: 'Name', of: v => [v.name, v.roles, v.regular], cell: v => el('span', {}, el('a', { href: address(v.key), text: v.name }), ' ', marks(v)) },
       { name: 'First seen', cell: v => date(v.firstSeenUtc) },
@@ -117,10 +117,10 @@ function nameList(page, { none, add, ask, change }) {
 
 function mods(page) {
   const list = nameList(page, {
-    none: 'Twitch lists no mods.', add: 'Add a mod',
-    ask: name => confirm({ title: 'Make ' + name + ' a mod?', text: 'They become a real Twitch moderator on your channel.', button: 'Make them a mod' }),
+    none: 'No mods yet.', add: 'Add as mod',
+    ask: name => confirm({ title: 'Add ' + name + ' as a mod?', text: 'They will be able to moderate your chat.', button: 'Add as mod' }),
     change: async person => {
-      if (!person.on && !await confirm({ title: 'Remove ' + person.name + ' as a mod?', text: 'This changes it on Twitch right away.', button: 'Remove', danger: true })) return null;
+      if (!person.on && !await confirm({ title: 'Remove ' + person.name + ' as a mod?', text: 'They will lose their mod permissions.', button: 'Remove', danger: true })) return null;
       return post('people/mods', { name: person.key ?? person.name, on: person.on });
     }
   });
@@ -133,7 +133,7 @@ function mods(page) {
     connected = twitch.state === 'good';
     if (connected) get('people/mods').then(all => { setText(problem, ''); show(all); }, e => setText(problem, e.message));
   });
-  return needs(page, 'twitch', 'Connect Twitch in Streamer.bot to see and change your mods.', problem, list.node);
+  return needs(page, 'twitch', 'Connect Twitch in Streamer.bot to manage mods.', problem, list.node);
 }
 
 async function showPerson(page, key) {
@@ -152,13 +152,13 @@ async function showPerson(page, key) {
     return { id, made };
   };
   const switches = [
-    toggle('No welcomes', 'noWelcome', 'The bot never greets them.'),
-    toggle('Leave out of stats', 'excluded', 'For friends’ second accounts and the like.'),
-    toggle('Opt out', 'optOut', 'The same as !forgetme. Their history is deleted.',
-      { title: 'Delete their history?', text: 'Their counts and visits are deleted and nothing is counted from now on. This can’t be undone.', button: 'Delete history', danger: true })
+    toggle('Don’t welcome', 'noWelcome', ''),
+    toggle('Leave out of stats', 'excluded', ''),
+    toggle('Stop tracking', 'optOut', 'Deletes their history. Same as !forgetme.',
+      { title: 'Delete their history?', text: 'Their history is deleted and the bot stops tracking them. This can’t be undone.', button: 'Delete history', danger: true })
   ];
   const visits = table({
-    label: 'Visits', keyOf: v => v.streamId, none: 'No visits counted yet.',
+    label: 'Visits', keyOf: v => v.streamId, none: 'No visits yet.',
     columns: [
       { name: 'Stream', cell: v => v.localDate ? date(v.localDate + 'T12:00') : 'Unknown' },
       { name: 'Type', cell: v => v.type || '' },
@@ -192,7 +192,7 @@ async function showPerson(page, key) {
   const remove = button('Remove this person', async () => {
     modPart.checked = false;
     const yes = await confirm({
-      title: 'Remove ' + (first.person.name ?? 'this person') + '?', text: 'Everything counted about them is deleted. This can’t be undone.', type: 'REMOVE', button: 'Remove', danger: true,
+      title: 'Remove ' + (first.person.name ?? 'this person') + '?', text: 'This deletes all of their data and can’t be undone.', type: 'REMOVE', button: 'Remove', danger: true,
       more: el('label', { class: 'choice' }, modPart, el('span', { text: 'Delete their mod record too' }))
     });
     if (!yes) return;
@@ -207,5 +207,5 @@ async function showPerson(page, key) {
     el('section', {}, name, about, lines),
     section('Mod record', await modRecord(page, key)),
     supportPart, section('Visits', visits.node),
-    section('Choices', switches.map(s => s.made.node)), actions(remove));
+    section('Options', switches.map(s => s.made.node)), actions(remove));
 }

@@ -46,13 +46,13 @@ namespace CozyBot
             Bot.Hooks.Signaled += name => { if (name == "startOver") Store.SetState(ClearedKey, Bot.Live.StreamId); };
 
             Router router = Bot.Router;
-            router.Add("tasks", "Everyone", "Shows her open tasks and how many are done.", Roles.Everyone, 15, 30, OnTasks).YouTube = true;
-            router.Add("task", "Laggieo", "Adds a task to your list. Viewers get a gentle line instead.", Roles.Everyone, 0, 0, c => ForHer(c, OnAdd))
+            router.Add("tasks", "Everyone", "Shows the task list.", Roles.Everyone, 15, 30, OnTasks).YouTube = true;
+            router.Add("task", "Laggieo", "Adds a task.", Roles.Everyone, 0, 0, c => ForHer(c, OnAdd))
                 .RoleLocked = true;
-            router.Add("done", "Laggieo", "Ticks off a task by its number.", Roles.Everyone, 0, 0, c => ForHer(c, OnDone)).RoleLocked = true;
-            router.Add("edit", "Laggieo", "Rewrites a task: its number, then the new text.", Roles.Streamer, 0, 0, OnEdit);
-            router.Add("remove", "Laggieo", "Removes a task without counting it as done.", Roles.Streamer, 0, 0, OnRemove);
-            router.Add("cleartasks", "Laggieo", "Empties your list.", Roles.Streamer, 0, 0, c => { ClearAll(); c.Reply("tasksCleared"); });
+            router.Add("done", "Laggieo", "Finishes a task by number.", Roles.Everyone, 0, 0, c => ForHer(c, OnDone)).RoleLocked = true;
+            router.Add("edit", "Laggieo", "Changes a task by number.", Roles.Streamer, 0, 0, OnEdit);
+            router.Add("remove", "Laggieo", "Removes a task by number.", Roles.Streamer, 0, 0, OnRemove);
+            router.Add("cleartasks", "Laggieo", "Clears the task list.", Roles.Streamer, 0, 0, c => { ClearAll(); c.Reply("tasksCleared"); });
             router.Add("cleardone", "Laggieo", "Hides finished tasks.", Roles.Streamer, 0, 0, c => { ClearDone(); c.Reply("tasksDoneCleared"); });
             AddRoutes();
         }
@@ -97,7 +97,7 @@ namespace CozyBot
         HerTask ById(JObject data)
         {
             int id = (int)data["id"];
-            return tasks.Find(t => t.Id == id) ?? throw new InvalidValueException("That task isn’t on the list any more.");
+            return tasks.Find(t => t.Id == id) ?? throw new InvalidValueException("That task was already removed.");
         }
 
         void Refuse(string key, string text)
@@ -231,7 +231,7 @@ namespace CozyBot
         {
             List<HerTask> open = Open;
             if (ids.Count != open.Count || open.Any(t => !ids.Contains(t.Id)))
-                throw new InvalidValueException("The list changed in the meantime. Try again.");
+                throw new InvalidValueException("The list changed. Try again.");
             foreach (HerTask task in open) task.Order = ids.IndexOf(task.Id);
             Rows.Update(open);
             Changed();

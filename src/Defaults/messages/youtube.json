@@ -4,58 +4,41 @@
     "name": "Super Chat",
     "placeholders": ["user", "amount", "login", "followtime", "watchtime", "streams", "messages", "focus", "since"],
     "variants": [
-      "Thank you for the Super Chat, {user}! That’s so kind.",
-      "{user} sent a {amount} Super Chat. Thank you kindly!",
-      "A Super Chat from {user}! You’re lovely."
+      "Thank you for the Super Chat, {user}!",
+      "{user} sent a {amount} Super Chat! Thank you!"
     ]
   },
   "youtubeSuperSticker": {
     "group": "YouTube",
     "name": "Super Sticker",
     "placeholders": ["user", "amount", "login", "followtime", "watchtime", "streams", "messages", "focus", "since"],
-    "variants": [
-      "Thank you for the Super Sticker, {user}!",
-      "{user} sent a Super Sticker. How sweet, thank you!",
-      "A Super Sticker from {user}! That made the day cozier."
-    ]
+    "variants": ["Thank you for the Super Sticker, {user}!"]
   },
   "youtubeMember": {
     "group": "YouTube",
     "name": "New member",
     "placeholders": ["user", "level", "login", "followtime", "watchtime", "streams", "messages", "focus", "since"],
     "variants": [
-      "{user} just became a member! Thank you so much.",
-      "Thank you for becoming a member, {user}! That means a lot.",
-      "Welcome to the members, {user}. Make yourself at home!"
+      "{user} just became a member! Thank you!",
+      "Thank you for becoming a member, {user}!"
     ]
   },
   "youtubeUpgrade": {
     "group": "YouTube",
     "name": "Member moved up a level",
     "placeholders": ["user", "level", "login", "followtime", "watchtime", "streams", "messages", "focus", "since"],
-    "variants": [
-      "{user} moved up to {level}. Thank you for the extra love!",
-      "Thank you for upgrading your membership, {user}!"
-    ]
+    "variants": ["{user} upgraded to {level}! Thank you!"]
   },
   "youtubeMilestone": {
     "group": "YouTube",
     "name": "Member milestone",
     "placeholders": ["user", "duration", "level", "login", "followtime", "watchtime", "streams", "messages", "focus", "since"],
-    "variants": [
-      "{user} has been a member for {duration}! Thank you for sticking around.",
-      "{duration} with {user}. Thank you for coming back every time.",
-      "Thank you for {duration} of membership, {user}!"
-    ]
+    "variants": ["{user} has been a member for {duration}! Thank you!"]
   },
   "youtubeGift": {
     "group": "YouTube",
     "name": "Gifted memberships",
     "placeholders": ["user", "memberships", "login", "followtime", "watchtime", "streams", "messages", "focus", "since"],
-    "variants": [
-      "{user} just gifted {memberships}! Thank you for spoiling us.",
-      "{memberships} from {user}! What a sweetheart.",
-      "{user} is sharing the love with {memberships}. Thank you!"
-    ]
+    "variants": ["{user} just gifted {memberships}! Thank you!"]
   }
 }

@@ -33,7 +33,7 @@ namespace CozyBot
         public string Detail { get; }
 
         public static UpdateRefusedException Unchecked(string detail) =>
-            new("The download couldn’t be checked, so it was thrown away. Nothing changed.", detail);
+            new("The download couldn’t be verified, so it wasn’t installed.", detail);
     }
 
     public static class UpdateFiles

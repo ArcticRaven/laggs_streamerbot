@@ -27,6 +27,7 @@ const wording = {
   mutebot: ['commandsMute*'],
   note: ['moderationNoName', 'moderationNoteSaved', 'moderationNoteHelp', 'moderationNoteLong', 'moderationWhisperOnly'],
   notes: ['moderationNoName', 'moderationTotals', 'moderationNoNotes'],
+  phrase: ['phrase*'],
   pause: ['focusPaused', 'focusAlreadyPaused'],
   permit: ['moderationPermit*', 'moderationNoName'],
   poll: ['commandsPoll*'],

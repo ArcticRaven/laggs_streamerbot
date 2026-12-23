@@ -5,7 +5,7 @@ import { actions, button, confirm } from './parts.js';
 import { reportButton } from './report.js';
 import { live, updates } from './store.js';
 
-const steps = { downloading: 'Downloading', checking: 'Checking the download', unpacking: 'Unpacking', copying: 'Saving a copy of your data', switching: 'Switching over' };
+const steps = { downloading: 'Downloading', checking: 'Checking', unpacking: 'Unpacking', copying: 'Backing up your data', switching: 'Installing' };
 
 export const restart = (text, path, look) => button(text, async () => {
   if (live.value.isLive && !await confirm({ title: 'Restart now?', text: 'Chat commands pause for a few seconds.', button: 'Restart' })) return;
@@ -33,7 +33,7 @@ export function updateCard(page, { always = false } = {}) {
       card && available.skipped && el('p', { class: 'dim', text: 'You skipped this version.' }),
       card && el('ul', { class: 'notes' }, (available.notes ?? []).map(text => el('li', { text }))),
       problem && el('p', { class: 'error', text: problem }),
-      card && afterStream && el('p', { text: 'It installs by itself two minutes after the stream ends.' }),
+      card && afterStream && el('p', { text: 'Installs after your stream ends.' }),
       card && actions(...[
         !afterStream && button(isLive ? 'Install after stream' : 'Update now', () => post('updates/install'), { kind: 'main' }),
         (afterStream || !available.later && !available.skipped) && button(afterStream ? 'Not today' : 'Later', () => post('updates/later')),

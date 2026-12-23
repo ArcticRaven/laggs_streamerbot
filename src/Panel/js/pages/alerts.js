@@ -27,22 +27,22 @@ export default async function (page) {
 
 function overlay(page, first) {
   const address = el('input', { type: 'text', readOnly: true, value: first.address, 'aria-label': 'Overlay address', on: { focus: () => address.select() } });
-  const note = el('p', { class: 'overlay-state', role: 'status' }, el('span', { class: 'light warn' }), el('span', { text: 'OBS doesn’t have the overlay open, so alerts can’t show yet.' }));
+  const note = el('p', { class: 'overlay-state', role: 'status' }, el('span', { class: 'light warn' }), el('span', { text: 'The alert overlay isn’t open in OBS.' }));
   const said = el('p', { class: 'dim', role: 'status' });
   const copied = el('p', { class: 'saved', role: 'status' });
   const copy = button('Copy', () => {
     address.select();
     // OBS refuses the newer clipboard call in a dock.
-    if (!document.execCommand('copy')) throw new Error('Press Ctrl and C to copy it.');
+    if (!document.execCommand('copy')) throw new Error('Press Ctrl+C to copy.');
     setText(copied, 'Copied');
   });
   const show = ({ open }) => {
     note.hidden = open;
-    setText(said, open ? 'OBS has the overlay open.' : 'OBS doesn’t have it open yet.');
+    setText(said, open ? 'Connected to OBS.' : 'Not open in OBS yet.');
   };
   show(first);
   page.on('overlay', show);
-  const node = drawer('Show alerts in OBS', 'In OBS, add a Browser source that is as big as your canvas and paste this address in it. Alerts show one at a time. When more than 10 wait, the rest share one card.',
+  const node = drawer('Show alerts in OBS', 'Add a Browser source in OBS, make it the size of your canvas and paste in this address.',
     el('div', { class: 'add-row' }, address, copy), copied, said);
   node.dataset.target = 'overlay';
   return { note, node };
@@ -94,7 +94,7 @@ function alertTypes(page, pictures, fonts) {
           name: 'Text color',
           control: { node: color, input: color, read: () => color.value, write: value => { color.value = value; }, onSave: run => color.addEventListener('change', run) }
         }),
-        smallest[id] && option(page, path + 'minimum', { name: 'Only from', unit: smallest[id] + ' up' })),
+        smallest[id] && option(page, path + 'minimum', { name: 'Minimum', unit: smallest[id] + ' up' })),
       actions(button('Test in OBS', () => post('alerts/test', { type: id })))
     ];
   }
@@ -148,7 +148,7 @@ function pictureSection(pictures) {
       }, { kind: 'plain', name: 'close', label: 'Delete ' + p.name }))
   }));
   pictures.watch(all => { draw(all); nothing.hidden = all.length > 0; });
-  return anchor('pictures', drawer('Pictures', 'PNG, GIF, WebP, or WebM video without a sound track. 25 MB at most.', list, nothing, actions(fileButton('Add a picture', accept, file => pictures.add(file)))));
+  return anchor('pictures', drawer('Pictures', 'PNG, GIF, WebP or silent WebM, up to 25 MB.', list, nothing, actions(fileButton('Add a picture', accept, file => pictures.add(file)))));
 }
 
 function ruleList(page, path, { columns, add, blank, editor, ...about }) {
@@ -175,9 +175,9 @@ const notConnected = (page, light, text) => {
 };
 
 const textHelp = {
-  message: '{user} and {reward} are filled in. Leave it empty to use the text of the Redeem alert.',
-  alert: '{user} and {reward} are filled in. Leave it empty to use the text of the Redeem alert.',
-  popup: '{user}, {reward} and {input} are filled in. {input} is what they typed. Leave it empty to use the text of the Redeem alert.'
+  message: 'Use {user} and {reward}. Leave empty for the default Redeem alert text.',
+  alert: 'Use {user} and {reward}. Leave empty for the default Redeem alert text.',
+  popup: 'Use {user}, {reward} and {input} for what they typed. Leave empty for the default Redeem alert text.'
 };
 
 function redeems(page) {
@@ -217,8 +217,8 @@ function redeems(page) {
       };
     }
   });
-  return anchor('redeems', drawer('Channel point rewards', 'Pick a reward you made on Twitch and what the bot does with it.',
-    notConnected(page, 'twitch', 'Connect Twitch to list your rewards.'), rules.node));
+  return anchor('redeems', drawer('Channel point rewards', 'Choose what happens when someone redeems a reward.',
+    notConnected(page, 'twitch', 'Connect Twitch to see your rewards.'), rules.node));
 }
 
 function scenes(page) {
@@ -228,14 +228,14 @@ function scenes(page) {
     label: 'Scene rules', none: 'No scene rules yet.', add: 'Add a rule', blank: { on: true, when: 'focusBreak', scene: '', minutes: 10 },
     columns: [
       { name: 'When', of: r => [r.when, r.minutes], cell: r => r.when === 'sceneLive' ? 'A scene is on for ' + r.minutes + ' min' : choiceName(r.when) },
-      { name: 'Then', of: r => r.when, cell: r => r.when === 'sceneLive' ? 'Nudge me' : 'Switch scene' },
+      { name: 'Then', of: r => r.when, cell: r => r.when === 'sceneLive' ? 'Remind me' : 'Switch scene' },
       { name: 'Scene', of: r => r.scene, cell: r => r.scene || el('span', { class: 'dim', text: 'None picked' }) }
     ],
     editor(change) {
       const part = fieldsOf(change), scene = selectControl([]);
       const when = part('When', 'when', selectControl(settings.choices('scenes.*.when').map(c => [c, choiceName(c)])));
       const which = part('Scene', 'scene', scene);
-      const minutes = part('Nudge me after', 'minutes', numberControl({ ...settings.limit('scenes.*.minutes'), unit: 'minutes' }));
+      const minutes = part('Remind me after', 'minutes', numberControl({ ...settings.limit('scenes.*.minutes'), unit: 'minutes' }));
       return {
         nodes: [when.node, which.node, minutes.node],
         show(rule) {
@@ -254,6 +254,6 @@ function scenes(page) {
     if (connected) try { names = await get('scenes'); } catch (e) { setText(problem, e.message); }
     rules.refresh();
   });
-  return anchor('scenes', drawer('Scenes', 'Switch by themselves, or remind you.',
-    notConnected(page, 'obs', 'Connect OBS to list your scenes.'), problem, rules.node));
+  return anchor('scenes', drawer('Scenes', 'Switch scenes automatically or get a reminder.',
+    notConnected(page, 'obs', 'Connect OBS to see your scenes.'), problem, rules.node));
 }

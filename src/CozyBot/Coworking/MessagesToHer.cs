@@ -10,8 +10,8 @@ namespace CozyBot
         public override void Start()
         {
             const Roles crew = Roles.Mod | Roles.Editor;
-            Bot.Router.Add("psst", "Mods and Editors", "Shows a silent note on her screen.", crew, 0, 20, OnPsst);
-            Bot.Router.Add("sos", "Mods and Editors", "Shows an urgent pop-up with a sound.", crew, 30, 30, OnSos);
+            Bot.Router.Add("psst", "Mods and Editors", "Sends a note to her screen.", crew, 0, 20, OnPsst);
+            Bot.Router.Add("sos", "Mods and Editors", "Sends an urgent alert with a sound.", crew, 30, 30, OnSos);
         }
 
         void OnPsst(Call call)

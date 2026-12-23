@@ -16,17 +16,17 @@ function people(label, none) {
 
 export default function () {
   const regulars = people('Regulars', 'No regulars yet.');
-  const almost = people('Almost regulars', 'Nobody is close right now.');
-  const missing = people('Missing lately', 'Nobody is missing.');
+  const almost = people('Almost regulars', 'No one yet.');
+  const missing = people('Missing lately', 'No one.');
   const rule = el('p', { class: 'help' }), waiting = el('div');
   return {
     node: el('div', {}, section('Regulars', rule, regulars.node),
-      section('Almost regulars', el('p', { class: 'help', text: 'A few streams short, and here in the last 30 days.' }), almost.node),
-      section('Missing lately', el('p', { class: 'help', text: 'People who came often and missed your last 5 streams.' }), waiting, missing.node),
+      section('Almost regulars', el('p', { class: 'help', text: 'A few streams away from being a regular.' }), almost.node),
+      section('Missing lately', el('p', { class: 'help', text: 'Frequent viewers who missed your last 5 streams.' }), waiting, missing.node),
       exportButton('community')),
     path: () => 'stats/community',
     show(all) {
-      rule.replaceChildren(figures(`People who came to ${all.regularStreams} streams or more. Counted over ${plural(all.streams, 'stream')} so far. `), el('a', { href: '#people/general.regularStreams', text: 'Change the rule' }));
+      rule.replaceChildren(figures(`Viewers who came to ${all.regularStreams} streams or more. `), el('a', { href: '#people/general.regularStreams', text: 'Change' }));
       regulars.show(all.regulars);
       almost.show(all.almostRegulars);
       waiting.replaceChildren(...all.missingLocked ? [lockedLine(all.missingLocked)] : []);

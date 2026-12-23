@@ -28,8 +28,8 @@ namespace CozyBot
             Bot.On(EventType.TwitchWhisper, Whispered);
             Bot.On(EventType.TwitchBotWhisper, Whispered);
 
-            Bot.Router.Add("note", "Mods", "Saves a private note about someone. Whisper it to the bot.", Roles.Mod, 0, 0, Note).Whisper = true;
-            Bot.Router.Add("notes", "Mods", "Whispers back someone’s notes and totals.", Roles.Mod, 0, 0, Notes).Whisper = true;
+            Bot.Router.Add("note", "Mods", "Saves a note about someone. Whisper it to the bot.", Roles.Mod, 0, 0, Note).Whisper = true;
+            Bot.Router.Add("notes", "Mods", "Whispers you someone’s mod history.", Roles.Mod, 0, 0, Notes).Whisper = true;
 
             Bot.Web.Get("moderation/person", r => Person(r.Query["viewer"]));
             Bot.Web.Post("moderation/person/note", AddNote);
@@ -189,13 +189,13 @@ namespace CozyBot
             int id = (int?)data["id"] ?? 0;
             if ((string)data["source"] == "log")
             {
-                ModEntry entry = Store.ModLog.FindById(id) ?? throw new InvalidValueException("That entry is gone.");
+                ModEntry entry = Store.ModLog.FindById(id) ?? throw new InvalidValueException("That entry was deleted.");
                 Store.ModLog.Delete(id);
                 if (!entry.Fine) Uncount(Bot, entry);
                 return Person(entry.Viewer);
             }
 
-            ModNote note = Store.ModNotes.FindById(id) ?? throw new InvalidValueException("That entry is gone.");
+            ModNote note = Store.ModNotes.FindById(id) ?? throw new InvalidValueException("That entry was deleted.");
             Store.ModNotes.Delete(id);
             if (Bot.Viewers.Find(note.Viewer) is Viewer viewer)
             {

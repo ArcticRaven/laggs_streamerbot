@@ -50,7 +50,7 @@ namespace CozyBot
 
         void CheckName(string name)
         {
-            if (Store.Copies().All(c => c.Name != name)) throw new InvalidValueException("That copy isn’t there any more.");
+            if (Store.Copies().All(c => c.Name != name)) throw new InvalidValueException("That backup was deleted.");
         }
 
         internal (int People, int Rows) Count(PurgeChoice choice)

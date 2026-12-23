@@ -26,11 +26,11 @@ function comparison(stats, { label, unit, streams, locked, groups, pairs }) {
   return [
     section(label,
       streams === 0 && empty('No streams to compare yet.'),
-      streams > 0 && locked && el('p', { class: 'dim' }, 'Two groups need 5 streams each: ', figures(locked.text), '.'),
+      streams > 0 && locked && el('p', { class: 'dim' }, 'Needs 5 streams in two groups: ', figures(locked.text), '.'),
       ready.length > 0 && ranges(ready.map(g => ({ name: g.name, note: plural(g.streams, 'stream'), spread: g.spread, more: fold('Show streams', streamLinks(stats, g.streamIds)) })), unit)),
     waiting.length > 0 && section('Not enough streams yet', el('ul', { class: 'lines' }, waiting.map(g => el('li', {}, g.name + ': ', figures(g.locked.text))))),
     pairs.length > 0 && section('Side by side',
-      clear.length > 0 ? verdicts(clear) : el('p', { class: 'dim', text: 'No clear differences.' }),
+      clear.length > 0 ? verdicts(clear) : el('p', { class: 'dim', text: 'No clear difference.' }),
       close.length > 0 && fold('Too close to call', verdicts(close)))
   ].filter(Boolean);
 }
@@ -38,17 +38,17 @@ function comparison(stats, { label, unit, streams, locked, groups, pairs }) {
 export function moments() {
   const body = el('div');
   return {
-    node: el('div', {}, el('h3', { text: 'Moments' }), el('p', { class: 'help', text: 'How viewers changed in the 10 minutes after each kind of moment.' }), body, exportButton('moments')),
+    node: el('div', {}, el('h3', { text: 'Moments' }), el('p', { class: 'help', text: 'How your viewer count changed in the 10 minutes after each event.' }), body, exportButton('moments')),
     path: () => 'stats/moments',
     show(kinds) {
       const ready = kinds.filter(k => !k.locked), waiting = kinds.filter(k => k.locked);
       body.replaceChildren(...[
-        kinds.length === 0 && empty('No moments yet. Title changes, raids, ads, breaks and scene changes show up here after a stream of 30 minutes or more.'),
+        kinds.length === 0 && empty('Nothing yet. Events show up here after your next stream.'),
         ready.length > 0 && section('Typical change', ranges(ready.map(k => ({
           name: k.label, note: plural(k.moments, 'time') + ' in ' + plural(k.streams, 'stream'), spread: k.change,
           more: el('div', {}, el('p', {}, figures(k.text)), fold('Show the latest', each(k.items)))
         })), 'count')),
-        waiting.length > 0 && section('Not enough moments yet', el('ul', { class: 'lines' }, waiting.map(k => el('li', {}, k.label + ': ', figures(k.locked.text)))))
+        waiting.length > 0 && section('Not enough data yet', el('ul', { class: 'lines' }, waiting.map(k => el('li', {}, k.label + ': ', figures(k.locked.text)))))
       ].filter(Boolean));
     }
   };

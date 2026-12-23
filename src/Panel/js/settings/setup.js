@@ -18,7 +18,7 @@ export function check() {
     lines.replaceChildren(...found.map(l => el('li', {}, el('span', { class: 'light ' + l.state }), el('div', {},
       el('strong', { text: l.name }), el('p', { class: 'dim', text: l.text })))));
   });
-  return anchor('check', drawer('Is everything connected?', 'Checks everything for you. It doesn’t change anything.', lines, actions(run)));
+  return anchor('check', drawer('Is everything connected?', 'Checks Twitch, OBS and your alerts.', lines, actions(run)));
 }
 
 export const youTube = page => anchor('youtube', drawer('YouTube', null, option(page, 'youTube.mirrorTitle'), option(page, 'youTube.thank')));
@@ -35,7 +35,7 @@ export function streamTypes(page) {
   }
 
   page.keep(settings.watch('general.streamTypes', types => list.replaceChildren(...types.map(type => {
-    const name = field({ label: 'Stream type', bare: true, control: textControl({ max: 30, check: text => text ? null : 'A type needs a name.' }), save: to => rename(type, to) });
+    const name = field({ label: 'Stream type', bare: true, control: textControl({ max: 30, check: text => text ? null : 'Add a name.' }), save: to => rename(type, to) });
     name.show(type);
     return el('div', { class: 'removable' }, name.node, button('', () => save(settings.value('general.streamTypes').filter(t => t !== type)), { kind: 'plain', name: 'close', label: 'Remove ' + type }));
   }))));
@@ -48,7 +48,7 @@ export function streamTypes(page) {
   });
   const types = el('div', { data: { target: 'general.streamTypes' } }, list,
     el('form', { class: 'add-row', on: { submit: e => { e.preventDefault(); put.click(); } } }, add, put));
-  return drawer('Stream types', 'So Stats can compare them.', types, typeRules(page));
+  return drawer('Stream types', 'Group your streams to compare them in Stats.', types, typeRules(page));
 }
 
 export function setups(page) {
@@ -57,16 +57,16 @@ export function setups(page) {
     label: 'Stream setups', plain: true, none: 'No setups yet.',
     columns: [
       { name: 'Name', cell: r => el('span', {}, el('span', { class: 'command-name', text: r.name }),
-        el('span', { class: 'about', text: [r.title, r.category].filter(Boolean).join(', ') || 'Keeps your title and category' })) }
+        el('span', { class: 'about', text: [r.title, r.category].filter(Boolean).join(', ') || 'No changes' })) }
     ],
     editor(change, remove) {
       const part = fieldsOf(change), types = selectControl([]);
       let name;
       const parts = [
-        part('Name', 'name', textControl({ max: 25, check: text => /^\S+$/.test(text) ? null : 'A setup needs a name without spaces.' }), { help: 'What you type after !mode.' }),
-        part('Title', 'title', textControl({ max: 140, placeholder: 'Leave the title as it is' })),
-        part('Category', 'category', lookupControl({ find: findCategory, placeholder: 'Leave the category as it is', free: true }), { read: c => c.name, write: name => ({ name }) }),
-        part('Tags', 'tags', tagControl({ placeholder: 'Leave the tags as they are', max: 25, clean: t => t.replace(/^#/, '') })),
+        part('Name', 'name', textControl({ max: 25, check: text => /^\S+$/.test(text) ? null : 'Use a name without spaces.' }), { help: 'Used as !mode name' }),
+        part('Title', 'title', textControl({ max: 140, placeholder: 'Keep current title' })),
+        part('Category', 'category', lookupControl({ find: findCategory, placeholder: 'Keep current category', free: true }), { read: c => c.name, write: name => ({ name }) }),
+        part('Tags', 'tags', tagControl({ placeholder: 'Keep current tags', max: 25, clean: t => t.replace(/^#/, '') })),
         part('Stream type', 'type', types)
       ];
       return {
@@ -75,7 +75,7 @@ export function setups(page) {
         }, { kind: 'danger' }))],
         show(setup) {
           name = setup.name;
-          types.offer(typeChoices('Leave it'));
+          types.offer(typeChoices('Keep current'));
           parts.forEach(p => p.show(setup));
         }
       };
@@ -88,7 +88,7 @@ export function setups(page) {
     while (names.includes('setup' + n)) n++;
     return list.add({ name: 'setup' + n, title: '', category: '', tags: [], type: '' });
   });
-  return anchor('setups', drawer('Stream setups', 'Type !mode and a name in chat to change your title, category and tags in one go. Editors can too.', list.rows.node, actions(add)));
+  return anchor('setups', drawer('Stream setups', 'Save a title, category and tags, then switch to them with !mode in chat.', list.rows.node, actions(add)));
 }
 
 function typeRules(page) {
@@ -114,7 +114,7 @@ function typeRules(page) {
   });
   add.show({ name: '' });
   return el('div', { data: { target: 'general.typeByCategory' } }, el('h3', { text: 'Type from category' }),
-    el('p', { class: 'help', text: 'Picks the stream type for you when the category changes.' }), list, add.node);
+    el('p', { class: 'help', text: 'Set the stream type based on your category.' }), list, add.node);
 }
 
 export function account(page) {
@@ -133,8 +133,8 @@ export function panelPart(page) {
   const clear = button('Turn off', () => post('password/clear'), { kind: 'quiet' });
   const state = el('p');
   page.keep(settings.watch('panel.passwordOn', on => {
-    state.textContent = on ? 'The panel asks for a password each time it opens.' : 'Off. Turn it on if other people use this PC.';
-    set.lastChild.textContent = on ? 'Change it' : 'Turn on';
+    state.textContent = on ? 'A password is needed to open the panel.' : 'Require a password to open the panel.';
+    set.lastChild.textContent = on ? 'Change password' : 'Turn on';
     clear.hidden = !on;
   }));
   const lock = el('div', { class: 'lock', data: { target: 'panel.passwordOn' } }, el('h3', {}, icon('lock'), 'Password lock'), state,
@@ -145,7 +145,7 @@ export function panelPart(page) {
 
 export function withWindows(startup) {
   const made = field({
-    label: 'Open Streamer.bot when Windows starts', help: 'It opens minimized when you sign in.', control: switchControl(),
+    label: 'Open Streamer.bot when Windows starts', help: 'Starts minimized.', control: switchControl(),
     save: async on => made.show((await post('startup', { on })).on)
   });
   made.show(startup.on);

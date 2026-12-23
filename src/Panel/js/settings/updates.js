@@ -10,7 +10,7 @@ const size = bytes => bytes < 1024 * 1024 ? count(Math.max(1, Math.round(bytes /
 const pause = 'Chat commands pause for a few seconds.';
 
 export function restartPart(windows) {
-  return anchor('restart', drawer('Restart', 'The stream and OBS keep running. The bot takes a few seconds, Streamer.bot up to a minute.',
+  return anchor('restart', drawer('Restart', 'Your stream keeps running.',
     actions(restart('Restart the bot', 'restart/bot'), restart('Restart Streamer.bot', 'restart/streamerbot')), windows));
 }
 
@@ -19,13 +19,13 @@ export function oneMoreStep(page) {
   page.watch(updates, ({ importFile, importFirst, needsRestart }) => {
     node.hidden = !importFile && !needsRestart;
     if (importFile) node.replaceChildren(
-      el('h2', { text: 'One more step, about a minute' }),
-      el('p', { text: importFirst ? 'The new version needs this before it can be installed. Afterward press Update now again.' : 'A new part of the bot stays off until this is done.' }),
+      el('h2', { text: 'One more step' }),
+      el('p', { text: importFirst ? 'Do this first, then press Update now again.' : 'Do this to finish the update.' }),
       el('ol', { class: 'notes' }, ['Open Streamer.bot.', 'Press Import at the top.', 'Drag ' + importFile + ' into the box.', 'Press Import.'].map(text => el('li', { text }))),
-      actions(button('Show me the file', () => post('updates/import-file'), { kind: 'main' }), button('I’ve done it', async () => {
+      actions(button('Show me the file', () => post('updates/import-file'), { kind: 'main' }), button('Done', async () => {
         const now = await get('updates');
         updates.set(now);
-        if (now.importFile) throw new Error('The bot doesn’t see it yet. It notices with the next thing that happens in Streamer.bot.');
+        if (now.importFile) throw new Error('Not imported yet. Try again in a minute.');
       })));
     else if (needsRestart) node.replaceChildren(el('h2', { text: 'Restart Streamer.bot to finish the update' }), actions(restart('Restart Streamer.bot', 'restart/streamerbot')));
   });
@@ -34,77 +34,84 @@ export function oneMoreStep(page) {
 
 export function versionPart(page) {
   const version = el('p'), checked = el('p', { class: 'dim', role: 'status' }), problem = el('p', { class: 'error' }), note = el('p', { class: 'help' });
-  const news = el('div'), older = el('div');
+  const news = el('div'), older = rollBack();
   const check = button('Check now', () => post('updates/check'));
   let state;
-  const drawChecked = () => setText(checked, state.checking ? 'Looking for a new version' : state.setUpNote ?? (state.checkedUtc ? 'Checked ' + ago(state.checkedUtc) : 'Not checked yet'));
+  const drawChecked = () => setText(checked, state.checking ? 'Checking for updates' : state.setUpNote ?? (state.checkedUtc ? 'Checked ' + ago(state.checkedUtc) : 'Not checked yet'));
 
   page.watch(updates, now => {
     state = now;
-    setText(version, 'Version ' + now.version + (now.available || !now.setUp || !now.checkedUtc ? '' : '. This is the newest one.'));
+    setText(version, 'Version ' + now.version + (now.available || !now.setUp || !now.checkedUtc ? '' : ' (latest)'));
     drawChecked();
     setText(problem, now.checkProblem ?? '');
     setText(note, now.appNote ?? '');
     check.hidden = !now.setUp;
     check.disabled = now.checking || Boolean(now.step) || now.afterStream;
     news.replaceChildren(...now.whatsNew?.length ? [el('h3', { text: 'What’s new in this version' }), el('ul', { class: 'notes' }, now.whatsNew.map(text => el('li', { text })))] : []);
-    older.replaceChildren(...now.older.length && !now.step ? [actions(...now.older.map(o => button('Go back to ' + o.version, () => goBack(o), { kind: 'quiet' })))] : []);
+    older.show(now);
   });
   page.everyMinute(drawChecked);
-  return anchor('version', drawer('Updates', null, version, checked, problem, note, actions(check), news, older, el('h3', { text: 'Earlier updates' }), history(page)));
+  return anchor('version', drawer('Updates', null, version, checked, problem, note, actions(check), news, older.node, el('h3', { text: 'Last update' }), lastUpdate(page)));
+}
+
+function rollBack() {
+  let versions = [];
+  const pick = el('select', { 'aria-label': 'Version to roll back to' });
+  const node = el('div', {}, el('h3', { text: 'Roll back' }), actions(pick, button('Roll back', () => goBack(versions.find(v => v.version === pick.value)))));
+  return {
+    node,
+    show({ older, step }) {
+      node.hidden = !older.length || Boolean(step);
+      if (older.map(o => o.version).join() !== versions.map(o => o.version).join()) pick.replaceChildren(...older.map(o => el('option', { value: o.version, text: 'Version ' + o.version })));
+      versions = older;
+    }
+  };
 }
 
 async function goBack({ version, putsBackCopy }) {
   const text = putsBackCopy
-    ? 'This also puts back the copy of your data from before the update. Anything counted since then is lost. ' + pause
-    : 'Your data and settings stay. ' + pause;
-  if (await confirm({ title: 'Go back to ' + version + '?', text, button: 'Go back', danger: Boolean(putsBackCopy) })) await post('updates/rollback', { version });
+    ? 'Your data goes back to how it was before the update. ' + pause
+    : 'Your data and settings are kept. ' + pause;
+  if (await confirm({ title: 'Roll back to ' + version + '?', text, button: 'Roll back', danger: Boolean(putsBackCopy) })) await post('updates/rollback', { version });
 }
 
-const results = { updated: 'Updated', failed: 'Didn’t work, went back', wentBack: 'Went back', refused: 'Not installed' };
+const results = { updated: 'Updated', failed: 'Failed', wentBack: 'Rolled back', refused: 'Not installed' };
 
-function history(page) {
-  const rows = table({
-    label: 'Earlier updates', keyOf: r => r.utc, none: 'No updates yet.',
-    columns: [
-      { name: 'When', cell: r => dateTime(r.utc) },
-      { name: 'Version', cell: r => r.from + ' to ' + r.to },
-      { name: 'Result', cell: r => results[r.result] }
-    ]
-  });
-  page.watch(updates, ({ history }) => rows.show(history));
-  return rows.node;
+function lastUpdate(page) {
+  const line = el('p');
+  page.watch(updates, ({ history: [last] }) => setText(line, last ? results[last.result] + ', ' + last.from + ' to ' + last.to + ', ' + dateTime(last.utc) : 'No updates yet.'));
+  return line;
 }
 
 function copyName(name) {
   if (name.startsWith('manual-')) return 'Made by you';
   if (name.startsWith('before-purge-')) return 'Before clearing old data';
-  if (name.startsWith('replaced-')) return 'Replaced by another copy';
+  if (name.startsWith('replaced-')) return 'Before a restore';
   const before = /^before-(\d+\.\d+\.\d+)-/.exec(name);
   return before ? 'Before version ' + before[1] : name;
 }
 
 export function backupPart(page, first) {
-  const about = el('p', { class: 'help' }), wait = el('p', { class: 'dim', text: 'You’re live. Copies can be put back after the stream.' });
+  const about = el('p', { class: 'help' }), wait = el('p', { class: 'dim', text: 'You can restore a backup after your stream.' });
   const rows = table({
-    label: 'Copies', keyOf: c => c.name, none: 'No copies yet.',
+    label: 'Backups', keyOf: c => c.name, none: 'No backups yet.',
     columns: [
-      { name: 'Copy', cell: c => copyName(c.name) },
+      { name: 'Backup', cell: c => copyName(c.name) },
       { name: 'Made', cell: c => dateTime(c.utc) },
       { name: 'Size', number: true, cell: c => size(c.sizeBytes) },
-      { name: '', cell: c => el('span', { class: 'row-buttons' }, button('Restore', () => restore(c), { label: 'Restore the copy from ' + dateTime(c.utc) }), button('', () => remove(c), { kind: 'plain', name: 'close', label: 'Delete the copy from ' + dateTime(c.utc) })) }
+      { name: '', cell: c => el('span', { class: 'row-buttons' }, button('Restore', () => restore(c), { label: 'Restore the backup from ' + dateTime(c.utc) }), button('', () => remove(c), { kind: 'plain', name: 'close', label: 'Delete the backup from ' + dateTime(c.utc) })) }
     ]
   });
 
   async function restore({ name, utc }) {
-    const yes = await confirm({ title: 'Put this copy back?', text: 'Everything goes back to ' + dateTime(utc) + '. What you have now is kept as another copy, and the bot restarts.', type: 'RESTORE', button: 'Restore', danger: true });
+    const yes = await confirm({ title: 'Restore this backup?', text: 'Everything goes back to ' + dateTime(utc) + '. Your current data is backed up first, then the bot restarts.', type: 'RESTORE', button: 'Restore', danger: true });
     if (yes) show(await post('backups/restore', { name, confirm: 'RESTORE' }));
   }
   async function remove({ name, utc }) {
-    if (await confirm({ title: 'Delete this copy?', text: 'The copy from ' + dateTime(utc) + ' is gone for good.', button: 'Delete', danger: true })) show(await post('backups/delete', { names: [name] }));
+    if (await confirm({ title: 'Delete this backup?', text: 'The backup from ' + dateTime(utc) + ' can’t be recovered.', button: 'Delete', danger: true })) show(await post('backups/delete', { names: [name] }));
   }
   function show({ sizeBytes, copies }) {
-    setText(about, 'Your data, options and wording. The database is ' + size(sizeBytes) + '.');
+    setText(about, 'Database size: ' + size(sizeBytes));
     rows.show(copies);
   }
   show(first);
@@ -118,17 +125,17 @@ export function backupPart(page, first) {
 }
 
 const kinds = {
-  detail: ['Old stream detail', 'Removes the minute-by-minute viewer counts and who came to each stream. Lifetime totals and stream summaries stay. Recaps for that time lose their detail.'],
-  inactive: ['People who haven’t been back', 'Removes everything counted about them. People with a mod record stay unless you include them.'],
-  modRecords: ['Mod records', 'Removes old entries, or everything in one person’s record.'],
-  person: ['One person', 'Removes everything about them. Stream totals stay.'],
-  everything: ['Start over', 'Removes all viewers, streams and mod records. Options, wording, word lists, Editors and your commands stay.']
+  detail: ['Old stream details', 'Deletes viewer counts by minute and attendance. Totals and summaries are kept.'],
+  inactive: ['Inactive viewers', 'Deletes viewers who haven’t been back. People with mod history are kept unless you include them.'],
+  modRecords: ['Mod history', 'Deletes old entries, or all entries for one person.'],
+  person: ['One viewer', 'Deletes all of their data. Stream totals are kept.'],
+  everything: ['Everything', 'Deletes all viewers, streams and mod history. Your settings, messages, commands and banned phrases are kept.']
 };
 
 export function purgePart(page, showCopies) {
   const choice = { what: 'detail', months: 12, onlyOnce: false, modRecords: false, viewer: '' };
   let asked = 0;
-  const result = el('div', { role: 'status' }), help = el('p', { class: 'help' }), wait = el('p', { class: 'dim', text: 'You’re live. Old data can be cleared after the stream.' });
+  const result = el('div', { role: 'status' }), help = el('p', { class: 'help' }), wait = el('p', { class: 'dim', text: 'You can clear data after your stream.' });
   const part = (label, key, control, more) => {
     const made = field({ label, control, help: more, save: async value => { choice[key] = value; made.show(value); settle(); } });
     made.node.querySelector('.saved').remove();
@@ -137,9 +144,9 @@ export function purgePart(page, showCopies) {
   };
   const what = part('What to clear', 'what', selectControl(Object.entries(kinds).map(([id, [name]]) => [id, name])));
   const months = part('Older than', 'months', numberControl({ min: 1, max: 240, unit: 'months' }));
-  const viewer = part('Twitch name', 'viewer', textControl({ max: 60 }), 'For mod records you can leave this empty to clear by age.');
-  const onlyOnce = part('Only people who came once', 'onlyOnce', switchControl());
-  const modRecords = part('Their mod records too', 'modRecords', switchControl());
+  const viewer = part('Twitch name', 'viewer', textControl({ max: 60 }), 'Leave empty to clear by age.');
+  const onlyOnce = part('Only viewers who came once', 'onlyOnce', switchControl());
+  const modRecords = part('Include mod history', 'modRecords', switchControl());
 
   function settle() {
     asked++;
@@ -157,42 +164,42 @@ export function purgePart(page, showCopies) {
 
   async function preview() {
     const mine = ++asked, picked = sent();
-    const { people, rows, sizeBytes } = await post('purge/preview', picked);
+    const { people, rows } = await post('purge/preview', picked);
     if (mine !== asked) return;
-    result.replaceChildren(el('p', { text: rows ? `This removes ${plural(rows, 'entry', 'entries')} about ${plural(people, 'person', 'people')}. The database is ${size(sizeBytes)} now.` : 'There is nothing to clear.' }));
-    if (rows) result.append(actions(button('Clear it', () => clear(picked, people, rows), { kind: 'danger' })));
+    result.replaceChildren(el('p', { text: rows ? `${plural(rows, 'entry', 'entries')} from ${plural(people, 'person', 'people')} will be deleted.` : 'Nothing to clear.' }));
+    if (rows) result.append(actions(button('Clear', () => clear(picked, people, rows), { kind: 'danger' })));
   }
 
   async function clear(picked, people, rows) {
-    const text = `${kinds[picked.what][0]}: ${plural(rows, 'entry', 'entries')} about ${plural(people, 'person', 'people')}. The bot makes a copy first.`;
+    const text = `${kinds[picked.what][0]}: ${plural(rows, 'entry', 'entries')} from ${plural(people, 'person', 'people')}. A backup is made first.`;
     if (!await confirm({ title: 'Clear this data?', text, type: 'PURGE', button: 'Clear', danger: true })) return;
     const done = await post('purge', { ...picked, confirm: 'PURGE' });
     showCopies({ sizeBytes: done.sizeBytes, copies: done.copiesWithOldData });
-    result.replaceChildren(el('p', { text: `Cleared ${plural(done.rows, 'entry', 'entries')} about ${plural(done.people, 'person', 'people')}. The database went from ${size(done.bytesBefore)} to ${size(done.sizeBytes)}.` }), oldCopies(done.copiesWithOldData));
+    result.replaceChildren(el('p', { text: `Cleared ${plural(done.rows, 'entry', 'entries')} from ${plural(done.people, 'person', 'people')}.` }), oldCopies(done.copiesWithOldData));
   }
 
   function oldCopies(copies) {
-    const node = el('div', {}, el('p', { text: (copies.length === 1 ? 'One copy still holds' : count(copies.length) + ' copies still hold') + ' what you just cleared, including the one made a moment ago.' }));
-    node.append(actions(button('Delete those copies', async () => {
-      if (!await confirm({ title: 'Delete ' + plural(copies.length, 'copy', 'copies') + '?', text: 'After this there is no way to bring the cleared data back.', button: 'Delete', danger: true })) return;
+    const node = el('div', {}, el('p', { text: plural(copies.length, 'backup') + ' still ' + (copies.length === 1 ? 'has' : 'have') + ' this data.' }));
+    node.append(actions(button('Delete backups', async () => {
+      if (!await confirm({ title: 'Delete ' + plural(copies.length, 'backup') + '?', text: 'The cleared data can’t be recovered after this.', button: 'Delete', danger: true })) return;
       showCopies(await post('backups/delete', { names: copies.map(c => c.name) }));
-      node.replaceChildren(el('p', { text: 'Those copies are deleted.' }));
-    }), button('Keep them', () => node.remove(), { kind: 'quiet' })));
+      node.replaceChildren(el('p', { text: 'Backups deleted.' }));
+    }), button('Keep', () => node.remove(), { kind: 'quiet' })));
     return node;
   }
 
   settle();
-  const form = el('div', {}, what, help, months, viewer, onlyOnce, modRecords, actions(button('See what this removes', preview)));
+  const form = el('div', {}, what, help, months, viewer, onlyOnce, modRecords, actions(button('Preview', preview)));
   page.watch(live, ({ isLive }) => {
     wait.hidden = !isLive;
     form.hidden = isLive;
     if (isLive) settle();
   });
-  return anchor('purge', drawer('Clear old data', 'Nothing is ever cleared by itself.', wait, form, result));
+  return anchor('purge', drawer('Clear old data', null, wait, form, result));
 }
 
 export function helpPart() {
   const report = reportButton('Copy the report');
-  return anchor('help', drawer('Something’s wrong', 'Get a report to send for help. It has version numbers and the last lines of the log, with names taken out.',
-    actions(report.button, button('Open the logs folder', () => post('logs/open'), { kind: 'quiet' })), report.below));
+  return anchor('help', drawer('Something’s wrong', 'Copy a report to send for help. Usernames are removed.',
+    actions(report.button, button('Open logs folder', () => post('logs/open'), { kind: 'quiet' })), report.below));
 }

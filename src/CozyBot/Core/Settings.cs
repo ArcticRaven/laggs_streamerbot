@@ -59,12 +59,12 @@ namespace CozyBot
             {
                 changes = usable;
                 ApplyAll(usable, true);
-                LoadProblem = "Some values in settings.json don’t fit this version, so those options use their defaults. Everything else is as you left it.";
+                LoadProblem = "Some settings couldn’t be loaded and were reset.";
             }
             else if (LoadProblem != null)
             {
                 File.Copy(File.Exists(file) ? file : good, Path.Combine(Path.GetDirectoryName(file), "settings-damaged.json"), true);
-                LoadProblem = "settings.json couldn’t be read, so the default settings are in use. The old file is kept as settings-damaged.json.";
+                LoadProblem = "Your settings couldn’t be loaded and were reset. The old file was saved as settings-damaged.json.";
             }
         }
 

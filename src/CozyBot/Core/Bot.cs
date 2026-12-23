@@ -176,7 +176,7 @@ namespace CozyBot
             Interlocked.Exchange(ref failedSinceAsked, 1);
             Log.Error("Something failed", e);
             if (++errorsThisMinute == ErrorsPerMinute)
-                SetNotice("errors", "The bot is running into a lot of errors. Copy a report from Updates and send it to whoever looks after the bot.");
+                SetNotice("errors", "The bot is having problems. Open Settings, Something’s wrong, and copy a report to send for help.");
         }
 
         // A banner at the top of the panel. Null text removes it.

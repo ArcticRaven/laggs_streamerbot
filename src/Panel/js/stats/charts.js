@@ -51,7 +51,7 @@ export function viewerChart({ viewers, markers, dips, peakMinute }) {
     const value = viewers[at] ?? null;
     const near = Math.max(1, Math.round(last * 5 / (chart.clientWidth || 300)));
     const happened = markers.filter(m => Math.abs(m.minute - at) <= near).map(m => m.text);
-    const text = (value === null ? 'nothing recorded' : show('count', value) + (value === 1 ? ' viewer' : ' viewers')) + (happened.length ? '. ' + happened.join('. ') : '');
+    const text = (value === null ? 'no data' : show('count', value) + (value === 1 ? ' viewer' : ' viewers')) + (happened.length ? '. ' + happened.join('. ') : '');
     cross.setAttribute('x1', x(at));
     cross.setAttribute('x2', x(at));
     dot.setAttribute('cx', x(at));
@@ -72,7 +72,7 @@ export function viewerChart({ viewers, markers, dips, peakMinute }) {
     point(to);
   });
   point(at);
-  return el('div', {}, readout, chart, el('p', { class: 'help', text: 'Point at the line to see any minute. Dots underneath are things that happened.' + (dips.length ? ' Shaded parts are dips.' : '') }));
+  return el('div', {}, readout, chart, el('p', { class: 'help', text: 'Hover to see each minute. Dots mark events.' + (dips.length ? ' Shaded areas are drops in viewers.' : '') }));
 }
 
 // rows: [{ name, note, unit, spread, more }]. All rows share one scale, and every value is also written out.
@@ -90,7 +90,7 @@ export function ranges(rows, unit) {
         svg('circle', { class: 'point', cx: at(spread.typical), cy: 9, r: 5 })),
       el('p', { class: 'help' }, figures(`Usually ${show(unit, spread.usualFrom)} to ${show(unit, spread.usualTo)}. Lowest ${show(unit, spread.lowest)}, highest ${show(unit, spread.highest)}.`)),
       more)),
-    el('p', { class: 'help', text: 'The dot is the typical value, the bar is the usual range and the thin line runs from lowest to highest.' }));
+    el('p', { class: 'help', text: 'Dot: typical. Bar: usual range. Line: lowest to highest.' }));
 }
 
 export function goalBar(share, reached) {
@@ -114,7 +114,7 @@ export function weekGrid({ hourName, nameOf, add, open }) {
   const y = minute => dayTop + minute / 60 * hourHeight, height = y(dayMinutes) + 2;
   const blocks = svg('g'), hover = svg('rect', { class: 'hover', width: percent(1 / 7), height: hourHeight });
   hover.style.display = 'none';
-  const grid = svg('svg', { class: 'chart week', height, role: 'img', 'aria-label': 'Your week. The same streams are in the list under it.' },
+  const grid = svg('svg', { class: 'chart week', height, role: 'img', 'aria-label': 'Your week' },
     ...days.map((day, i) => svg('text', { x: percent((i + .5) / 7), y: 11, 'text-anchor': 'middle' }, day[0].toUpperCase() + day.slice(1, 3))),
     ...[0, 6, 12, 18, 24].flatMap(hour => [
       svg('line', { class: 'grid', x1: 0, x2: '100%', y1: y(hour * 60), y2: y(hour * 60) }),

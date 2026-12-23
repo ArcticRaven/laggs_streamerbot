@@ -71,14 +71,14 @@ namespace CozyBot
 
         object State() => reminders.OrderBy(r => r.Name, StringComparer.CurrentCultureIgnoreCase);
 
-        TimedReminder ById(int id) => reminders.Find(r => r.Id == id) ?? throw new InvalidValueException("That reminder is gone.");
+        TimedReminder ById(int id) => reminders.Find(r => r.Id == id) ?? throw new InvalidValueException("That reminder was deleted.");
 
         object SaveFromPanel(TimedReminder fresh)
         {
             fresh.Name = (fresh.Name ?? "").Trim();
             fresh.Variants = (fresh.Variants ?? new List<string>()).Select(v => v.Trim()).Where(v => v.Length > 0).ToList();
             fresh.Types ??= new List<string>();
-            if (fresh.Name.Length == 0) throw new InvalidValueException("Give the reminder a name.");
+            if (fresh.Name.Length == 0) throw new InvalidValueException("Add a name.");
             if (fresh.Variants.Any(Wording.StartsCommand)) throw new InvalidValueException("A message can’t start with / or a dot.");
             if (fresh.Variants.Any(v => v.Length > MaxLength)) throw new InvalidValueException($"Keep each text under {MaxLength} characters.");
             if (fresh.EveryMinutes < 5 || fresh.EveryMinutes > 240) throw new InvalidValueException("Use a number from 5 to 240 minutes.");

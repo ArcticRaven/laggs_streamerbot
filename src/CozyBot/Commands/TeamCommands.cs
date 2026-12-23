@@ -11,8 +11,8 @@ namespace CozyBot
 
         public override void Start()
         {
-            Bot.Router.Add("mod", "Laggieo", "Adds or removes a Twitch mod.", Roles.Streamer, 0, 0, Mod).RoleLocked = true;
-            Bot.Router.Add("editor", "Laggieo", "Adds, removes or lists Editors.", Roles.Streamer, 0, 0, Editor).RoleLocked = true;
+            Bot.Router.Add("mod", "Laggieo", "Adds or removes a mod.", Roles.Streamer, 0, 0, Mod).RoleLocked = true;
+            Bot.Router.Add("editor", "Laggieo", "Adds, removes or lists editors.", Roles.Streamer, 0, 0, Editor).RoleLocked = true;
         }
 
         static bool ReadChange(Call call, out bool add, out string name)

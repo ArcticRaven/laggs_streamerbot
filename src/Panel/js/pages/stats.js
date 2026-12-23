@@ -16,10 +16,10 @@ const more = [
   ['goals', 'Goals', [goals]], ['community', 'Community', [community]]
 ];
 const words = () => [
-  ['Typical', 'The middle value when streams are sorted. One unusual stream barely moves it.'],
-  ['Usual range', 'The middle half of your streams.'],
+  ['Typical', 'The middle value across your streams.'],
+  ['Usual range', 'Where half of your streams land.'],
   ['Known viewer', 'Someone logged in who was in the chat list for ' + plural(settings.value('general.attendMinutes'), 'minute') + ', or who chatted.'],
-  ['Comparable streams', 'Complete streams of 30 minutes or more that you haven’t left out.']
+  ['Comparable streams', 'Streams of 30 minutes or more, except ones you excluded.']
 ];
 
 export default async function (page) {
@@ -56,12 +56,12 @@ export default async function (page) {
   for (const path of ['stats.days', 'stats.raidAdjusted']) page.keep(settings.follow(path, stats.load));
 
   const drawers = more.map(([id, title, makes]) => anchor(id, lazyDrawer(title, () => makes.map(show))));
-  const saving = drawer('Save everything', 'Spreadsheet files with your streams, the viewer count of every minute, and what happened. Each view has its own button too.',
+  const saving = drawer('Save everything', 'Download all of your stats as spreadsheets.',
     exportButton('everything', undefined, 'Save everything'), exportButton('streams', undefined, 'Save only the list of streams'));
   saving.dataset.target = 'export';
   const counting = drawer('What to count', null, option(page, 'stats.days'), option(page, 'stats.raidAdjusted'),
     el('h3', { text: 'What the words mean' }), el('dl', { class: 'words' }, words().map(([word, text]) => el('div', {}, el('dt', { text: word }), el('dd', { class: 'dim', text })))),
-    el('p', {}, 'Earnings and where viewers came from are in ', el('a', { href: 'https://dashboard.twitch.tv/analytics', target: '_blank', rel: 'noopener', text: 'Twitch’s own analytics' }), '.'));
+    el('p', {}, 'For earnings and traffic sources, see ', el('a', { href: 'https://dashboard.twitch.tv/analytics', target: '_blank', rel: 'noopener', text: 'Twitch’s own analytics' }), '.'));
   counting.dataset.target = 'count';
 
   page.body.append(problem, show(report), group(null, drawers, saving, counting));

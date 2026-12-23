@@ -1,6 +1,6 @@
 # Setting up your bot
 
-The bot lives inside a program called Streamer.bot. You control it from a panel inside OBS. None of these steps starts a stream.
+The bot lives inside a program called Streamer.bot. You control it from a panel inside OBS. These steps won’t start a stream.
 
 ## 1. Put the folder in place
 
@@ -30,17 +30,17 @@ Windows may warn you the first time because it doesn't know the program. Choose 
 
 ## 5. Follow First steps
 
-In the panel, open **Menu**, pick **Settings** and open **First steps**. It checks what it can by itself and lists the rest: the alert overlay, your Editors, your links, the word lists and your mic.
+In the panel, open **Menu**, pick **Settings** and open **First steps**. It walks you through the alert overlay, your editors, your links and your mic. The banned phrases are already set up.
 
 ## 6. Turn off your old bots
 
-Do this once you've tried a few commands and you're happy. Until then two bots may answer the same command.
+Do this once everything works, so commands don’t get answered twice.
 
 ## If something goes wrong
 
 - **The bot is quiet:** look at the lights at the top of Home. A red one says what to do.
 - **It's stuck:** use **Restart the bot** on your desktop. Your stream and OBS keep running.
 - **You changed something by accident:** press **Undo** at the top of the panel.
-- **An update broke something:** open **Settings**, then **Updates**, and go back to the version before.
+- **An update broke something:** open **Settings**, then **Updates**, and use **Roll back**.
 
-Never share the folders `data` and `Streamer.bot\data`. They hold your sign-ins and what the bot knows about your viewers.
+Never share the folders `data` and `Streamer.bot\data`. They contain your sign-ins and viewer data.

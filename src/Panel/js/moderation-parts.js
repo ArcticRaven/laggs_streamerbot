@@ -4,10 +4,11 @@ import { el } from './dom.js';
 import { count, plural } from './format.js';
 import { button, confirm, empty, keyed, numberControl, roleControl } from './parts.js';
 
-export const matchNames = { word: 'Whole word', part: 'Part of a word', exact: 'Exact message', wildcard: 'Wildcard', pattern: 'Pattern' };
-export const matchChoices = Object.entries(matchNames);
-export const stateChoices = [['off', 'Off'], ['watch', 'Watch'], ['delete', 'Delete']];
-export const scopeChoices = [['always', 'Always'], ['live', 'Only while live'], ['firstTimers', 'Only first-time chatters']];
+export const matchNames = { word: 'Word or phrase', part: 'Part of a word', exact: 'Whole message', wildcard: 'Wildcard', pattern: 'Regex' };
+// The bot turns a word or phrase into a regex itself.
+export const matchChoices = ['word', 'exact', 'pattern'].map(m => [m, matchNames[m]]);
+export const stateChoices = [['off', 'Off'], ['watch', 'Log only'], ['delete', 'Delete']];
+export const scopeChoices = [['always', 'Always'], ['live', 'While live'], ['firstTimers', 'First-time chatters']];
 export const listAddress = id => '#moderation/list-' + id;
 
 const order = ['sub', 'vip', 'regular', 'mod', 'editor'];
@@ -63,7 +64,7 @@ export async function addTerms(data) {
   const { broad } = reply;
   let left = broad;
   if (broad.length && await confirm({
-    title: broad.length === 1 ? 'Add this broad term?' : 'Add ' + broad.length + ' broad terms?', button: 'Add anyway',
+    title: broad.length === 1 ? 'Ban a common word?' : 'Ban ' + broad.length + ' common words?', button: 'Add anyway',
     more: el('ul', { class: 'reasons' }, broad.slice(0, 50).map(b => el('li', {}, el('strong', { text: b.text }), ' ' + b.reason)),
       broad.length > 50 && el('li', { text: 'and ' + count(broad.length - 50) + ' more' }))
   })) {
@@ -75,7 +76,7 @@ export async function addTerms(data) {
     added && 'Added ' + count(added) + '.',
     duplicates.length && 'Already there: ' + some(duplicates) + '.',
     left.length && 'Left out: ' + some(left.map(b => b.text)) + '.',
-    ...reply.refused.slice(0, 8).map(r => 'Not added: ' + (r.text || 'an empty one') + '. ' + r.reason),
+    ...reply.refused.slice(0, 8).map(r => 'Not added: ' + (r.text || 'empty') + '. ' + r.reason),
     reply.refused.length > 8 && plural(reply.refused.length - 8, 'more was', 'more were') + ' not added.'
   ].filter(Boolean).join(' ');
   return { list: reply.list, said };
@@ -83,10 +84,10 @@ export async function addTerms(data) {
 
 // Phrases that are never caught, for one list or for every list (id 0). took(details) gets the list after a change.
 export function phraseList(id, took) {
-  const list = el('ul', { class: 'names' }), nothing = empty('No allowed phrases yet.');
+  const list = el('ul', { class: 'names' }), nothing = empty('None yet.');
   const said = el('p', { class: 'dim', role: 'status' });
   const box = el('input', { type: 'text', placeholder: 'A word or phrase', 'aria-label': 'New allowed phrase', maxLength: 500, autocomplete: 'off', spellcheck: false });
-  const add = button('Allow it', async () => {
+  const add = button('Allow', async () => {
     if (!box.value.trim()) return;
     const result = await addTerms({ id, text: box.value, allow: true, single: true });
     said.textContent = result.said;

@@ -6,71 +6,72 @@ These are the commands the bot ships with. Switch any of them off, rename them o
 
 | Command | What it does |
 | --- | --- |
-| `!clip` | Makes a 30 second clip and posts its link. |
-| `!commands`, `!help` | Lists the commands this person can use. |
-| `!cowork` | Explains the timer, her list and !join. |
+| `!clip` | Makes a 30 second clip. |
+| `!commands`, `!help` | Lists the commands you can use. |
+| `!cowork` | Explains how coworking works. |
 | `!followage` | Shows how long someone has followed. |
-| `!forgetme` | Deletes someone’s own history after they confirm. |
-| `!join` | Pings you when a break or focus time starts. |
-| `!leave` | Stops the focus timer pings. |
-| `!lurk` | A friendly line for someone who stays quietly. |
-| `!rememberme` | Starts counting again for someone who used !forgetme. |
+| `!forgetme` | Lets a viewer delete their stats. |
+| `!join` | Tags you at each break. |
+| `!leave` | Stops tagging you. |
+| `!lurk` | Lets chat know you’re lurking. |
+| `!rememberme` | Turns tracking back on after !forgetme. |
 | `!rules` | Shows the chat rules. |
-| `!stats`, `!mystats` | Shows someone’s lifetime numbers. |
-| `!tasks` | Shows her open tasks and how many are done. |
-| `!timer` | Shows the phase, time left and round. |
-| `!unlurk` | A friendly line for someone who is back. |
-| `!uptime` | Says how long the stream has been on. |
+| `!stats`, `!mystats` | Shows someone’s stats. |
+| `!tasks` | Shows the task list. |
+| `!timer` | Shows the time left. |
+| `!unlurk` | Lets chat know you’re back. |
+| `!uptime` | Shows how long the stream has been live. |
 | `!watchtime` | Shows how long someone has been in chat. |
 
 ## Mods and Editors
 
 | Command | What it does |
 | --- | --- |
-| `!addcom` | Makes a new text command. |
-| `!delcom` | Deletes a text command. |
-| `!editcom` | Changes the first text of a text command. |
-| `!focus` | Starts the focus timer. Work minutes, break minutes and rounds are optional. |
-| `!marker` | Adds a stream marker, with a note if you like. |
+| `!addcom` | Adds a custom command. |
+| `!delcom` | Deletes a custom command. |
+| `!editcom` | Edits a custom command. |
+| `!focus` | Starts the focus timer. |
+| `!marker` | Adds a stream marker. |
 | `!pause` | Pauses the focus timer. |
 | `!poll` | Starts a Twitch poll. |
-| `!psst` | Shows a silent note on her screen. |
-| `!remind` | Posts a text in chat after some minutes. |
-| `!resume` | Continues a paused focus timer. |
+| `!psst` | Sends a note to her screen. |
+| `!remind` | Sets a one-time reminder. |
+| `!resume` | Resumes the focus timer. |
 | `!so`, `!shoutout` | Shouts out another streamer. |
-| `!sos` | Shows an urgent pop-up with a sound. |
+| `!sos` | Sends an urgent alert with a sound. |
 | `!stopfocus` | Ends the focus timer. |
 
 ## Mods only
 
 | Command | What it does |
 | --- | --- |
-| `!mutebot` | Keeps the bot quiet until the next stream, or for some minutes. |
-| `!note` | Saves a private note about someone. Whisper it to the bot. |
-| `!notes` | Whispers back someone’s notes and totals. |
+| `!mutebot` | Mutes the bot until the next stream, or for a number of minutes. |
+| `!note` | Saves a note about someone. Whisper it to the bot. |
+| `!notes` | Whispers you someone’s mod history. |
 | `!permit` | Lets someone post one link. |
-| `!unmutebot` | Lets the bot talk again. |
+| `!phrase` | Bans or allows a phrase. Use !phrase ban "text" or !phrase allow "text". |
+| `!unmutebot` | Unmutes the bot. |
 
 ## Editors only
 
 | Command | What it does |
 | --- | --- |
-| `!category`, `!game` | Shows the category. Editors can type a new one after it. |
-| `!mode` | Applies a saved stream setup. |
-| `!tags` | Shows the tags. Editors can type new ones after it. |
-| `!title` | Shows the stream title. Editors can type a new one after it. |
-| `!undo` | Puts the stream info back to how it was. |
+| `!category`, `!game` | Shows or changes the category. |
+| `!mode` | Switches to a saved stream setup. |
+| `!tags` | Shows or changes the tags. |
+| `!title` | Shows or changes the title. |
+| `!undo` | Undoes the last title, category or tag change. |
 
 ## Only you
 
 | Command | What it does |
 | --- | --- |
 | `!cleardone` | Hides finished tasks. |
-| `!cleartasks` | Empties your list. |
-| `!done` | Ticks off a task by its number. |
-| `!edit` | Rewrites a task: its number, then the new text. |
-| `!editor` | Adds, removes or lists Editors. |
-| `!endstream` | Ends the stream in an emergency. Only for people you allow by name. |
-| `!mod` | Adds or removes a Twitch mod. |
-| `!remove` | Removes a task without counting it as done. |
-| `!task` | Adds a task to your list. Viewers get a gentle line instead. |
+| `!cleartasks` | Clears the task list. |
+| `!done` | Finishes a task by number. |
+| `!edit` | Changes a task by number. |
+| `!editor` | Adds, removes or lists editors. |
+| `!endstream` | Ends the stream in an emergency. |
+| `!mod` | Adds or removes a mod. |
+| `!remove` | Removes a task by number. |
+| `!task` | Adds a task. |

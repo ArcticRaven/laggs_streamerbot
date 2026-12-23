@@ -8,7 +8,7 @@ Laggieo's stream bot: one C# library that runs inside [Streamer.bot](https://str
 | `src\Loader` | The one C# step inside Streamer.bot. It loads the bot and swaps versions |
 | `src\Helper` | Pop-ups, the `!sos` sound and the restart tool |
 | `src\Panel`, `src\Overlay` | The OBS dock and the alert overlay, plain HTML and JavaScript |
-| `src\Defaults` | Wording and word lists the bot ships with |
+| `src\Defaults` | Messages and banned phrases the bot ships with |
 | `src\Tests` | One test per module |
 | `tools` | Build, gift folder and release scripts |
 | `docs` | Setup guide and command sheet |

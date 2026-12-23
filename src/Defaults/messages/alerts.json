@@ -3,43 +3,55 @@
     "group": "Alerts",
     "name": "Follow alert",
     "placeholders": ["user", "login", "followtime", "watchtime", "streams", "messages", "focus", "since"],
-    "variants": ["{user} just followed. Welcome!", "Welcome in, {user}!", "{user} pulled up a chair"]
+    "variants": [
+      "{user} just followed!",
+      "Welcome, {user}!"
+    ]
   },
   "alertSub": {
     "group": "Alerts",
     "name": "Sub alert",
     "placeholders": ["user", "login", "followtime", "watchtime", "streams", "messages", "focus", "since"],
-    "variants": ["{user} just subscribed. Thank you!", "Thank you for the sub, {user}!", "{user} joined the subs"]
+    "variants": [
+      "{user} just subscribed!",
+      "Thank you for the sub, {user}!"
+    ]
   },
   "alertResub": {
     "group": "Alerts",
     "name": "Resub alert",
     "placeholders": ["user", "login", "months", "followtime", "watchtime", "streams", "messages", "focus", "since"],
-    "variants": ["{user} has been here {months} months!", "{months} months with {user}", "Thank you for {months} months, {user}!"]
+    "variants": [
+      "{user} has been subbed for {months} months!",
+      "Thank you for {months} months, {user}!"
+    ]
   },
   "alertGift": {
     "group": "Alerts",
     "name": "Gift sub alert",
     "placeholders": ["user", "login", "recipient", "followtime", "watchtime", "streams", "messages", "focus", "since"],
-    "variants": ["{user} gifted a sub to {recipient}", "A gift from {user} to {recipient}", "{recipient}, {user} got you a sub!"]
+    "variants": ["{user} gifted a sub to {recipient}!"]
   },
   "alertGiftBomb": {
     "group": "Alerts",
     "name": "Gift bomb alert",
     "placeholders": ["user", "login", "count", "followtime", "watchtime", "streams", "messages", "focus", "since"],
-    "variants": ["{user} just gifted {count} subs!", "{count} gift subs from {user}", "{user} is sharing the love with {count} subs"]
+    "variants": ["{user} just gifted {count} subs!"]
   },
   "alertBits": {
     "group": "Alerts",
     "name": "Bits alert",
     "placeholders": ["user", "login", "bits", "followtime", "watchtime", "streams", "messages", "focus", "since"],
-    "variants": ["Thank you for the {bits} bits, {user}!", "{user} cheered {bits} bits", "{bits} bits from {user}"]
+    "variants": [
+      "{user} cheered {bits} bits!",
+      "Thank you for the {bits} bits, {user}!"
+    ]
   },
   "alertRaid": {
     "group": "Alerts",
     "name": "Raid alert",
     "placeholders": ["user", "login", "viewers", "followtime", "watchtime", "streams", "messages", "focus", "since"],
-    "variants": ["{user} is raiding with {viewers}!", "Welcome, raiders! Hello {user} and all {viewers} of you", "A raid of {viewers} from {user}"]
+    "variants": ["{user} is raiding with {viewers}!"]
   },
   "alertRedeem": {
     "group": "Alerts",
@@ -57,7 +69,7 @@
     "group": "Tools and errors",
     "name": "Redeem didn’t reach the stream",
     "placeholders": ["user"],
-    "variants": ["Sorry {user}, that one didn’t get through just now."]
+    "variants": ["Sorry {user}, that redeem didn’t go through."]
   },
   "sceneLong": {
     "group": "Pop-ups",

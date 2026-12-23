@@ -66,7 +66,7 @@ export function searchBox(go) {
       .sort((a, b) => b.name.toLowerCase().includes(typed) - a.name.toLowerCase().includes(typed)).slice(0, most);
     list.replaceChildren(...results.map(r => el('li', { role: 'option', id: newId(), on: { mousedown: e => { e.preventDefault(); pick(r); } } },
       el('span', { text: r.name }), el('span', { class: 'dim', text: r.more }))));
-    if (!results.length) list.append(el('li', { class: 'dim', text: 'Nothing matches' }));
+    if (!results.length) list.append(el('li', { class: 'dim', text: 'No results' }));
     list.hidden = false;
     input.setAttribute('aria-expanded', 'true');
     if (results.length) mark(0);

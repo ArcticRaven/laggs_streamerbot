@@ -4,13 +4,13 @@ import { messageRow } from '../wording.js';
 
 const order = ['Welcomes and thank-yous', 'Stream life', 'Coworking', 'Moderation notes', 'Tools and errors', 'Pop-ups', 'Alerts'];
 const about = {
-  'Welcomes and thank-yous': 'Open one to change what the bot says. Write a few versions and it takes turns.',
+  'Welcomes and thank-yous': 'Add a few versions and the bot will switch between them.',
   'Stream life': 'Title, tags, shoutouts and lurking',
   'Coworking': 'Focus timer and tasks',
-  'Moderation notes': 'When a message is deleted',
-  'Tools and errors': 'Small answers and hiccups',
-  'Pop-ups': 'Only you see these.',
-  'Alerts': 'Shown on stream by the overlay.'
+  'Moderation notes': 'Sent when a message is deleted',
+  'Tools and errors': 'Command replies and errors',
+  'Pop-ups': 'Shown on your screen.',
+  'Alerts': 'Shown on stream.'
 };
 
 // Every message the bot can say, as a drawer for each group.

@@ -25,20 +25,20 @@ namespace CozyBot.Tests
             Assert.Empty(Sent("SetChannelTitle"));
 
             test.Say("Laggieo", "!editor add @Edie", 4);
-            Assert.StartsWith("Edie is now an Editor", test.Said.Last());
+            Assert.StartsWith("Edie is now an editor", test.Said.Last());
             test.On(() => bot.Settings.Set("setups", new Newtonsoft.Json.Linq.JArray(
                 Newtonsoft.Json.Linq.JObject.Parse("{name:'games',title:'Game night',category:'Some Game',tags:['fun'],type:'Games'}"))));
             test.Say("Edie", "!title Socks");
             test.Say("Edie", "!mode GAMES");
-            Assert.Equal("Switched to games. Changed your mind? !undo", test.Said.Last());
+            Assert.Equal("Switched to games. Use !undo to switch back.", test.Said.Last());
             Assert.Equal("Some Game/Games", bot.Live.Category + "/" + bot.Live.Type);
             test.Say("Edie", "!undo");
-            Assert.Equal("Put back: “Socks” in Art.", test.Said.Last());
+            Assert.Equal("Changed back to “Socks” in Art.", test.Said.Last());
             Assert.Equal("cozy/", bot.Live.Tags.Single() + "/" + bot.Live.Type);
             test.Say("Edie", "!undo");
             Assert.Equal("Knitting", bot.Live.Title);
             test.Say("Edie", "!undo");
-            Assert.Equal("There’s nothing to undo.", test.Said.Last());
+            Assert.Equal("Nothing to undo.", test.Said.Last());
 
             test.Streamerbot.Answers["SetChannelTitle"] = _ => false;
             test.Say("Edie", "!title Nope");
@@ -63,7 +63,7 @@ namespace CozyBot.Tests
             test.Say("Mo", "!so @Ben", 3);
             test.Say("Mo", "!so Cleo", 3);
             test.Say("Mo", "!so nobody", 3);
-            Assert.Equal("I don’t know anyone called nobody.", test.Said.Last());
+            Assert.Equal("I couldn’t find nobody.", test.Said.Last());
             Assert.Empty(Sent("TwitchSendShoutoutByLogin"));
             test.GoLive();
             Assert.Equal("ben", (string)Assert.Single(Sent("TwitchSendShoutoutByLogin"))[0]);

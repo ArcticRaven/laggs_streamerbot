@@ -34,8 +34,8 @@ namespace CozyBot
         const int MaxText = 400;
         const int MaxCooldown = 3600;
         const int MaxName = 25;
-        const string Privacy = "I keep counts like visits and watch time, not your chat. Only removed messages and mod notes " +
-            "are saved as text. !forgetme deletes your counts.";
+        const string Privacy = "The bot tracks visits, watch time and message counts. Deleted messages and mod notes are saved. " +
+            "Use !forgetme to delete your stats.";
         static readonly Regex GoodName = new("^[a-z0-9_]{1,25}$", RegexOptions.Compiled);
 
         readonly Dictionary<string, TextCommand> commands = new();
@@ -57,9 +57,9 @@ namespace CozyBot
             Bot.Hooks.CustomTexts = () => commands.Values.SelectMany(c => c.Variants);
 
             Roles team = Roles.Mod | Roles.Editor;
-            Bot.Router.Add("addcom", "Mods and Editors", "Makes a new text command.", team, 0, 0, AddFromChat);
-            Bot.Router.Add("editcom", "Mods and Editors", "Changes the first text of a text command.", team, 0, 0, EditFromChat);
-            Bot.Router.Add("delcom", "Mods and Editors", "Deletes a text command.", team, 0, 0, DeleteFromChat);
+            Bot.Router.Add("addcom", "Mods and Editors", "Adds a custom command.", team, 0, 0, AddFromChat);
+            Bot.Router.Add("editcom", "Mods and Editors", "Edits a custom command.", team, 0, 0, EditFromChat);
+            Bot.Router.Add("delcom", "Mods and Editors", "Deletes a custom command.", team, 0, 0, DeleteFromChat);
 
             Bot.Web.Get("commands/custom", r => State());
             Bot.Web.Post("commands/custom", r => SaveFromPanel(r.Data));
@@ -212,7 +212,7 @@ namespace CozyBot
 
         TextCommand Find(string name) => commands.TryGetValue(name ?? "", out TextCommand command)
             ? command
-            : throw new InvalidValueException("That command is gone. Someone may have deleted it.");
+            : throw new InvalidValueException("That command was deleted.");
 
         void Check(TextCommand fresh, TextCommand old)
         {

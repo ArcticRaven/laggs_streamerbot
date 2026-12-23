@@ -106,10 +106,10 @@ namespace CozyBot
         object Test(string kind)
         {
             AlertStyle style = StyleOf(kind);
-            if (!Bot.Web.OverlayOpen) throw new InvalidValueException("OBS doesn’t have the alert overlay open, so there is nowhere to show this.");
+            if (!Bot.Web.OverlayOpen) throw new InvalidValueException("The alert overlay isn’t open in OBS.");
             string text = Text(kind, Samples);
             if (string.IsNullOrEmpty(text) && style.Image.Length == 0)
-                throw new InvalidValueException("This alert has no text and no picture, so there is nothing to show.");
+                throw new InvalidValueException("Add text or a picture first.");
             Add(kind, style, text);
             return State();
         }
@@ -161,7 +161,7 @@ namespace CozyBot
         {
             foreach (string kind in new[] { "follow", "sub", "resub", "gift", "giftBomb", "bits", "raid", "redeem" })
                 if (string.Equals(StyleOf(kind).Image, name, StringComparison.OrdinalIgnoreCase))
-                    throw new InvalidValueException("An alert is using that picture. Pick another one there first.");
+                    throw new InvalidValueException("That picture is used by an alert. Change the alert first.");
             return Bot.Loop.Later(() =>
             {
                 images.Delete(name);

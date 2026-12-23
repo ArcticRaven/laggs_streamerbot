@@ -22,7 +22,7 @@ namespace CozyBot
             });
         }
 
-        static InvalidValueException NotConnected() => new("Connect Twitch in Streamer.bot to list your rewards.");
+        static InvalidValueException NotConnected() => new("Connect Twitch in Streamer.bot to see your rewards.");
 
         void OnRedeem(Event e)
         {

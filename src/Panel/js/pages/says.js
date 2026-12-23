@@ -19,7 +19,7 @@ export default async function (page) {
     part('Ads', 'about-ads', 'ads.before', 'ads.beforeMinutes', 'ads.start', 'ads.after'));
 
   // While she is looking for something, only the commands and messages that match stay.
-  const none = el('p', { class: 'dim', text: 'Nothing matches.', hidden: true });
+  const none = el('p', { class: 'dim', text: 'No results.', hidden: true });
   const box = filterBox('Find a command or message', () => [...commands.rows(), ...messages.rows]);
   box.addEventListener('input', () => {
     when.hidden = box.value.trim() !== '';

@@ -44,7 +44,7 @@ namespace CozyBot
         }
 
         Viewer Known(string key) =>
-            (key == null ? null : Bot.Viewers.Find(key)) ?? throw new InvalidValueException("That person isn't in the list any more.");
+            (key == null ? null : Bot.Viewers.Find(key)) ?? throw new InvalidValueException("That person is no longer on the list.");
 
         object Search(Request request)
         {
@@ -241,7 +241,7 @@ namespace CozyBot
             return FindThen((string)request.Data["name"], person =>
             {
                 bool done = on ? Bot.Cph.TwitchAddModerator(person.Login) : Bot.Cph.TwitchRemoveModerator(person.Login);
-                if (!done) throw new InvalidValueException("Twitch didn't accept that. They may be a VIP, banned, or already set that way.");
+                if (!done) throw new InvalidValueException("Twitch couldn’t change that. They may be a VIP or banned.");
                 return Mods();
             });
         }

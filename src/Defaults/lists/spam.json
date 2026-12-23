@@ -1,22 +1,110 @@
 {
   "key": "spam",
-  "version": 1,
-  "order": 3,
+  "version": 2,
+  "order": 4,
   "name": "Spam bots",
   "strictness": "smart",
-  "exempt": ["mod", "editor"],
+  "exempt": [
+    "mod",
+    "editor"
+  ],
   "scope": "firstTimers",
   "note": false,
   "hidden": false,
-  "terms": [
-    "buy followers", "buy viewers", "buy views", "buy subs", "buy primes", "cheap viewers", "cheap followers", "cheap views",
-    "best viewers on", "best viewers and", "real viewers and", "viewers and followers", "followers and viewers", "followers, viewers",
-    "viewers, followers", "viewers followers", "followers primes", "followers, primes", "viewbot", "viewbots", "viewbotting",
-    "become famous", "wanna become famous", "want to become famous", "wanna be famous", "want to be famous", "get famous on twitch",
-    "free followers", "free viewers", "get more followers", "get more viewers", "increase your viewers", "increase your followers",
-    "boost your channel", "boost your stream", "promote your channel", "promote your stream", "promotion of your channel",
-    "channel promotion", "stream promotion", "twitch promotion", "grow your channel fast", "top of the category", "top the category",
-    "raise your stream to the top", "bigfollows", "streamboo", "streamrise", "viewerlabs", "followerlabs", "dogehype"
-  ],
-  "allowed": []
+  "patterns": [
+    {
+      "name": "Selling viewers or followers",
+      "find": "(?<![^\\W_])(?:buy|cheap|free|gain|boost|increase|quality|organic)\\W+(?:\\w+\\W+){0,3}(?:viewers?|followers?|views|primes?|chatters|subs(?:cribers)?)(?![^\\W_])",
+      "words": [
+        "buy followers",
+        "buy viewers",
+        "cheap viewers",
+        "free followers",
+        "get more viewers"
+      ]
+    },
+    {
+      "name": "Best viewers ad",
+      "find": "(?<![^\\W_])(?:best|top|cheapest)\\W+(?:viewers?|followers?)\\W+(?:on|at|and|for|here|with)(?![^\\W_])",
+      "words": [
+        "best viewers on"
+      ]
+    },
+    {
+      "name": "Lists of what they sell",
+      "find": "(?:viewers?|followers?|primes?|chat\\W*bots?|views)\\W+(?:and\\W+)?(?:viewers|followers|primes?|chat\\W*bots?|views)(?![^\\W_])",
+      "words": [
+        "viewers and followers",
+        "followers and viewers"
+      ]
+    },
+    {
+      "name": "View bots",
+      "find": "(?<![^\\W_])view\\W*bot(?:s|ting|ted)?(?![^\\W_])",
+      "words": [
+        "viewbot",
+        "viewbots",
+        "viewbotting"
+      ]
+    },
+    {
+      "name": "Become famous",
+      "find": "(?<![^\\W_])(?:(?:want|wanna|would\\W+you\\W+like)\\W+(?:to\\W+)?(?:be|become|get))\\W+(?:\\w+\\W+)?(?:famous|popular)(?![^\\W_])",
+      "words": [
+        "become famous",
+        "wanna become famous",
+        "want to be famous"
+      ]
+    },
+    {
+      "name": "Promoting your channel",
+      "find": "(?<![^\\W_])(?:promot(?:e|ion|ing)|boost|grow|rais(?:e|ing)|rank)\\W+(?:of\\W+|up\\W+)?(?:your|ur|the|this)\\W+(?:twitch\\W+)?(?:channel|stream|twitch|account|page)(?![^\\W_])",
+      "words": [
+        "promote your channel",
+        "boost your stream",
+        "grow your channel"
+      ]
+    },
+    {
+      "name": "Channel promotion services",
+      "find": "(?<![^\\W_])(?:channel|stream|twitch)\\W+promotions?(?![^\\W_])",
+      "words": [
+        "channel promotion",
+        "twitch promotion"
+      ]
+    },
+    {
+      "name": "Known viewer sellers",
+      "find": "(?:bigfollows|big\\W+follows|streamboo|stream[\\W_]*boo|streamrise|viewerlabs|followerlabs|dogehype|viewbotter)",
+      "words": [
+        "bigfollows",
+        "streamboo",
+        "streamrise",
+        "dogehype"
+      ]
+    },
+    {
+      "name": "Artists looking for work",
+      "find": "(?<![^\\W_])(?:i\\W?a?m|im)\\W+(?:an?\\W+)?(?:\\w+\\W+){0,3}(?:graphics?|gfx|logo|emotes?|overlay|vtuber|digital|3d|banner)\\W+(?:\\w+\\W+)?(?:designer|artist|animator|maker)(?![^\\W_])",
+      "words": [
+        "graphic designer"
+      ]
+    },
+    {
+      "name": "Asking to talk elsewhere",
+      "find": "(?<![^\\W_])(?:add|dm|message|text|contact|hit)\\W+me\\W+(?:up\\W+)?(?:on|at|via|in)\\W+(?:my\\W+)?(?:discord|telegram|whatsapp|instagram|insta|dms?)(?![^\\W_])",
+      "words": [
+        "add me on discord",
+        "dm me on discord"
+      ]
+    },
+    {
+      "name": "Money and crypto offers",
+      "find": "(?<![^\\W_])(?:(?:earn|make|made|making|profit)\\W+(?:\\w+\\W+){0,3}\\$?\\d[\\d.,]*\\W*k?\\W+(?:\\w+\\W+){0,2}(?:day|daily|week|weekly|month|monthly|hour|profit)|(?:free|claim|double)\\W+(?:\\w+\\W+)?(?:crypto|bitcoin|btc|eth|nfts?))(?![^\\W_])",
+      "words": [
+        "free bitcoin",
+        "free crypto"
+      ]
+    }
+  ]
 }
