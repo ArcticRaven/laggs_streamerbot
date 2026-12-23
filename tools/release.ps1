@@ -34,6 +34,9 @@ $schema = Read-Number 'src\CozyBot\Core\Store.cs' 'Schema'
 & (Join-Path $PSScriptRoot 'build.ps1') -Version $Version
 $dist = Join-Path $root "dist\$Version"
 $out = Join-Path $root "dist\release-$Version"
+$types = [regex]::Matches([regex]::Match([IO.File]::ReadAllText((Join-Path $root 'src\CozyBot\Updates\UpdateFiles.cs')), 'string\[\] Types = \{(.+?)\}').Groups[1].Value, '"(\.\w+)"') | ForEach-Object { $_.Groups[1].Value }
+$refused = Get-ChildItem $dist -Recurse -File | Where-Object { $_.Extension -notin $types -and $_.Name -notin 'CozyBot.dll', 'CozyBotHelper.exe' }
+if (-not $types -or $refused) { throw "Her bot would refuse this update because of: $($refused.Name -join ', ')" }
 if (Test-Path $out) { Remove-Item $out -Recurse -Force }
 New-Item -ItemType Directory $out | Out-Null
 

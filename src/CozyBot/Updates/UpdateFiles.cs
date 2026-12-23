@@ -44,7 +44,8 @@ namespace CozyBot
 
         static readonly string[] Programs = { "CozyBot.dll", "CozyBotHelper.exe" };
         static readonly string[] Folders = { "panel", "overlay", "defaults", "actions" };
-        static readonly string[] Types = { ".html", ".css", ".js", ".svg", ".png", ".gif", ".webp", ".webm", ".json", ".txt", ".sb" };
+        // tools\release.ps1 reads this line and packs nothing else.
+        static readonly string[] Types = { ".html", ".css", ".js", ".svg", ".png", ".gif", ".webp", ".webm", ".ttf", ".json", ".txt", ".sb" };
         static readonly Regex VersionShape = new(@"^\d{1,5}\.\d{1,5}\.\d{1,5}$");
 
         public static string ZipName(string version) => "cozybot-" + version + ".zip";

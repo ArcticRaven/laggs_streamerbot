@@ -176,7 +176,7 @@ namespace CozyBot.Tests
             {
                 var contents = new Dictionary<string, string>
                 {
-                    ["CozyBot.dll"] = "bot", ["CozyBotHelper.exe"] = "helper", ["panel/js/app.js"] = "panel"
+                    ["CozyBot.dll"] = "bot", ["CozyBotHelper.exe"] = "helper", ["panel/js/app.js"] = "panel", ["panel/hand.ttf"] = "font"
                 };
                 if (damage == "path") contents["panel/../../../outside.js"] = "outside";
                 byte[] zip = Zip(contents);
